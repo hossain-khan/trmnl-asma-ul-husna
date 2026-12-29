@@ -1,4 +1,7 @@
 <div class="layout layout--col">
+  {% if frame_shape == "rectangular" %}
+  {% render "rectangular_frame", border: borders.quadrant, lettering: lettering_compact, arabic_name: arabic_name, is_frame: is_frame, compact: true, transliteration: transliteration, gloss: english_gloss, heading: "title--small lg:title--base", label: "label--base" %}
+  {% else %}
   {% if transliteration != blank or english_gloss != blank %}
   <div class="grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--xsmall w--full w--max-full w--min-0">
     <div class="flex flex--center h--[78cqh] portrait:h--[50cqh] w--full w--max-full w--min-0">
@@ -12,6 +15,7 @@
   <div class="flex flex--center h--[76cqh] w--full w--max-full w--min-0">
     {% render "name_art", src: art_compact, name: arabic_name %}
   </div>
+  {% endif %}
   {% endif %}
 </div>
 {% render "plugin_title_bar", title: plugin_title %}

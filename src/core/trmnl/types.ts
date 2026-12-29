@@ -1,6 +1,7 @@
 import type { Pattern } from "../data.js";
 
 export type NameOrder = "shuffle" | "canonical";
+export type FrameShape = "medallion" | "rectangular";
 
 export interface NameSchedule {
   startDay: number;
@@ -11,6 +12,7 @@ export interface NameSchedule {
 
 export interface UserPreferences {
   pattern: Pattern | "rotate";
+  frameShape: FrameShape;
   showTransliteration: boolean;
   showEnglish: boolean;
   showExplanation: boolean;
@@ -18,6 +20,7 @@ export interface UserPreferences {
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   pattern: "rotate",
+  frameShape: "medallion",
   showTransliteration: true,
   showEnglish: true,
   showExplanation: false,

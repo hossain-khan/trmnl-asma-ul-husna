@@ -57,7 +57,7 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "91fdd1c + TRMNL X settings coverage",
+  "audited_commit": "cf1cbb4 + Worker SVG name artwork",
   "variations": {
     "zellij": {
       "label": "Zellij with default text",
@@ -106,6 +106,22 @@
     "frame_long_explanation": {
       "label": "Longest explanation at large text scale",
       "description": "The longest explanation and all supporting text are enabled at large scale on Frame."
+    },
+    "rectangular_zellij": {
+      "label": "Rectangular zellij with longest explanation",
+      "description": "Zellij corner geometry with the longest explanation, covering the standard and TRMNL X device profiles."
+    },
+    "rectangular_girih": {
+      "label": "Rectangular girih with longest Arabic and transliteration",
+      "description": "Girih border with the widest Arabic entry and transliteration, covering the standard and TRMNL X device profiles."
+    },
+    "rectangular_rosette": {
+      "label": "Rectangular rosette with large text",
+      "description": "Mamluk rosette corners with large text and all supporting copy across OG color and Frame."
+    },
+    "rectangular_dark": {
+      "label": "Rectangular rosette with Arabic only in dark mode",
+      "description": "Dark mode with white Arabic lettering and a simplified rosette border on OG monochrome."
     }
   },
   "findings": {
@@ -3220,6 +3236,626 @@
       "status": "pass",
       "issue_ids": [],
       "assessment": "The transliteration fits on one line with the simplified rosette and its two-line Arabic name."
+    },
+    {
+      "id": "rectangular_zellij-og_png-landscape-full",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_zellij-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_zellij-og_png-landscape-half_horizontal",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_zellij-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_zellij-og_png-landscape-half_vertical",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_zellij-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_zellij-og_png-landscape-quadrant",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_zellij-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_zellij-og_png-portrait-full",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_zellij-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_zellij-og_png-portrait-half_horizontal",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_zellij-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_zellij-og_png-portrait-half_vertical",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_zellij-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_zellij-og_png-portrait-quadrant",
+      "variation": "rectangular_zellij",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_zellij-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_zellij-v2-landscape-full",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_zellij-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_zellij-v2-landscape-half_horizontal",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_zellij-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_zellij-v2-landscape-half_vertical",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_zellij-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_zellij-v2-landscape-quadrant",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_zellij-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_zellij-v2-portrait-full",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_zellij-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_zellij-v2-portrait-half_horizontal",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_zellij-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_zellij-v2-portrait-half_vertical",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_zellij-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_zellij-v2-portrait-quadrant",
+      "variation": "rectangular_zellij",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_zellij-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_girih-og_png-landscape-full",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_girih-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_girih-og_png-landscape-half_horizontal",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_girih-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The frame and supporting text fit. The longest Arabic name shows fine joins and diacritics that need close-range review on physical OG hardware."
+    },
+    {
+      "id": "rectangular_girih-og_png-landscape-half_vertical",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_girih-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_girih-og_png-landscape-quadrant",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_girih-og_png-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The frame and supporting text fit. The longest Arabic name shows fine joins and diacritics that need close-range review on physical OG hardware."
+    },
+    {
+      "id": "rectangular_girih-og_png-portrait-full",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_girih-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_girih-og_png-portrait-half_horizontal",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_girih-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_girih-og_png-portrait-half_vertical",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_girih-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_girih-og_png-portrait-quadrant",
+      "variation": "rectangular_girih",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_girih-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_girih-v2-landscape-full",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_girih-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_girih-v2-landscape-half_horizontal",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_girih-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_girih-v2-landscape-half_vertical",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_girih-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_girih-v2-landscape-quadrant",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_girih-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_girih-v2-portrait-full",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_girih-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_girih-v2-portrait-half_horizontal",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_girih-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_girih-v2-portrait-half_vertical",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_girih-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_girih-v2-portrait-quadrant",
+      "variation": "rectangular_girih",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_girih-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-landscape-full",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_rosette-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-landscape-half_horizontal",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_rosette-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-landscape-half_vertical",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_rosette-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-landscape-quadrant",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_rosette-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-portrait-full",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_rosette-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-portrait-half_horizontal",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_rosette-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-portrait-half_vertical",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_rosette-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_rosette-og_bwry-portrait-quadrant",
+      "variation": "rectangular_rosette",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_rosette-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_rosette-frame-landscape-full",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_rosette-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_rosette-frame-landscape-half_horizontal",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_rosette-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_rosette-frame-landscape-half_vertical",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_rosette-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_rosette-frame-landscape-quadrant",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_rosette-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_rosette-frame-portrait-full",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_rosette-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_rosette-frame-portrait-half_horizontal",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_rosette-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_rosette-frame-portrait-half_vertical",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_rosette-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_rosette-frame-portrait-quadrant",
+      "variation": "rectangular_rosette",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_rosette-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_dark-og_png-landscape-full",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/rectangular_dark-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_dark-og_png-landscape-half_horizontal",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_dark-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_dark-og_png-landscape-half_vertical",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_dark-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_dark-og_png-landscape-quadrant",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_dark-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+    },
+    {
+      "id": "rectangular_dark-og_png-portrait-full",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/rectangular_dark-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+    },
+    {
+      "id": "rectangular_dark-og_png-portrait-half_horizontal",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/rectangular_dark-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+    },
+    {
+      "id": "rectangular_dark-og_png-portrait-half_vertical",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/rectangular_dark-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+    },
+    {
+      "id": "rectangular_dark-og_png-portrait-quadrant",
+      "variation": "rectangular_dark",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/rectangular_dark-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
     }
   ]
 }

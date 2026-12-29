@@ -9,7 +9,7 @@
 
 ## Regenerate the artwork
 
-Install Python 3 with Pillow and HarfBuzz with the `hb-shape` and `hb-view` utilities. Run `npm run art:generate` after an approved Arabic correction or a pattern change. The generator uses bundled Amiri Bold, shapes each entry right-to-left, and produces 4-bit indexed PNGs with transparency. It also refreshes the marketplace icon and the artwork revision. Commit the regenerated assets and use `npm run test:visual` to check them. The exact Amiri Bold file is pinned in the repository with SHA-256 `cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827`; its [OFL notice](assets/fonts/OFL-Amiri.txt) is bundled.
+Install Python 3 with Pillow and run `npm run art:generate` after a pattern or font change. The script refreshes the reusable SVG medallion geometry, rectangular border PNGs, marketplace icon, and artwork revision. The Worker shapes names from the reviewed catalog with HarfBuzz and Amiri Bold and caches the resulting SVG paths at the edge. Arabic corrections change the SVG URL automatically. Use `npm run test:visual` to check the artwork. The bundled Amiri Bold font includes its [OFL notice](assets/fonts/OFL-Amiri.txt).
 
 The patterns are original compositions with references from the Metropolitan Museum of Art’s [Islamic geometric design resource](https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/islamic_art_and_geometric_design.pdf) and [Andalusian and Moroccan tilework guide](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/featured-works-of-art/image-12).
 

@@ -39,6 +39,7 @@ export function preferencesFor(installation: PluginInstallation): UserPreference
   const saved = installation.preferences;
   return {
     pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
+    frameShape: saved?.frameShape === "rectangular" ? "rectangular" : DEFAULT_PREFERENCES.frameShape,
     showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
     showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
     showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,
@@ -127,6 +128,32 @@ export function dailyName(installation: PluginInstallation, now: number) {
   };
 }
 
-export function artworkPath(number: number, pattern: Pattern, size: "regular" | "compact"): string {
-  return `/art/${pattern}/${number}-${size}.png?v=${revision}`;
+export type ArtSize = "regular" | "compact";
+
+export function nameArtworkPath(number: number, style: Pattern | "lettering", size: ArtSize): string {
+  // A correction changes the name's URL without rebuilding any image assets.
+  let spellingHash = 2166136261;
+  for (const letter of NAMES[number - 1]!.arabic) {
+    spellingHash = Math.imul(spellingHash ^ letter.codePointAt(0)!, 16777619);
+  }
+  return `/art/${style}/${number}-${size}.svg?v=1-${revision}-${(spellingHash >>> 0).toString(16)}`;
+}
+
+export function artworkPath(number: number, pattern: Pattern, size: ArtSize): string {
+  return nameArtworkPath(number, pattern, size);
+}
+
+export function letteringPath(number: number, size: ArtSize): string {
+  return nameArtworkPath(number, "lettering", size);
+}
+
+export const FRAME_VIEWS = ["full", "half_horizontal", "half_vertical", "quadrant"] as const;
+
+export function borderPath(
+  pattern: Pattern,
+  profile: "og" | "x" | "frame",
+  orientation: "landscape" | "portrait",
+  view: (typeof FRAME_VIEWS)[number],
+): string {
+  return `/art/borders/${pattern}/${profile}-${orientation}-${view}.png?v=${revision}`;
 }

@@ -14,9 +14,10 @@ RSpec.describe 'Asma ul Husna' do
     MARKUP_KEYS.zip(VIEWS.map { |view| shared + "\n" + File.read(File.join(ROOT, "src/views/#{view}.liquid")) }).to_h
   end
 
+  ARTWORK = JSON.parse(File.read(File.join(ROOT, "_build/name-art-fixtures.json"))).freeze
+
   def artwork(pattern, number, size)
-    png = File.binread(File.join(ROOT, "assets/public/art/#{pattern}/#{number}-#{size}.png"))
-    "data:image/png;base64,#{Base64.strict_encode64(png)}"
+    "data:image/svg+xml;base64,#{ARTWORK.fetch("#{pattern}/#{number}-#{size}")}"
   end
 
   def catalog_entry(number)
@@ -26,7 +27,7 @@ RSpec.describe 'Asma ul Husna' do
     entry.merge(corrections.fetch(number.to_s, {}))
   end
 
-  def markup_mocks(pattern:, entry:, device:, fields:)
+  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, rectangular:)
     number = entry.fetch('number')
     vars = {
       'plugin_title' => 'Asma ul Husna',
@@ -36,10 +37,21 @@ RSpec.describe 'Asma ul Husna' do
       'english_gloss' => fields.include?(:english) ? entry.fetch('english') : '',
       'explanation' => fields.include?(:explanation) ? entry.fetch('meaning') : '',
       'pattern' => pattern,
+      'frame_shape' => rectangular ? 'rectangular' : 'medallion',
       'is_frame' => device == 'frame',
       'art_regular' => artwork(pattern, number, 'regular'),
       'art_compact' => artwork(pattern, number, 'compact')
     }
+    if rectangular
+      profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
+      vars['borders'] = VIEWS.to_h do |view|
+        path = "borders/#{pattern}/#{profile}-#{orientation}-#{view}"
+        png = File.binread(File.join(ROOT, "assets/public/art/#{path}.png"))
+        [view, "data:image/png;base64,#{Base64.strict_encode64(png)}"]
+      end
+      vars['lettering_regular'] = artwork('lettering', number, 'regular')
+      vars['lettering_compact'] = artwork('lettering', number, 'compact')
+    end
     { MARKUP_URL => { json: views.merge('merge_variables' => vars) } }
   end
 
@@ -59,7 +71,11 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'explanation_only', label: 'Explanation only', pattern: 'zellij', number: 94, fields: %i[explanation], devices: mixed_text_devices },
       { id: 'english_explanation', label: 'English meaning and explanation', pattern: 'girih', number: 94, fields: %i[english explanation], devices: mixed_text_devices },
       { id: 'transliteration_explanation', label: 'Transliteration and explanation', pattern: 'rosette', number: 85, fields: %i[transliteration explanation], devices: mixed_text_devices },
-      { id: 'frame_long_explanation', label: 'Longest explanation at large text scale', pattern: 'zellij', number: 94, fields: all_text, devices: %w[frame], text_scale: 'large' }
+      { id: 'frame_long_explanation', label: 'Longest explanation at large text scale', pattern: 'zellij', number: 94, fields: all_text, devices: %w[frame], text_scale: 'large' },
+      { id: 'rectangular_zellij', label: 'Rectangular zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text, devices: mixed_text_devices, rectangular: true },
+      { id: 'rectangular_girih', label: 'Rectangular girih with longest Arabic and transliteration', pattern: 'girih', number: 85, devices: mixed_text_devices, rectangular: true },
+      { id: 'rectangular_rosette', label: 'Rectangular rosette with large text', pattern: 'rosette', number: 80, fields: all_text, devices: %w[og_bwry frame], rectangular: true, text_scale: 'large' },
+      { id: 'rectangular_dark', label: 'Rectangular rosette with Arabic only in dark mode', pattern: 'rosette', number: 67, fields: [], devices: %w[og_png], rectangular: true, dark_mode: true }
     ]
 
     scenarios.each do |scenario|
@@ -70,7 +86,10 @@ RSpec.describe 'Asma ul Husna' do
             VIEWS.each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
                 entry = catalog_entry(scenario.fetch(:number))
-                mocks = markup_mocks(pattern: scenario.fetch(:pattern), entry:, device:, fields:)
+                mocks = markup_mocks(
+                  pattern: scenario.fetch(:pattern), entry:, device:, orientation:, fields:,
+                  rectangular: scenario.fetch(:rectangular, false)
+                )
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'
                 options[:dark_mode] = true if scenario[:dark_mode]

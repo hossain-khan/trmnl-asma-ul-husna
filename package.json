@@ -42,6 +42,8 @@
     "preview:build": "./bin/trmnlp build --png",
     "preview:color": "./bin/trmnlp build --png --palette color-4bwry",
     "preview:frame": "./bin/trmnlp build --png --width 2560 --height 1440 --palette color-6a",
+    "visual:fixtures": "tsx scripts/prepare-visual-art.ts",
+    "pretest:visual": "npm run visual:fixtures",
     "test:visual": "./bin/trmnlp test --report report",
     "layout:report": "node scripts/generate-layout-tests-md.cjs",
     "layout:sheets": "python3 scripts/generate-contact-sheets.py",
@@ -54,6 +56,7 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "harfbuzzjs": "0.3.3",
     "hono": "^4.7.0",
     "jose": "^6.0.0"
   },

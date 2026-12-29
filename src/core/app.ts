@@ -3,7 +3,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { NONCE, secureHeaders } from "hono/secure-headers";
-import { dailyName, localDay, PATTERNS, scheduleFor, scheduleOrder } from "./data.js";
+import { dailyName, localDay, PATTERNS, preferencesFor, scheduleFor, scheduleOrder } from "./data.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
 import { parseMarkupRequest } from "./trmnl/form.js";
@@ -488,14 +488,16 @@ export function createApp(deps: AppDependencies): Hono {
     const form = await c.req.parseBody();
     const order = form.name_order;
     const pattern = form.pattern;
+    const shape = form.frame_shape ?? preferencesFor(installation).frameShape;
     if (
       (order !== "shuffle" && order !== "canonical") ||
-      (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern))
+      (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern)) ||
+      (shape !== "medallion" && shape !== "rectangular")
     ) {
       return c.html(renderErrorPage({
         pluginName: config.pluginName,
         title: "Invalid preferences",
-        message: "Open your settings and choose a listed pattern and order.",
+        message: "Open your settings and choose a listed pattern, frame shape, and order.",
         trmnlBaseUrl: config.trmnlBaseUrl,
       }), 400);
     }
@@ -503,6 +505,7 @@ export function createApp(deps: AppDependencies): Hono {
     const selectedPattern = PATTERNS.find(({ id }) => id === pattern);
     const updatedPrefs: UserPreferences = {
       pattern: selectedPattern?.id ?? "rotate",
+      frameShape: shape,
       showTransliteration: form.show_transliteration === "true",
       showEnglish: form.show_english === "true",
       showExplanation: form.show_explanation === "true",

@@ -1,3 +1,6 @@
+import hbWasm from "harfbuzzjs/hb.wasm";
+import amiriBold from "../../../assets/fonts/Amiri-Bold.ttf";
+import { createNameRenderer, serveNameArtwork, type NameRenderer } from "../../core/name-art.js";
 import { createApp } from "../../core/app.js";
 import type { AppConfig } from "../../core/trmnl/types.js";
 import { CloudflareKvStore } from "./kv-store.js";
@@ -28,8 +31,19 @@ function buildConfig(env: CloudflareEnv): AppConfig {
   };
 }
 
+let renderer: Promise<NameRenderer> | undefined;
+
 export default {
   async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
+    const path = new URL(request.url).pathname;
+    if ((request.method === "GET" || request.method === "HEAD") && path.startsWith("/art/") && path.endsWith(".svg")) {
+      return serveNameArtwork(
+        request,
+        () => renderer ??= createNameRenderer(hbWasm, amiriBold),
+        (caches as CacheStorage & { default: Cache }).default,
+        (task) => ctx.waitUntil(task),
+      );
+    }
     const store = new CloudflareKvStore(env.PLUGIN_KV);
     const app = createApp({
       config: buildConfig(env),

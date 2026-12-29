@@ -14,6 +14,11 @@ type = "Text"
 globs = ["**/*.liquid"]
 fallthrough = true
 
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+fallthrough = true
+
 # TRMNL_ASMA_UL_HUSNA stores installations, access tokens, preferences, and display schedules.
 [[kv_namespaces]]
 binding = "PLUGIN_KV"

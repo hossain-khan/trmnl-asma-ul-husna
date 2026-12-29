@@ -3,7 +3,7 @@ import fullLiquid from "../views/full.liquid";
 import halfHorizontalLiquid from "../views/half_horizontal.liquid";
 import halfVerticalLiquid from "../views/half_vertical.liquid";
 import quadrantLiquid from "../views/quadrant.liquid";
-import { artworkPath, dailyName } from "./data.js";
+import { artworkPath, borderPath, dailyName, FRAME_VIEWS, letteringPath } from "./data.js";
 import type { PluginInstallation, TrmnlMarkupMetadata, TrmnlMarkupResponse } from "./trmnl/types.js";
 
 const COMPOSED_VIEWS = {
@@ -21,6 +21,14 @@ export function buildMarkupResponse(params: {
   device?: TrmnlMarkupMetadata["device"];
 }): TrmnlMarkupResponse {
   const { entry, pattern, preferences } = dailyName(params.installation, params.nowMs);
+  const width = Number(params.device?.width) || 0;
+  const height = Number(params.device?.height) || 0;
+  const model = params.device?.model?.toLowerCase();
+  const isFrame = model === "frame" || Math.max(width, height) >= 2000;
+  const profile = isFrame ? "frame" : model === "v2" || Math.min(width, height) >= 750 ? "x" : "og";
+  const orientation = params.device?.orientation?.toLowerCase() === "portrait" ||
+    (!params.device?.orientation && width < height) ? "portrait" : "landscape";
+  const url = (path: string) => new URL(path, params.origin).href;
   return {
     ...COMPOSED_VIEWS,
     merge_variables: {
@@ -31,10 +39,16 @@ export function buildMarkupResponse(params: {
       english_gloss: preferences.showEnglish ? entry.english : "",
       explanation: preferences.showExplanation ? entry.meaning : "",
       pattern,
-      is_frame: params.device?.model === "frame" ||
-        Math.max(Number(params.device?.width) || 0, Number(params.device?.height) || 0) >= 2000,
-      art_regular: new URL(artworkPath(entry.number, pattern, "regular"), params.origin).href,
-      art_compact: new URL(artworkPath(entry.number, pattern, "compact"), params.origin).href,
+      is_frame: isFrame,
+      frame_shape: preferences.frameShape,
+      art_regular: url(artworkPath(entry.number, pattern, "regular")),
+      art_compact: url(artworkPath(entry.number, pattern, "compact")),
+      ...(preferences.frameShape === "rectangular" && {
+        lettering_regular: url(letteringPath(entry.number, "regular")),
+        lettering_compact: url(letteringPath(entry.number, "compact")),
+        borders: Object.fromEntries(FRAME_VIEWS.map((view) =>
+          [view, url(borderPath(pattern, profile, orientation, view))])),
+      }),
     },
   };
 }

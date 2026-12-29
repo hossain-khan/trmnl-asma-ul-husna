@@ -403,27 +403,27 @@
       </div>
       <div class="hero-meta">
         <span>Updated: <strong>2026-12-29</strong></span>
-        <span>Commit: <strong class="mono-id">91fdd1c + TRMNL X settings coverage</strong></span>
+        <span>Commit: <strong class="mono-id">cf1cbb4 + Worker SVG name artwork</strong></span>
         <span>Source: <strong>tests/LAYOUT_TESTS.md / tests/images/</strong></span>
-        <span>Summary: <strong>✅ 268 · ⚠️ 12 · ❌ 0</strong></span>
+        <span>Summary: <strong>✅ 322 · ⚠️ 14 · ❌ 0</strong></span>
       </div>
     </header>
 
     <section class="stats-grid" aria-label="Audit Summary">
       <div class="stat-card">
         <div class="stat-label">Total Renderings</div>
-        <div class="stat-value">280</div>
+        <div class="stat-value">336</div>
         <div class="stat-pct">100.0% of tests/images/</div>
       </div>
       <div class="stat-card stat-card--pass">
         <div class="stat-label">✅ Pass</div>
-        <div class="stat-value">268</div>
-        <div class="stat-pct">95.7%</div>
+        <div class="stat-value">322</div>
+        <div class="stat-pct">95.8%</div>
       </div>
       <div class="stat-card stat-card--warning">
         <div class="stat-label">⚠️ Warning</div>
-        <div class="stat-value">12</div>
-        <div class="stat-pct">4.3%</div>
+        <div class="stat-value">14</div>
+        <div class="stat-pct">4.2%</div>
       </div>
       <div class="stat-card stat-card--broken">
         <div class="stat-label">❌ Broken</div>
@@ -681,6 +681,74 @@
               </td>
             </tr>
 
+            <tr>
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>Zellij corner geometry with the longest explanation, covering the standard and TRMNL X device profiles.</td>
+              <td class="num"><span class="pill pill--pass">16</span></td>
+              <td class="num"><span class="pill pill--warning">0</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>16</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="rectangular_zellij">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>Girih border with the widest Arabic entry and transliteration, covering the standard and TRMNL X device profiles.</td>
+              <td class="num"><span class="pill pill--pass">14</span></td>
+              <td class="num"><span class="pill pill--warning">2</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>16</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="rectangular_girih">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>Mamluk rosette corners with large text and all supporting copy across OG color and Frame.</td>
+              <td class="num"><span class="pill pill--pass">16</span></td>
+              <td class="num"><span class="pill pill--warning">0</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>16</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="rectangular_rosette">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>Dark mode with white Arabic lettering and a simplified rosette border on OG monochrome.</td>
+              <td class="num"><span class="pill pill--pass">8</span></td>
+              <td class="num"><span class="pill pill--warning">0</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>8</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="rectangular_dark">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+
           </tbody>
         </table>
       </div>
@@ -710,7 +778,7 @@
                     <div class="cell-title">Thin detail in long Arabic on compact OG views</div>
                     <div class="mono-id">og-long-arabic-compact</div>
                   </td>
-                  <td class="num"><strong>12</strong></td>
+                  <td class="num"><strong>14</strong></td>
                   <td>The long two-line name fits, but its finest joins and vowel marks have fewer pixels in the landscape OG banner and quadrant.</td>
                   <td>Confirm close-range legibility on the physical OG panels. If needed, increase the lettering-to-ornament ratio for the compact artwork and rerun the visual suite.</td>
                 </tr>
@@ -746,6 +814,10 @@
 <option value="english_explanation">English meaning and explanation (english_explanation)</option>
 <option value="transliteration_explanation">Transliteration and explanation (transliteration_explanation)</option>
 <option value="frame_long_explanation">Longest explanation at large text scale (frame_long_explanation)</option>
+<option value="rectangular_zellij">Rectangular zellij with longest explanation (rectangular_zellij)</option>
+<option value="rectangular_girih">Rectangular girih with longest Arabic and transliteration (rectangular_girih)</option>
+<option value="rectangular_rosette">Rectangular rosette with large text (rectangular_rosette)</option>
+<option value="rectangular_dark">Rectangular rosette with Arabic only in dark mode (rectangular_dark)</option>
         </select>
 
         <select id="filter-device" aria-label="Filter by device">
@@ -774,7 +846,7 @@
 
         <button type="button" id="filter-reset" class="btn-reset">Reset</button>
 
-        <span id="row-count" class="row-count">Showing 280 of 280</span>
+        <span id="row-count" class="row-count">Showing 336 of 336</span>
       </div>
 
       <div class="table-wrap">
@@ -12693,6 +12765,2382 @@
                 <span class="pill pill--pass">✅ Pass</span>
               </td>
               <td class="assessment-cell">The transliteration fits on one line with the simplified rosette and its two-line Arabic name.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_zellij-og_png-landscape-full rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-landscape-full.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-landscape-full.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_zellij-og_png-landscape-half_horizontal rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-landscape-half_horizontal.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_zellij-og_png-landscape-half_vertical rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-landscape-half_vertical.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_zellij-og_png-landscape-quadrant rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-landscape-quadrant.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_zellij-og_png-portrait-full rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-portrait-full.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-portrait-full.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_zellij-og_png-portrait-half_horizontal rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-portrait-half_horizontal.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_zellij-og_png-portrait-half_vertical rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-portrait-half_vertical.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_zellij-og_png-portrait-quadrant rectangular_zellij rectangular zellij with longest explanation og_png trmnl og (monochrome) portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-og_png-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-og_png-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_zellij-og_png-portrait-quadrant.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_zellij-v2-landscape-full rectangular_zellij rectangular zellij with longest explanation v2 trmnl x landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-landscape-full.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-landscape-full.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_zellij-v2-landscape-half_horizontal rectangular_zellij rectangular zellij with longest explanation v2 trmnl x landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-landscape-half_horizontal.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_zellij-v2-landscape-half_vertical rectangular_zellij rectangular zellij with longest explanation v2 trmnl x landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-landscape-half_vertical.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_zellij-v2-landscape-quadrant rectangular_zellij rectangular zellij with longest explanation v2 trmnl x landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-landscape-quadrant.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_zellij-v2-portrait-full rectangular_zellij rectangular zellij with longest explanation v2 trmnl x portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-portrait-full.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-portrait-full.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_zellij-v2-portrait-half_horizontal rectangular_zellij rectangular zellij with longest explanation v2 trmnl x portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-portrait-half_horizontal.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_zellij-v2-portrait-half_vertical rectangular_zellij rectangular zellij with longest explanation v2 trmnl x portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-portrait-half_vertical.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_zellij"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_zellij-v2-portrait-quadrant rectangular_zellij rectangular zellij with longest explanation v2 trmnl x portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular zellij with longest explanation</div>
+                <div class="mono-id">rectangular_zellij</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_zellij-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_zellij-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_zellij-v2-portrait-quadrant.png" alt="Rectangular zellij with longest explanation (rectangular_zellij) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_girih-og_png-landscape-full rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-landscape-full.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-landscape-full.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="warning"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_girih-og_png-landscape-half_horizontal rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) landscape half_horizontal half horizontal warning the frame and supporting text fit. the longest arabic name shows fine joins and diacritics that need close-range review on physical og hardware. og-long-arabic-compact thin detail in long arabic on compact og views"
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-landscape-half_horizontal.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--warning">⚠️ Warning</span>
+              </td>
+              <td class="assessment-cell">The frame and supporting text fit. The longest Arabic name shows fine joins and diacritics that need close-range review on physical OG hardware.</td>
+              <td class="issues-cell">
+                <details class="issue-box issue-box--warning">
+                  <summary>
+                    <span class="pill pill--warning pill--xs">⚠️ warning</span>
+                    <span class="issue-title">Thin detail in long Arabic on compact OG views</span>
+                    <span class="mono-id">og-long-arabic-compact</span>
+                  </summary>
+                  <div class="issue-body">
+                    <p><strong>Issue:</strong> The long two-line name fits, but its finest joins and vowel marks have fewer pixels in the landscape OG banner and quadrant.</p>
+                    <p><strong>Framework 3.4 Fix:</strong> Confirm close-range legibility on the physical OG panels. If needed, increase the lettering-to-ornament ratio for the compact artwork and rerun the visual suite.</p>
+                  </div>
+                </details>
+                </td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_girih-og_png-landscape-half_vertical rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-landscape-half_vertical.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="warning"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_girih-og_png-landscape-quadrant rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) landscape quadrant quadrant warning the frame and supporting text fit. the longest arabic name shows fine joins and diacritics that need close-range review on physical og hardware. og-long-arabic-compact thin detail in long arabic on compact og views"
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-landscape-quadrant.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--warning">⚠️ Warning</span>
+              </td>
+              <td class="assessment-cell">The frame and supporting text fit. The longest Arabic name shows fine joins and diacritics that need close-range review on physical OG hardware.</td>
+              <td class="issues-cell">
+                <details class="issue-box issue-box--warning">
+                  <summary>
+                    <span class="pill pill--warning pill--xs">⚠️ warning</span>
+                    <span class="issue-title">Thin detail in long Arabic on compact OG views</span>
+                    <span class="mono-id">og-long-arabic-compact</span>
+                  </summary>
+                  <div class="issue-body">
+                    <p><strong>Issue:</strong> The long two-line name fits, but its finest joins and vowel marks have fewer pixels in the landscape OG banner and quadrant.</p>
+                    <p><strong>Framework 3.4 Fix:</strong> Confirm close-range legibility on the physical OG panels. If needed, increase the lettering-to-ornament ratio for the compact artwork and rerun the visual suite.</p>
+                  </div>
+                </details>
+                </td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_girih-og_png-portrait-full rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-portrait-full.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-portrait-full.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_girih-og_png-portrait-half_horizontal rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-portrait-half_horizontal.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_girih-og_png-portrait-half_vertical rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-portrait-half_vertical.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_girih-og_png-portrait-quadrant rectangular_girih rectangular girih with longest arabic and transliteration og_png trmnl og (monochrome) portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-og_png-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-og_png-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_girih-og_png-portrait-quadrant.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_girih-v2-landscape-full rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-landscape-full.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-landscape-full.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_girih-v2-landscape-half_horizontal rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-landscape-half_horizontal.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_girih-v2-landscape-half_vertical rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-landscape-half_vertical.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_girih-v2-landscape-quadrant rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-landscape-quadrant.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_girih-v2-portrait-full rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-portrait-full.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-portrait-full.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_girih-v2-portrait-half_horizontal rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-portrait-half_horizontal.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_girih-v2-portrait-half_vertical rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-portrait-half_vertical.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_girih"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_girih-v2-portrait-quadrant rectangular_girih rectangular girih with longest arabic and transliteration v2 trmnl x portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular girih with longest Arabic and transliteration</div>
+                <div class="mono-id">rectangular_girih</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_girih-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_girih-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_girih-v2-portrait-quadrant.png" alt="Rectangular girih with longest Arabic and transliteration (rectangular_girih) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_rosette-og_bwry-landscape-full rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-landscape-full.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-landscape-full.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_rosette-og_bwry-landscape-half_horizontal rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-landscape-half_horizontal.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_rosette-og_bwry-landscape-half_vertical rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-landscape-half_vertical.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_rosette-og_bwry-landscape-quadrant rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-landscape-quadrant.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_rosette-og_bwry-portrait-full rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-portrait-full.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-portrait-full.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_rosette-og_bwry-portrait-half_horizontal rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-portrait-half_horizontal.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_rosette-og_bwry-portrait-half_vertical rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-portrait-half_vertical.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_rosette-og_bwry-portrait-quadrant rectangular_rosette rectangular rosette with large text og_bwry trmnl og color (bwry) portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-og_bwry-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-og_bwry-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_rosette-og_bwry-portrait-quadrant.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_rosette-frame-landscape-full rectangular_rosette rectangular rosette with large text frame trmnl frame landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-landscape-full.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-landscape-full.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_rosette-frame-landscape-half_horizontal rectangular_rosette rectangular rosette with large text frame trmnl frame landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-landscape-half_horizontal.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_rosette-frame-landscape-half_vertical rectangular_rosette rectangular rosette with large text frame trmnl frame landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-landscape-half_vertical.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_rosette-frame-landscape-quadrant rectangular_rosette rectangular rosette with large text frame trmnl frame landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-landscape-quadrant.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_rosette-frame-portrait-full rectangular_rosette rectangular rosette with large text frame trmnl frame portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-portrait-full.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-portrait-full.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_rosette-frame-portrait-half_horizontal rectangular_rosette rectangular rosette with large text frame trmnl frame portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-portrait-half_horizontal.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_rosette-frame-portrait-half_vertical rectangular_rosette rectangular rosette with large text frame trmnl frame portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-portrait-half_vertical.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_rosette"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_rosette-frame-portrait-quadrant rectangular_rosette rectangular rosette with large text frame trmnl frame portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with large text</div>
+                <div class="mono-id">rectangular_rosette</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_rosette-frame-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_rosette-frame-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_rosette-frame-portrait-quadrant.png" alt="Rectangular rosette with large text (rectangular_rosette) · TRMNL Frame (frame) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="rectangular_dark-og_png-landscape-full rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) landscape full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-landscape-full.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-landscape-full"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-landscape-full.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="rectangular_dark-og_png-landscape-half_horizontal rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) landscape half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-landscape-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-landscape-half_horizontal.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="rectangular_dark-og_png-landscape-half_vertical rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) landscape half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-landscape-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-landscape-half_vertical.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="rectangular_dark-og_png-landscape-quadrant rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) landscape quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-landscape-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-landscape-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-landscape-quadrant.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="rectangular_dark-og_png-portrait-full rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) portrait full full pass the rectangular border stays inside the screen margins, with the arabic centered above the enabled supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-portrait-full.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-portrait-full"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-portrait-full.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="rectangular_dark-og_png-portrait-half_horizontal rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) portrait half_horizontal half horizontal pass the shallow landscape panel keeps the border clear of the title bar and the arabic balanced with its short supporting text.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-portrait-half_horizontal.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-portrait-half_horizontal.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="rectangular_dark-og_png-portrait-half_vertical rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) portrait half_vertical half vertical pass the tall panel centers the arabic and enabled supporting text inside the rectangular frame.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-portrait-half_vertical.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-portrait-half_vertical.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The tall panel centers the Arabic and enabled supporting text inside the rectangular frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="rectangular_dark"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="rectangular_dark-og_png-portrait-quadrant rectangular_dark rectangular rosette with arabic only in dark mode og_png trmnl og (monochrome) portrait quadrant quadrant pass the simplified corner details remain distinct around the arabic and enabled short text in the compact quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Rectangular rosette with Arabic only in dark mode</div>
+                <div class="mono-id">rectangular_dark</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/rectangular_dark-og_png-portrait-quadrant.png"
+                  data-lightbox-caption="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for rectangular_dark-og_png-portrait-quadrant"
+                >
+                  <img src="../../tests/images/rectangular_dark-og_png-portrait-quadrant.png" alt="Rectangular rosette with Arabic only in dark mode (rectangular_dark) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant.</td>
               <td class="issues-cell"><span class="muted">None</span></td>
             </tr>
 

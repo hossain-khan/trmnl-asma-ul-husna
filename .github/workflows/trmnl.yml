@@ -40,6 +40,12 @@ jobs:
         with:
           path: /tmp/trmnlp-docker
           key: trmnlp-docker-${{ runner.os }}-${{ env.TRMNLP_IMAGE }}-${{ hashFiles('.github/workflows/trmnl.yml') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run visual:fixtures
       - name: Load or pull trmnlp Docker image
         run: |
           if [ -f /tmp/trmnlp-docker/image.tar ]; then

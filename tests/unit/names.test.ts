@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { artworkPath, dailyName, localDay, NAMES, PATTERNS, scheduleFor, scheduleOrder } from "../../src/core/data.js";
+import {
+  borderPath, dailyName, FRAME_VIEWS, localDay, NAMES, PATTERNS,
+  preferencesFor, scheduleFor, scheduleOrder,
+} from "../../src/core/data.js";
 import { DEFAULT_PREFERENCES, type PluginInstallation } from "../../src/core/trmnl/types.js";
 import corrections from "../../resources/names-data/reviewed-corrections.json";
 import { fileURLToPath } from "node:url";
@@ -30,22 +33,28 @@ function numbers(instance: PluginInstallation, days: number, from = 0) {
 }
 
 describe("Ummah catalog and shipped artwork", () => {
-  it("contains each numbered name with all display fields and both artwork sizes", () => {
+  it("contains each numbered name with all display fields", () => {
     expect(NAMES.map(({ number }) => number)).toEqual(Array.from({ length: 99 }, (_, index) => index + 1));
     for (const entry of NAMES) {
       for (const key of ["arabic", "transliteration", "english", "meaning"] as const) {
         expect(entry[key].trim()).not.toBe("");
       }
-      for (const { id } of PATTERNS) {
-        for (const [size, pixels] of [["compact", 384], ["regular", 768]] as const) {
-          const path = artworkPath(entry.number, id, size).split("?")[0];
-          const url = new URL(`../../assets/public${path}`, import.meta.url);
-          const png = readFileSync(fileURLToPath(url));
-          expect(png.toString("ascii", 1, 4)).toBe("PNG");
-          expect(png.readUInt32BE(16)).toBe(pixels);
-          expect(png.readUInt32BE(20)).toBe(pixels);
+    }
+  });
+
+  it("ships a border for each pattern, layout, and device profile", () => {
+    const paths: string[] = [];
+    for (const { id } of PATTERNS) {
+      for (const profile of ["og", "x", "frame"] as const) {
+        for (const orientation of ["landscape", "portrait"] as const) {
+          for (const view of FRAME_VIEWS) paths.push(borderPath(id, profile, orientation, view));
         }
       }
+    }
+    for (const path of paths) {
+      const asset = new URL(`../../assets/public${path}`, import.meta.url);
+      const png = readFileSync(fileURLToPath(asset));
+      expect(png.toString("ascii", 1, 4)).toBe("PNG");
     }
   });
 
@@ -115,5 +124,11 @@ describe("the daily name", () => {
     expect([0, 1, 2].map((day) => dailyName(instance, start + day * dayMs).pattern)).toEqual(["zellij", "girih", "rosette"]);
     instance.preferences = { ...DEFAULT_PREFERENCES, pattern: "girih" };
     expect(dailyName(instance, start + 2 * dayMs).pattern).toBe("girih");
+  });
+
+  it("uses medallions for older installations with no saved frame shape", () => {
+    const { frameShape: _frameShape, ...legacyPreferences } = DEFAULT_PREFERENCES;
+    const legacy = installation({ preferences: legacyPreferences as PluginInstallation["preferences"] });
+    expect(preferencesFor(legacy).frameShape).toBe("medallion");
   });
 });
