@@ -6,8 +6,15 @@ import { Layout } from "./Layout.js";
 const settingsScript = `
   const form = document.getElementById("display-settings");
   const preview = document.getElementById("daily-preview");
+  const navigation = document.getElementById("name-navigation");
+  const catalog = JSON.parse(navigation.dataset.names);
+  const todayIndex = Number(preview.dataset.nameNumber) - 1;
+  let nameIndex = todayIndex;
   const border = preview.querySelector("[data-preview-border]");
   const selectedPattern = () => form.querySelector('[name="pattern"]:checked');
+  function setImage(image, source) {
+    if (image.getAttribute("src") !== source) image.setAttribute("src", source);
+  }
   function resizeBorder() {
     if (preview.dataset.shape !== "rectangular") return;
     const { width, height } = border.getBoundingClientRect();
@@ -19,19 +26,57 @@ const settingsScript = `
   }
   function updatePreview() {
     const selected = selectedPattern();
+    const name = catalog[nameIndex];
+    const medallion = name.medallions[selected.dataset.borderStyle];
     preview.dataset.shape = form.elements.frame_shape.value;
     form.dataset.shape = preview.dataset.shape;
-    preview.querySelector("[data-preview-medallion]").src = selected.dataset.medallion;
-    form.querySelector("[data-frame-medallion]").src = selected.dataset.medallion;
-    form.querySelector("[data-frame-border]").src = selected.dataset.border;
+    setImage(preview.querySelector("[data-preview-medallion]"), medallion);
+    setImage(form.querySelector("[data-frame-medallion]"), medallion);
+    setImage(form.querySelector("[data-frame-border]"), selected.dataset.border);
+    for (const image of form.querySelectorAll(".pattern-medallion")) {
+      const pattern = image.closest("label").querySelector("input").dataset.borderStyle;
+      setImage(image, name.medallions[pattern]);
+    }
+    for (const image of document.querySelectorAll("[data-name-lettering]")) {
+      setImage(image, name.lettering);
+    }
+    for (const image of preview.querySelectorAll(".preview-arabic")) image.alt = name.arabic;
     for (const item of preview.querySelectorAll("[data-preference]")) {
       item.hidden = !form.elements[item.dataset.preference].checked;
     }
     resizeBorder();
   }
+  function showName(index) {
+    nameIndex = index;
+    const name = catalog[index];
+    preview.dataset.nameNumber = String(index + 1);
+    for (const item of preview.querySelectorAll("[data-name-text]")) {
+      item.textContent = name[item.dataset.nameText];
+    }
+    updatePreview();
+    navigation.querySelector("[data-name-position]").textContent =
+      "Name " + (index + 1) + " of " + catalog.length + (index === todayIndex ? " · Today" : "");
+  }
+  navigation.querySelector("[data-previous]").addEventListener("click", () => {
+    showName((nameIndex + catalog.length - 1) % catalog.length);
+  });
+  navigation.querySelector("[data-next]").addEventListener("click", () => {
+    showName((nameIndex + 1) % catalog.length);
+  });
+  navigation.querySelector("[data-today]").addEventListener("click", () => showName(todayIndex));
   form.addEventListener("change", updatePreview);
   new ResizeObserver(resizeBorder).observe(border);
+  navigation.hidden = false;
 `;
+
+const previewCatalog = JSON.stringify(NAMES.map(({ number, arabic, transliteration, english, meaning }) => ({
+  arabic,
+  transliteration,
+  english,
+  meaning,
+  lettering: letteringPath(number, "regular"),
+  medallions: Object.fromEntries(PATTERNS.map(({ id }) => [id, artworkPath(number, id, "regular")])),
+})));
 
 interface SettingsPageProps {
   pluginName: string;
@@ -62,16 +107,24 @@ export function renderSettingsPage({
       <a class="back-link" href={backUrl}>Back to TRMNL</a>
       <h1>Display settings</h1>
       {saved && <p role="status" class="banner banner-success">Preferences saved.</p>}
-      <section id="daily-preview" class="preview" data-shape={preferences.frameShape} aria-label="Today’s name preview">
+      <nav id="name-navigation" class="name-navigation" aria-label="Browse the 99 names" data-names={previewCatalog} hidden>
+        <p class="name-position" data-name-position="" role="status">Name {entry.number} of {NAMES.length} · Today</p>
+        <div class="name-navigation-buttons">
+          <button class="btn-secondary" type="button" data-previous="" aria-controls="daily-preview">Previous name</button>
+          <button class="btn-secondary" type="button" data-today="" aria-controls="daily-preview">Today’s name</button>
+          <button class="btn-secondary" type="button" data-next="" aria-controls="daily-preview">Next name</button>
+        </div>
+      </nav>
+      <section id="daily-preview" class="preview" data-name-number={entry.number} data-shape={preferences.frameShape} aria-label="Name preview">
         <div class="preview-border" aria-hidden="true">
           <img data-preview-border="" src={border} alt="" />
         </div>
         <img class="preview-arabic preview-medallion" data-preview-medallion="" src={medallion} alt={entry.arabic} lang="ar" />
-        <img class="preview-arabic preview-lettering" src={lettering} alt={entry.arabic} lang="ar" />
+        <img class="preview-arabic preview-lettering" data-name-lettering="" src={lettering} alt={entry.arabic} lang="ar" />
         <div class="preview-text">
-          <p class="preview-name" data-preference="show_transliteration" hidden={!preferences.showTransliteration}>{entry.transliteration}</p>
-          <p class="preview-gloss" data-preference="show_english" hidden={!preferences.showEnglish}>{entry.english}</p>
-          <p data-preference="show_explanation" hidden={!preferences.showExplanation}>{entry.meaning}</p>
+          <p class="preview-name" data-name-text="transliteration" data-preference="show_transliteration" hidden={!preferences.showTransliteration}>{entry.transliteration}</p>
+          <p class="preview-gloss" data-name-text="english" data-preference="show_english" hidden={!preferences.showEnglish}>{entry.english}</p>
+          <p data-name-text="meaning" data-preference="show_explanation" hidden={!preferences.showExplanation}>{entry.meaning}</p>
         </div>
       </section>
       <form method="post" action="/settings" id="display-settings" data-shape={preferences.frameShape}>
@@ -89,7 +142,7 @@ export function renderSettingsPage({
               <input type="radio" name="frame_shape" value="rectangular" checked={preferences.frameShape === "rectangular"} />
               <span class="frame-thumbnail" aria-hidden="true">
                 <img data-frame-border="" src={border} alt="" />
-                <img class="frame-lettering" src={lettering} alt="" />
+                <img class="frame-lettering" data-name-lettering="" src={lettering} alt="" />
               </span>
               <span>Rectangular border</span>
             </label>
@@ -104,14 +157,13 @@ export function renderSettingsPage({
               return <label class="artwork-option pattern-option">
                 <input
                   type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
-                  data-medallion={optionMedallion}
                   data-border={optionBorder}
                   data-border-style={option.art}
                 />
                 <img class="pattern-medallion" src={optionMedallion} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">
                   <img src={optionBorder} alt="" />
-                  <img class="pattern-lettering" src={lettering} alt="" />
+                  <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
                 </div>
                 <span>{option.label}</span>
               </label>;

@@ -33,6 +33,10 @@ const BASE_STYLES = `
   a { color: inherit; text-underline-offset: .24em; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .back-link, .hint { color: var(--muted); font-size: .9rem; }
+  .name-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 .75rem; }
+  .name-position { margin: 0; font-variant-numeric: tabular-nums; }
+  .name-navigation-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .name-navigation-buttons button { padding: .45rem .65rem; font-size: .9rem; }
   .home-hero, .preview { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1rem, 4vw, 3.5rem); }
   .home-hero { min-height: 55vh; }
   .home-hero img, .preview img, .artwork-option img { display: block; width: 100%; object-fit: contain; }
