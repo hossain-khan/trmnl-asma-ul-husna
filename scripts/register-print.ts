@@ -2,11 +2,12 @@
  * Print the exact URLs to paste into https://trmnl.com/plugins/my/new
  *
  * Usage:
+ *   npm run register:print
  *   npm run register:print -- https://your-worker.your-subdomain.workers.dev
  */
 export {};
 
-const baseArg = process.argv[2] || "https://trmnl-asma-ul-husna.YOUR_SUBDOMAIN.workers.dev";
+const baseArg = process.argv[2] || "https://asma-ul-husna.trmnl.us";
 const base = baseArg.replace(/\/+$/, "");
 
 console.log(`
@@ -26,9 +27,8 @@ Reminders:
 - Icon: upload assets/icon.png (512x512 recommended).
 - Categories: pick up to 3 from https://trmnl.com/api/categories.
 - Plugin Management URL must NOT include a query string of its own.
-- After saving, copy Client ID & Client Secret from https://trmnl.com/plugins/my
-  and store them with:
+- After saving, copy the Client ID from https://trmnl.com/plugins/my
+  and set the Worker runtime secrets:
     npx wrangler secret put TRMNL_CLIENT_ID
-    npx wrangler secret put TRMNL_CLIENT_SECRET
-    npx wrangler secret put SESSION_SECRET
+    openssl rand -hex 32 | npx wrangler secret put SESSION_SECRET
 `);

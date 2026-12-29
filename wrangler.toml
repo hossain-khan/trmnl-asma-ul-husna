@@ -34,5 +34,4 @@ SHOW_DEBUG_INSPECTOR = "false"
 
 # Secrets (set with `npx wrangler secret put <NAME>`, never commit values here):
 # - TRMNL_CLIENT_ID     : Client ID from https://trmnl.com/plugins/my (used as JWT `aud`)
-# - TRMNL_CLIENT_SECRET : Client Secret from https://trmnl.com/plugins/my (reserved)
 # - SESSION_SECRET      : Random 32+ char secret for signing Management UI session cookies

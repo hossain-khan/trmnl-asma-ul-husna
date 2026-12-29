@@ -3,15 +3,15 @@
 ## Release requirements
 
 - Record editorial sign-off on the [bundled names and rendered Arabic](../resources/names-data/README.md), including the source and terms for the snapshot wording.
-- Create a dedicated Cloudflare Workers KV namespace and put its ID in `wrangler.toml`. Deploy the Worker and its artwork assets. Keep `ALLOW_DEV_PREVIEW` and `SHOW_DEBUG_INSPECTOR` disabled in production.
-- In the [TRMNL developer portal](https://trmnl.com/plugins/my/new), create a development instance. Use **Asma ul Husna** as the name, **The 99 Names of Allah** as the description, [the marketplace PNG](../assets/icon.png) as the icon, and leave screen padding enabled. Use a supported refresh interval of 15 minutes so viewers can refresh near local midnight. Print the six endpoint URLs with `npm run register:print -- https://YOUR-WORKER-DOMAIN`.
-- Set `TRMNL_CLIENT_ID`, `TRMNL_CLIENT_SECRET`, and a random `SESSION_SECRET` as Worker secrets. Verify `/health` and the public setup and support URLs.
+- The production Worker serves [asma-ul-husna.trmnl.us](https://asma-ul-husna.trmnl.us) and uses the `TRMNL_ASMA_UL_HUSNA` namespace configured in [wrangler.toml](../wrangler.toml). For a separate deployment, use a dedicated KV namespace. Keep `ALLOW_DEV_PREVIEW` and `SHOW_DEBUG_INSPECTOR` disabled in production.
+- In the [TRMNL developer portal](https://trmnl.com/plugins/my/new), create a development instance. Use **Asma ul-Husna** as the name, **The 99 Names of Allah** as the description, [the marketplace PNG](../assets/icon.png) as the icon, and leave screen padding enabled. Use a supported refresh interval of 15 minutes so viewers can refresh near local midnight. Run `npm run register:print` to print the six endpoint URLs for the production domain.
+- Store the TRMNL Client ID as `TRMNL_CLIENT_ID` and a random `SESSION_SECRET` in the Worker's runtime secrets. Generate a new session secret with `openssl rand -hex 32` for initial setup. Verify the public health, setup, and support URLs.
 
 ## Development instance and hardware checklist
 
 1. Install from My Plugins and save a fresh instance. Confirm that its first display uses a shuffled name, rotating artwork, transliteration, and a short gloss.
 2. Add the four layouts to a playlist. Check Arabic joins and diacritics, contrast, and pattern lines on a one-bit device. Check supported portrait and color hardware where available. Use the [automated screenshots](../tests/LAYOUT_TESTS.md) to cover the remainder of the device matrix.
-3. Open **Configure**, pin each pattern, and try Arabic-only and all text enabled. Check the unsaved preview and **Save & Refresh on TRMNL**. Verify that the chosen artwork and short text arrive immediately, and that order changes preserve today's name and take effect the next local day.
+3. Open **Configure**, pin each pattern, and try Arabic-only and all text enabled. Check the live settings preview, then click **Save & Refresh on TRMNL**. Verify that a fresh Full preview shows the saved artwork and text. Confirm that order changes preserve today's name and take effect the next local day.
 4. Confirm that `/markup` completes under 2 seconds against the deployed Worker and that TRMNL loads both artwork sizes. Check a refresh after a skipped day. Uninstall and confirm its installation, lookup, and diagnostic keys are gone from KV.
 
 ## Review package
