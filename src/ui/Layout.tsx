@@ -94,6 +94,21 @@ const BASE_STYLES = `
   }
   .mihrab-thumbnail img { grid-area: 1 / 1; }
   .mihrab-thumbnail .pattern-lettering { width: 50%; height: 55%; }
+  .rotate-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+  }
+  .pattern-medallion.rotate-collage, .mihrab-thumbnail.rotate-collage { display: grid; }
+  .rotate-collage img { grid-area: auto; max-height: 4.1rem; }
+  .rotate-collage--square { max-width: 8.75rem; aspect-ratio: 1; }
+  form:is([data-shape="rectangular"], [data-shape="mihrab"]) .pattern-rectangle.rotate-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+  }
+  .pattern-rectangle.rotate-collage img, .mihrab-thumbnail.rotate-collage img { grid-area: auto; }
   .frame-scope { display: block; color: var(--muted); font-size: .8rem; }
   .preview[data-shape="mihrab"] { padding-top: clamp(2.5rem, 6vw, 4rem); }
   .preview[data-shape="mihrab"] [data-name-text="meaning"]:not([hidden]) {

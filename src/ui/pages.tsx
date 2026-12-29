@@ -48,9 +48,8 @@ const settingsScript = `
     setImage(form.querySelector("[data-frame-medallion]"), medallion);
     setImage(form.querySelector("[data-frame-border]"), selected.dataset.border);
     setImage(form.querySelector("[data-frame-mihrab]"), mihrab.dataset.mihrab);
-    for (const image of form.querySelectorAll(".pattern-medallion")) {
-      const pattern = image.closest("label").querySelector("input").dataset.borderStyle;
-      setImage(image, name.medallions[pattern]);
+    for (const image of form.querySelectorAll("[data-medallion-pattern]")) {
+      setImage(image, name.medallions[image.dataset.medallionPattern]);
     }
     for (const image of document.querySelectorAll("[data-name-lettering]")) {
       setImage(image, name.lettering);
@@ -113,14 +112,6 @@ export function renderSettingsPage({
   const lettering = letteringPath(entry.number, "regular");
   const base = trmnlBaseUrl.replace(/\/+$/, "");
   const backUrl = pluginSettingId ? `${base}/plugin_settings/${pluginSettingId}/edit` : `${base}/plugins`;
-  const dayPatterns = [
-    { id: "rotate", label: "Rotate patterns", art: today.rotatingPattern },
-    ...PATTERNS.map(({ id, label }) => ({ id, label, art: id })),
-  ];
-  const dayMihrabStyles = [
-    { id: "rotate", label: "Rotate styles", art: today.rotatingMihrabStyle },
-    ...MIHRAB_STYLES.map(({ id, label }) => ({ id, label, art: id })),
-  ];
   const selectedMihrabPref = preferences.mihrabStyle ?? "rotate";
 
   return (
@@ -181,19 +172,30 @@ export function renderSettingsPage({
         <fieldset class="mihrab-style-fieldset">
           <legend>Mihrab arch style</legend>
           <div class="mihrab-options">
-            {dayMihrabStyles.map((option) => {
-              const optionArch = mihrabPath(option.art, "og", "landscape");
+            <label class="artwork-option pattern-option">
+              <input
+                type="radio" name="mihrab_style" value="rotate" checked={selectedMihrabPref === "rotate"}
+                data-mihrab={mihrabPath(today.rotatingMihrabStyle, "og", "landscape")}
+                data-mihrab-style={today.rotatingMihrabStyle}
+              />
+              <div class="mihrab-thumbnail rotate-collage" aria-hidden="true">
+                {MIHRAB_STYLES.map(({ id }) => <img src={mihrabPath(id, "og", "landscape")} alt="" />)}
+              </div>
+              <span>Rotate daily <small class="frame-scope">Cycles all 4 styles</small></span>
+            </label>
+            {MIHRAB_STYLES.map(({ id, label }) => {
+              const optionArch = mihrabPath(id, "og", "landscape");
               return <label class="artwork-option pattern-option">
                 <input
-                  type="radio" name="mihrab_style" value={option.id} checked={selectedMihrabPref === option.id}
+                  type="radio" name="mihrab_style" value={id} checked={selectedMihrabPref === id}
                   data-mihrab={optionArch}
-                  data-mihrab-style={option.art}
+                  data-mihrab-style={id}
                 />
                 <div class="mihrab-thumbnail" aria-hidden="true">
                   <img src={optionArch} alt="" />
                   <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
                 </div>
-                <span>{option.label}</span>
+                <span>{label}</span>
               </label>;
             })}
           </div>
@@ -202,21 +204,35 @@ export function renderSettingsPage({
           <legend>Geometric artwork</legend>
           <p class="hint mihrab-fallback-hint">Used for the rectangular fallback border on Half Horizontal, Half Vertical, and Quadrant.</p>
           <div class="pattern-options">
-            {dayPatterns.map((option) => {
-              const optionMedallion = artworkPath(entry.number, option.art, "regular");
-              const optionBorder = borderPath(option.art, "og", "landscape", "full");
+            <label class="artwork-option pattern-option">
+              <input
+                type="radio" name="pattern" value="rotate" checked={preferences.pattern === "rotate"}
+                data-border={borderPath(today.rotatingPattern, "og", "landscape", "full")}
+                data-border-style={today.rotatingPattern}
+              />
+              <div class="pattern-medallion rotate-collage rotate-collage--square" aria-hidden="true">
+                {PATTERNS.map(({ id }) => <img data-medallion-pattern={id} src={artworkPath(entry.number, id, "regular")} alt="" />)}
+              </div>
+              <div class="pattern-rectangle rotate-collage" aria-hidden="true">
+                {PATTERNS.map(({ id }) => <img src={borderPath(id, "og", "landscape", "full")} alt="" />)}
+              </div>
+              <span>Rotate daily <small class="frame-scope">Cycles all 4 patterns</small></span>
+            </label>
+            {PATTERNS.map(({ id, label }) => {
+              const optionMedallion = artworkPath(entry.number, id, "regular");
+              const optionBorder = borderPath(id, "og", "landscape", "full");
               return <label class="artwork-option pattern-option">
                 <input
-                  type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
+                  type="radio" name="pattern" value={id} checked={preferences.pattern === id}
                   data-border={optionBorder}
-                  data-border-style={option.art}
+                  data-border-style={id}
                 />
-                <img class="pattern-medallion" src={optionMedallion} alt="" />
+                <img class="pattern-medallion" data-medallion-pattern={id} src={optionMedallion} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">
                   <img data-pattern-border="" src={optionBorder} alt="" />
                   <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
                 </div>
-                <span>{option.label}</span>
+                <span>{label}</span>
               </label>;
             })}
           </div>
