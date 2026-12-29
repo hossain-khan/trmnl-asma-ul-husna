@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { letteringPath, NAMES } from "../../src/core/data.js";
+import { letteringPath, NAMES, PATTERNS } from "../../src/core/data.js";
 import { serveNameArtwork, type NameRenderer } from "../../src/core/name-art.js";
 import { loadNameRenderer } from "../name-art-renderer.js";
 
@@ -16,7 +16,12 @@ describe("name SVG artwork", () => {
         expect(image).not.toMatch(/<text|<image|NaN|Infinity/);
       }
     }
-    expect(render(NAMES[84]!.arabic, "girih", "compact")).toContain("<polyline");
+    const medallions = new Set(PATTERNS.map(({ id }) => render(NAMES[84]!.arabic, id, "compact")));
+    expect(medallions.size).toBe(PATTERNS.length);
+    for (const svg of medallions) {
+      expect(svg).toContain('viewBox="0 0 960 960"');
+      expect(svg).toMatch(/<path d="M/);
+    }
   });
 
   it("serves the canonical artwork from cache and rejects names outside the catalog", async () => {

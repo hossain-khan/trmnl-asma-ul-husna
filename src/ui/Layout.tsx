@@ -75,7 +75,7 @@ const BASE_STYLES = `
   .card { max-width: 44rem; border-top: 1px solid var(--line); margin: 1.5rem 0; padding-top: .5rem; }
   fieldset { border: 0; border-top: 1px solid var(--line); padding: .9rem 0 0; margin: 1.75rem 0 0; min-width: 0; }
   legend { font-size: 1.35rem; padding: 0 .5rem 0 0; }
-  .pattern-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  .pattern-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
   .artwork-option { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: .4rem; text-align: center; padding: .5rem; border: 1px solid var(--line); cursor: pointer; }
   .artwork-option:has(> input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface); }
   .artwork-option:has(> input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }

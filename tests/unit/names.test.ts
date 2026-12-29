@@ -103,7 +103,7 @@ describe("the daily name", () => {
 
   it("rotates the art by calendar day unless fixed in preferences", () => {
     const instance = installation();
-    expect([0, 1, 2].map((day) => dailyName(instance, start + day * dayMs).pattern)).toEqual(["zellij", "girih", "rosette"]);
+    expect([0, 1, 2, 3].map((day) => dailyName(instance, start + day * dayMs).pattern)).toEqual(["zellij", "girih", "rosette", "strapwork"]);
     instance.preferences = { ...DEFAULT_PREFERENCES, pattern: "girih" };
     expect(dailyName(instance, start + 2 * dayMs).pattern).toBe("girih");
   });

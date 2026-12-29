@@ -266,7 +266,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(storedMihrab?.preferences?.mihrabStyle).toBe("celestial");
     const mihrabMarkup = await (await requestMarkup()).json() as { merge_variables: Record<string, unknown> };
     const resolved = mihrabMarkup.merge_variables.pattern;
-    expect(["zellij", "girih", "rosette"]).toContain(resolved);
+    expect(["zellij", "girih", "rosette", "strapwork"]).toContain(resolved);
     expect(mihrabMarkup.merge_variables).toMatchObject({
       frame_shape: "mihrab",
       mihrab_style: "celestial",

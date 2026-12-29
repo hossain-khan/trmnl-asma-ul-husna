@@ -60,6 +60,12 @@ function motifs(pattern: Pattern, compact: boolean) {
         edge: `<polygon points="${star(0, 16, compact ? 6 : 8, 7, 5)}"/><path d="M-15 16H-11 M11 16H15"/>`,
         pitch: 34,
       };
+    case "strapwork":
+      return {
+        corner: '<path d="M6 16 16 6 26 16 16 26Z M11 16 16 11 21 16 16 21Z M6 6H12 M6 6V12 M26 26H20 M26 26V20"/>',
+        edge: '<path d="M-20 12 -10 20 0 12 10 20 20 12 M-20 20 -10 12 0 20 10 12 20 20"/>',
+        pitch: 40,
+      };
   }
 }
 
@@ -248,7 +254,7 @@ export function serveBorderArtwork(
     return serveSvg(request, canonical, () => displayMihrab(style, profile, orientation), cache, waitUntil);
   }
 
-  const match = /^\/art\/borders\/(zellij|girih|rosette)\/(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
+  const match = /^\/art\/borders\/(zellij|girih|rosette|strapwork)\/(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
   const pattern = PATTERNS.find(({ id }) => id === match?.[1])?.id;
   if (!match || !pattern) return new Response("Artwork not found", { status: 404 });
 
