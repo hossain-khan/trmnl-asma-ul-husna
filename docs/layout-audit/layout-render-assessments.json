@@ -57,23 +57,23 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "99a0f70 + 4 corner-only Mihrab arch variations",
+  "audited_commit": "cd0d9a2 + 4 Quranic-illumination medallion variations",
   "variations": {
     "zellij": {
-      "label": "Zellij with default text",
-      "description": "Default Arabic, transliteration, and short English gloss with eight-point zellij artwork."
+      "label": "Andalusian Rub el Hizb with default text",
+      "description": "Default Arabic, transliteration, and short English gloss inside the interlocked Andalusian Rub el Hizb medallion."
     },
     "arabic_only": {
-      "label": "Girih with Arabic only",
-      "description": "The widest Arabic entry in girih artwork with supporting text disabled."
+      "label": "Persian girih with Arabic only",
+      "description": "The widest Arabic entry inside the 10-fold illuminated Persian girih medallion with supporting text disabled."
     },
     "long_gloss": {
-      "label": "Rosette with longest gloss",
-      "description": "Mamluk rosette artwork with the longest English gloss and explanation enabled."
+      "label": "Quranic shamsa with longest gloss",
+      "description": "16-lobed Quranic shamsa sunburst medallion with the longest English gloss and explanation enabled."
     },
     "long_explanation": {
-      "label": "Zellij with longest explanation",
-      "description": "Zellij artwork with the longest explanation enabled."
+      "label": "Interlaced strapwork with longest explanation",
+      "description": "8-fold interlaced geometric strapwork medallion with the longest explanation enabled."
     },
     "dark_mode": {
       "label": "Girih in dark mode",

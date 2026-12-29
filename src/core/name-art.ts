@@ -102,7 +102,7 @@ export async function serveNameArtwork(
   waitUntil?: (task: Promise<unknown>) => void,
 ): Promise<Response> {
   const url = new URL(request.url);
-  const match = /^\/art\/(lettering|zellij|girih|rosette)\/([1-9][0-9]?)-(regular|compact)\.svg$/.exec(url.pathname);
+  const match = /^\/art\/(lettering|zellij|girih|rosette|strapwork)\/([1-9][0-9]?)-(regular|compact)\.svg$/.exec(url.pathname);
   const entry = match && NAMES[Number(match[2]) - 1];
   const style = match && (match[1] === "lettering" ? "lettering" : PATTERNS.find(({ id }) => id === match[1])?.id);
   if (!match || !entry || !style) return new Response("Artwork not found", { status: 404 });

@@ -62,10 +62,10 @@ RSpec.describe 'Asma ul Husna' do
     all_text = %i[transliteration english explanation]
     mixed_text_devices = %w[og_png v2]
     scenarios = [
-      { id: 'zellij', label: 'Zellij with default text', pattern: 'zellij', number: 1 },
-      { id: 'arabic_only', label: 'Girih with Arabic only', pattern: 'girih', number: 85, fields: [] },
-      { id: 'long_gloss', label: 'Rosette with longest gloss', pattern: 'rosette', number: 80, fields: all_text },
-      { id: 'long_explanation', label: 'Zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text },
+      { id: 'zellij', label: 'Andalusian Rub el Hizb with default text', pattern: 'zellij', number: 1 },
+      { id: 'arabic_only', label: 'Persian girih with Arabic only', pattern: 'girih', number: 85, fields: [] },
+      { id: 'long_gloss', label: 'Quranic shamsa with longest gloss', pattern: 'rosette', number: 80, fields: all_text },
+      { id: 'long_explanation', label: 'Interlaced strapwork with longest explanation', pattern: 'strapwork', number: 94, fields: all_text },
       { id: 'dark_mode', label: 'Girih in dark mode', pattern: 'girih', number: 67, dark_mode: true },
       { id: 'large_text', label: 'Rosette at large text scale', pattern: 'rosette', number: 85, fields: all_text, text_scale: 'large' },
       { id: 'english_only', label: 'English meaning only', pattern: 'rosette', number: 80, fields: %i[english], devices: mixed_text_devices },

@@ -10,9 +10,10 @@ export const NAMES = ummah.data.names.map((entry) => ({
 }));
 
 export const PATTERNS = [
-  { id: "zellij", label: "Andalusian zellij" },
-  { id: "girih", label: "Persian and Central Asian girih" },
-  { id: "rosette", label: "Mamluk rosettes" },
+  { id: "zellij", label: "Andalusian Rub el Hizb" },
+  { id: "girih", label: "Persian girih" },
+  { id: "rosette", label: "Quranic shamsa" },
+  { id: "strapwork", label: "Interlaced strapwork" },
 ] as const;
 export type Pattern = (typeof PATTERNS)[number]["id"];
 

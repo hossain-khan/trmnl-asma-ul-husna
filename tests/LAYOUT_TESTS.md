@@ -11,10 +11,10 @@ TRMNL X appears as `v2` in the device column.
 
 | Scenario | Description | Devices | Passed | Failed | Total | Status |
 |---|---|---|---:|---:|---:|---|
-| `zellij` | Zellij with default text | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
-| `arabic_only` | Girih with Arabic only | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
-| `long_gloss` | Rosette with longest gloss | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
-| `long_explanation` | Zellij with longest explanation | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
+| `zellij` | Andalusian Rub el Hizb with default text | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
+| `arabic_only` | Persian girih with Arabic only | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
+| `long_gloss` | Quranic shamsa with longest gloss | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
+| `long_explanation` | Interlaced strapwork with longest explanation | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
 | `dark_mode` | Girih in dark mode | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
 | `large_text` | Rosette at large text scale | `og_png`, `og_bwry`, `v2`, `frame` | 32 | 0 | 32 | PASS |
 | `english_only` | English meaning only | `og_png`, `v2` | 16 | 0 | 16 | PASS |
@@ -46,7 +46,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 
 ## Visual Preview Gallery
 
-### `zellij` — Zellij with default text
+### `zellij` — Andalusian Rub el Hizb with default text
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -96,7 +96,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![zellij frame portrait full](images/zellij-frame-portrait-full.png)<br>PASS (1440×2560) | ![zellij frame portrait half_horizontal](images/zellij-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![zellij frame portrait half_vertical](images/zellij-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![zellij frame portrait quadrant](images/zellij-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `arabic_only` — Girih with Arabic only
+### `arabic_only` — Persian girih with Arabic only
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -146,7 +146,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![arabic_only frame portrait full](images/arabic_only-frame-portrait-full.png)<br>PASS (1440×2560) | ![arabic_only frame portrait half_horizontal](images/arabic_only-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![arabic_only frame portrait half_vertical](images/arabic_only-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![arabic_only frame portrait quadrant](images/arabic_only-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `long_gloss` — Rosette with longest gloss
+### `long_gloss` — Quranic shamsa with longest gloss
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -196,7 +196,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![long_gloss frame portrait full](images/long_gloss-frame-portrait-full.png)<br>PASS (1440×2560) | ![long_gloss frame portrait half_horizontal](images/long_gloss-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![long_gloss frame portrait half_vertical](images/long_gloss-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![long_gloss frame portrait quadrant](images/long_gloss-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `long_explanation` — Zellij with longest explanation
+### `long_explanation` — Interlaced strapwork with longest explanation
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
