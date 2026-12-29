@@ -144,6 +144,14 @@ export function renderSettingsPage({
           <legend>Frame shape</legend>
           <div class="frame-options">
             <label class="artwork-option frame-option">
+              <input type="radio" name="frame_shape" value="mihrab" checked={preferences.frameShape === "mihrab"} aria-describedby="mihrab-help" />
+              <span class="frame-thumbnail" aria-hidden="true">
+                <img data-frame-mihrab="" src={arch} alt="" />
+                <img class="frame-lettering" data-name-lettering="" src={lettering} alt="" />
+              </span>
+              <span>Mihrab arch <small class="frame-scope">Full layout only</small></span>
+            </label>
+            <label class="artwork-option frame-option">
               <input type="radio" name="frame_shape" value="medallion" checked={preferences.frameShape === "medallion"} />
               <span class="frame-thumbnail" aria-hidden="true">
                 <img data-frame-medallion="" src={medallion} alt="" />
@@ -157,14 +165,6 @@ export function renderSettingsPage({
                 <img class="frame-lettering" data-name-lettering="" src={lettering} alt="" />
               </span>
               <span>Rectangular border</span>
-            </label>
-            <label class="artwork-option frame-option">
-              <input type="radio" name="frame_shape" value="mihrab" checked={preferences.frameShape === "mihrab"} aria-describedby="mihrab-help" />
-              <span class="frame-thumbnail" aria-hidden="true">
-                <img data-frame-mihrab="" src={arch} alt="" />
-                <img class="frame-lettering" data-name-lettering="" src={lettering} alt="" />
-              </span>
-              <span>Mihrab arch <small class="frame-scope">Full layout only</small></span>
             </label>
           </div>
           <p id="mihrab-help" class="hint">On Half Horizontal, Half Vertical, and Quadrant, this style uses the rectangular border.</p>

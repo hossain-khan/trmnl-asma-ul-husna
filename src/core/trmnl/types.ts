@@ -21,7 +21,7 @@ export interface UserPreferences {
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   pattern: "rotate",
-  frameShape: "medallion",
+  frameShape: "mihrab",
   mihrabStyle: "rotate",
   showTransliteration: true,
   showEnglish: true,

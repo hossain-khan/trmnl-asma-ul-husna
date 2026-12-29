@@ -104,13 +104,19 @@ describe("the daily name", () => {
   it("rotates the art by calendar day unless fixed in preferences", () => {
     const instance = installation();
     expect([0, 1, 2, 3].map((day) => dailyName(instance, start + day * dayMs).pattern)).toEqual(["zellij", "girih", "rosette", "strapwork"]);
-    instance.preferences = { ...DEFAULT_PREFERENCES, pattern: "girih" };
+    expect([0, 1, 2, 3].map((day) => dailyName(instance, start + day * dayMs).mihrabStyle)).toEqual(["arabesque", "minimalist", "celestial", "zellige"]);
+    instance.preferences = { ...DEFAULT_PREFERENCES, pattern: "girih", mihrabStyle: "celestial" };
     expect(dailyName(instance, start + 2 * dayMs).pattern).toBe("girih");
+    expect(dailyName(instance, start + 2 * dayMs).mihrabStyle).toBe("celestial");
   });
 
-  it("uses medallions for older installations with no saved frame shape", () => {
-    const { frameShape: _frameShape, ...legacyPreferences } = DEFAULT_PREFERENCES;
+  it("defaults to Mihrab arch with daily rotation when no preferences are saved", () => {
+    const { frameShape: _frameShape, mihrabStyle: _mihrabStyle, ...legacyPreferences } = DEFAULT_PREFERENCES;
     const legacy = installation({ preferences: legacyPreferences as PluginInstallation["preferences"] });
-    expect(preferencesFor(legacy).frameShape).toBe("medallion");
+    expect(preferencesFor(legacy)).toMatchObject({
+      frameShape: "mihrab",
+      mihrabStyle: "rotate",
+      pattern: "rotate",
+    });
   });
 });
