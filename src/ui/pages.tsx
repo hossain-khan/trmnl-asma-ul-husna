@@ -117,7 +117,7 @@ export function renderSettingsPage({
   pluginName, trmnlBaseUrl, today, pluginSettingId, saved, debug, nonce,
 }: SettingsPageProps) {
   const { entry, pattern, mihrabStyle, preferences, requestedOrder, pendingOrder } = today;
-  const selectedScript = preferences.letteringStyle ?? "naskh";
+  const selectedScript = preferences.letteringStyle ?? "thuluth";
   const medallion = artworkPath(entry.number, pattern, "regular", selectedScript);
   const border = borderPath(pattern, "og", "landscape", "full");
   const arch = mihrabPath(mihrabStyle, "og", "landscape");

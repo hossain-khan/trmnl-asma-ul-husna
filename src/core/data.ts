@@ -26,8 +26,8 @@ export const MIHRAB_STYLES = [
 export type MihrabStyle = (typeof MIHRAB_STYLES)[number]["id"];
 
 export const LETTERING_STYLES = [
-  { id: "naskh", label: "Naskh (Amiri)" },
   { id: "thuluth", label: "Thuluth calligraphy" },
+  { id: "naskh", label: "Naskh (Amiri)" },
 ] as const;
 export type LetteringStyle = (typeof LETTERING_STYLES)[number]["id"];
 
@@ -68,7 +68,7 @@ export function preferencesFor(installation: PluginInstallation): UserPreference
     pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
     frameShape: isFrameShape(saved?.frameShape) ? saved.frameShape : DEFAULT_PREFERENCES.frameShape,
     mihrabStyle: isMihrabStyle(saved?.mihrabStyle) ? saved.mihrabStyle : "rotate",
-    letteringStyle: isLetteringStyle(saved?.letteringStyle) ? saved.letteringStyle : "naskh",
+    letteringStyle: isLetteringStyle(saved?.letteringStyle) ? saved.letteringStyle : DEFAULT_PREFERENCES.letteringStyle,
     showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
     showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
     showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,

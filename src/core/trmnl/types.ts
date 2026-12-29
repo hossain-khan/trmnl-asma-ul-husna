@@ -24,7 +24,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   pattern: "rotate",
   frameShape: "mihrab",
   mihrabStyle: "rotate",
-  letteringStyle: "naskh",
+  letteringStyle: "thuluth",
   showTransliteration: true,
   showEnglish: true,
   showExplanation: false,
