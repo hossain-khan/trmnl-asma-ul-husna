@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'base64'
 require 'json'
 
 RSpec.describe 'Asma ul Husna' do
@@ -45,9 +44,7 @@ RSpec.describe 'Asma ul Husna' do
     if rectangular
       profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
       vars['borders'] = VIEWS.to_h do |view|
-        path = "borders/#{pattern}/#{profile}-#{orientation}-#{view}"
-        png = File.binread(File.join(ROOT, "assets/public/art/#{path}.png"))
-        [view, "data:image/png;base64,#{Base64.strict_encode64(png)}"]
+        [view, artwork("borders/#{pattern}", profile, "#{orientation}-#{view}")]
       end
       vars['lettering_regular'] = artwork('lettering', number, 'regular')
       vars['lettering_compact'] = artwork('lettering', number, 'compact')

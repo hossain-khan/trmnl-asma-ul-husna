@@ -1,3 +1,4 @@
+import { serveSvg, svg, type ArtworkCache } from "./svg-art.js";
 import hbjs, { type HbInstance } from "harfbuzzjs/hbjs.js";
 import medallions from "../../assets/generated/medallions.json";
 import { NAMES, PATTERNS, nameArtworkPath, type ArtSize, type Pattern } from "./data.js";
@@ -92,12 +93,7 @@ export async function createNameRenderer(wasm: WebAssembly.Module, fontBytes: Ar
   };
 }
 
-function svg(width: number, height: number, content: string) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${content}</svg>`;
-}
-
 export type NameRenderer = Awaited<ReturnType<typeof createNameRenderer>>;
-type ArtworkCache = Pick<Cache, "match" | "put">;
 
 export async function serveNameArtwork(
   request: Request,
@@ -113,21 +109,8 @@ export async function serveNameArtwork(
 
   const size = match[3] === "compact" ? "compact" : "regular";
   const canonical = new URL(nameArtworkPath(entry.number, style, size), url.origin);
-  const versioned = url.searchParams.get("v") === canonical.searchParams.get("v");
-  const key = new Request(canonical);
-  let response = await cache?.match(key).catch(() => undefined);
-  if (!response) {
+  return serveSvg(request, canonical, async () => {
     const render = await getRenderer();
-    response = new Response(render(entry.arabic, style, size), { headers: {
-      "Content-Type": "image/svg+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=2592000, immutable",
-      "X-Content-Type-Options": "nosniff",
-    } });
-    if (cache && waitUntil) waitUntil(cache.put(key, response.clone()).catch(() => undefined));
-  }
-  const headers = new Headers(response.headers);
-  // TRMNL loads this public image as a CSS mask from a different origin.
-  headers.set("Access-Control-Allow-Origin", "*");
-  if (!versioned) headers.set("Cache-Control", "public, max-age=300");
-  return new Response(request.method === "HEAD" ? null : response.body, { headers });
+    return render(entry.arabic, style, size);
+  }, cache, waitUntil);
 }

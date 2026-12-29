@@ -207,7 +207,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(explanationSettings.status).toBe(200);
     const savedHtml = await explanationSettings.text();
     expect(savedHtml).toContain('data-shape="rectangular"');
-    expect(savedHtml).toContain("/art/borders/rosette/og-landscape-full.png");
+    expect(savedHtml).toContain("/art/borders/rosette/og-landscape-full.svg");
     expect((await store.getByUuid(uuid))?.preferences).toEqual({
       pattern: "rosette",
       frameShape: "rectangular",
@@ -229,10 +229,10 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         lettering_regular: expect.stringContaining("/art/lettering/"),
         lettering_compact: expect.stringContaining("/art/lettering/"),
         borders: {
-          full: expect.stringContaining("/art/borders/rosette/og-landscape-full.png"),
-          half_horizontal: expect.stringContaining("/art/borders/rosette/og-landscape-half_horizontal.png"),
-          half_vertical: expect.stringContaining("/art/borders/rosette/og-landscape-half_vertical.png"),
-          quadrant: expect.stringContaining("/art/borders/rosette/og-landscape-quadrant.png"),
+          full: expect.stringContaining("/art/borders/rosette/og-landscape-full.svg"),
+          half_horizontal: expect.stringContaining("/art/borders/rosette/og-landscape-half_horizontal.svg"),
+          half_vertical: expect.stringContaining("/art/borders/rosette/og-landscape-half_vertical.svg"),
+          quadrant: expect.stringContaining("/art/borders/rosette/og-landscape-quadrant.svg"),
         },
         art_regular: expect.stringContaining("/art/rosette/"),
         art_compact: expect.stringContaining("/art/rosette/"),

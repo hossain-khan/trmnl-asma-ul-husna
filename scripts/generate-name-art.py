@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build reusable frame ornaments and the marketplace icon."""
 import hashlib
-from io import BytesIO
 import json
 from math import cos, pi, sin
 from pathlib import Path
@@ -10,7 +9,6 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "assets/fonts/Amiri-Bold.ttf"
-OUTPUT = ROOT / "assets/public/art"
 CANVAS = 960
 CENTER = CANVAS / 2
 
@@ -83,86 +81,6 @@ def rosette(draw, compact):
 
 PATTERNS = {"zellij": zellij, "girih": girih, "rosette": rosette}
 
-# Width and height inside the TRMNL layout, excluding its title bar.
-FRAME_SIZES = {
-    "og": {
-        "landscape": ((780, 410), (780, 193), (385, 428), (385, 193)),
-        "portrait": ((460, 730), (460, 353), (225, 748), (225, 353)),
-    },
-    "x": {
-        "landscape": ((1836, 1278), (1836, 617), (909, 1310), (909, 617)),
-        "portrait": ((1368, 1746), (1368, 851), (675, 1778), (675, 851)),
-    },
-    "frame": {
-        "landscape": ((2540, 1370), (2540, 673), (1265, 1388), (1265, 673)),
-        "portrait": ((1420, 2490), (1420, 1233), (705, 2508), (705, 1233)),
-    },
-}
-FRAME_VIEWS = ("full", "half_horizontal", "half_vertical", "quadrant")
-
-
-def indexed_mask(alpha):
-    output = alpha.point([round(value / 17) for value in range(256)]).convert("P")
-    output.putpalette([0, 0, 0] * 16)
-    output.info["transparency"] = bytes(range(0, 256, 17))
-    return output
-
-
-def rectangular_border(pattern, dimensions, compact, corner_detail):
-    scale = 1152 / max(dimensions)
-    width, height = (round(length * scale) for length in dimensions)
-    alpha = Image.new("L", (width, height))
-    draw = ImageDraw.Draw(alpha)
-    unit = min(width, height)
-    ink = max(2, round(unit * .008))
-    outer = max(3, round(unit * .009))
-    rail = unit * (.045 if compact else .059)
-    corner = unit * (.079 if compact else .122)
-
-    draw.rectangle((outer, outer, width - outer - 1, height - outer - 1), outline=255, width=ink)
-    draw.rectangle((rail, rail, width - rail - 1, height - rail - 1), outline=255, width=ink)
-
-    for x, sx in ((rail, 1), (width - rail - 1, -1)):
-        for y, sy in ((rail, 1), (height - rail - 1, -1)):
-            def corner_path(points):
-                return [(x + sx * corner * u, y + sy * corner * v) for u, v in points]
-
-            # Clear the crossing of the inner rails before drawing the corner ornament.
-            for axis in (((-.09, 0), (.79, 0)), ((0, -.09), (0, .79))):
-                draw.line(corner_path(axis), fill=0, width=ink * 3)
-            if pattern == "zellij":
-                motif = ((.85, 0), (.64, .17), (.39, .17), (.39, .36), (.17, .36), (.17, .64), (0, .85))
-            elif pattern == "girih":
-                motif = ((.85, 0), (.57, .15), (.34, .40), (.50, .54), (.26, .68), (0, .85))
-            else:
-                motif = ((.85, 0), (.70, .09), (.57, .26), (.39, .32), (.32, .48), (.22, .67), (0, .85))
-            draw.line(corner_path(motif), fill=255, width=ink, joint="curve")
-            center = (x + sx * corner * .22, y + sy * corner * .22)
-            points = {"zellij": 8, "girih": 5, "rosette": 12}[pattern]
-            outline(draw, star(points, corner * .25, corner * .16, center=center), ink)
-            if corner_detail:
-                center = (x + sx * corner * .67, y + sy * corner * .67)
-                draw.polygon(star(4, corner * .12, corner * .063, center=center), fill=255)
-
-    if not compact:
-        for x, y in ((rail/2, height/2), (width-rail/2, height/2)):
-            draw.polygon(star(4, rail * .31, rail * .18, center=(x, y)), fill=255)
-        for y in (rail/2, height-rail/2):
-            center = (width/2, y)
-            if pattern == "zellij":
-                for offset in (-.85, 0, .85):
-                    radius = rail * (.30 if offset == 0 else .17)
-                    draw.polygon(star(4, radius, radius * .57, center=(center[0] + offset * rail, y)), fill=255)
-            elif pattern == "girih":
-                for offset in (-.20, .20):
-                    outline(draw, star(4, rail * .37, rail * .20, center=(center[0] + offset * rail, y)), ink)
-            else:
-                outline(draw, star(12, rail * .38, rail * .23, center=center), ink)
-                for offset in (-.76, .76):
-                    draw.polygon(star(4, rail * .16, rail * .08, center=(center[0] + offset * rail, y)), fill=255)
-    return indexed_mask(alpha)
-
-
 class SvgMedallion:
     """Record the same ornament geometry as SVG elements on a 960-unit canvas."""
 
@@ -216,22 +134,6 @@ def main():
     (generated / "medallions.json").write_text(ornaments)
     digest.update(ornaments.encode())
 
-    def save(image, path):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with BytesIO() as buffer:
-            image.save(buffer, format="PNG", bits=4, optimize=True)
-            png = buffer.getvalue()
-        path.write_bytes(png)
-        digest.update(png)
-
-    for pattern in PATTERNS:
-        for profile, orientations in FRAME_SIZES.items():
-            for orientation, dimensions in orientations.items():
-                for view, size in zip(FRAME_VIEWS, dimensions):
-                    border = rectangular_border(
-                        pattern, size, compact=view in ("half_horizontal", "quadrant"), corner_detail=view == "full",
-                    )
-                    save(border, OUTPUT / "borders" / pattern / f"{profile}-{orientation}-{view}.png")
     write_icon()
     manifest = ROOT / "assets/generated/manifest.json"
     manifest.parent.mkdir(parents=True, exist_ok=True)

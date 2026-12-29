@@ -147,6 +147,7 @@ export function letteringPath(number: number, size: ArtSize): string {
   return nameArtworkPath(number, "lettering", size);
 }
 
+export const BORDER_VERSION = "1";
 export const FRAME_VIEWS = ["full", "half_horizontal", "half_vertical", "quadrant"] as const;
 
 export function borderPath(
@@ -155,5 +156,5 @@ export function borderPath(
   orientation: "landscape" | "portrait",
   view: (typeof FRAME_VIEWS)[number],
 ): string {
-  return `/art/borders/${pattern}/${profile}-${orientation}-${view}.png?v=${revision}`;
+  return `/art/borders/${pattern}/${profile}-${orientation}-${view}.svg?v=${BORDER_VERSION}`;
 }

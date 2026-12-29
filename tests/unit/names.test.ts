@@ -1,12 +1,10 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  borderPath, dailyName, FRAME_VIEWS, localDay, NAMES, PATTERNS,
+  dailyName, localDay, NAMES, PATTERNS,
   preferencesFor, scheduleFor, scheduleOrder,
 } from "../../src/core/data.js";
 import { DEFAULT_PREFERENCES, type PluginInstallation } from "../../src/core/trmnl/types.js";
 import corrections from "../../resources/names-data/reviewed-corrections.json";
-import { fileURLToPath } from "node:url";
 
 const start = Date.UTC(2026, 0, 1, 14);
 const dayMs = 86_400_000;
@@ -39,22 +37,6 @@ describe("Ummah catalog and shipped artwork", () => {
       for (const key of ["arabic", "transliteration", "english", "meaning"] as const) {
         expect(entry[key].trim()).not.toBe("");
       }
-    }
-  });
-
-  it("ships a border for each pattern, layout, and device profile", () => {
-    const paths: string[] = [];
-    for (const { id } of PATTERNS) {
-      for (const profile of ["og", "x", "frame"] as const) {
-        for (const orientation of ["landscape", "portrait"] as const) {
-          for (const view of FRAME_VIEWS) paths.push(borderPath(id, profile, orientation, view));
-        }
-      }
-    }
-    for (const path of paths) {
-      const asset = new URL(`../../assets/public${path}`, import.meta.url);
-      const png = readFileSync(fileURLToPath(asset));
-      expect(png.toString("ascii", 1, 4)).toBe("PNG");
     }
   });
 

@@ -1,23 +1,34 @@
 import { raw } from "hono/html";
-import { artworkPath, borderPath, dailyName, letteringPath, NAMES, PATTERNS } from "../core/data.js";
+import { artworkPath, borderPath, BORDER_VERSION, dailyName, letteringPath, NAMES, PATTERNS } from "../core/data.js";
 import { DebugInspector, type SettingsDebugContext } from "./DebugInspector.js";
 import { Layout } from "./Layout.js";
 
 const settingsScript = `
   const form = document.getElementById("display-settings");
   const preview = document.getElementById("daily-preview");
+  const border = preview.querySelector("[data-preview-border]");
+  const selectedPattern = () => form.querySelector('[name="pattern"]:checked');
+  function resizeBorder() {
+    if (preview.dataset.shape !== "rectangular") return;
+    const { width, height } = border.getBoundingClientRect();
+    if (!width || !height) return;
+    const bucket = (size) => Math.max(64, Math.min(1024, Math.round(size / 16) * 16));
+    const source = "/art/borders/" + selectedPattern().dataset.borderStyle
+      + "/preview-" + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}";
+    if (border.getAttribute("src") !== source) border.setAttribute("src", source);
+  }
   function updatePreview() {
-    const selected = form.querySelector('[name="pattern"]:checked');
+    const selected = selectedPattern();
     preview.dataset.shape = form.elements.frame_shape.value;
     form.dataset.shape = preview.dataset.shape;
     preview.querySelector("[data-preview-medallion]").src = selected.dataset.medallion;
-    preview.querySelector("[data-preview-border]").src = selected.dataset.border;
-    preview.querySelector("[data-preview-border-portrait]").srcset = selected.dataset.borderPortrait;
     for (const item of preview.querySelectorAll("[data-preference]")) {
       item.hidden = !form.elements[item.dataset.preference].checked;
     }
+    resizeBorder();
   }
   form.addEventListener("change", updatePreview);
+  new ResizeObserver(resizeBorder).observe(border);
 `;
 
 interface SettingsPageProps {
@@ -47,10 +58,9 @@ export function renderSettingsPage({
       <h1>Display settings</h1>
       {saved && <p role="status" class="banner banner-success">Preferences saved.</p>}
       <section id="daily-preview" class="preview" data-shape={preferences.frameShape} aria-label="Today’s name preview">
-        <picture class="preview-border" aria-hidden="true">
-          <source media="(max-width: 38rem)" data-preview-border-portrait="" srcset={borderPath(pattern, "og", "portrait", "full")} />
+        <div class="preview-border" aria-hidden="true">
           <img data-preview-border="" src={borderPath(pattern, "og", "landscape", "full")} alt="" />
-        </picture>
+        </div>
         <img class="preview-arabic preview-medallion" data-preview-medallion="" src={artworkPath(entry.number, pattern, "regular")} alt={entry.arabic} lang="ar" />
         <img class="preview-arabic preview-lettering" src={letteringPath(entry.number, "regular")} alt={entry.arabic} lang="ar" />
         <div class="preview-text">
@@ -81,8 +91,7 @@ export function renderSettingsPage({
                 <input
                   type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
                   data-medallion={artworkPath(entry.number, option.art, "regular")}
-                  data-border={borderPath(option.art, "og", "landscape", "full")}
-                  data-border-portrait={borderPath(option.art, "og", "portrait", "full")}
+                  data-border-style={option.art}
                 />
                 <img class="pattern-medallion" src={artworkPath(entry.number, option.art, "regular")} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">

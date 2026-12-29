@@ -1,3 +1,4 @@
+import { serveBorderArtwork } from "../../core/border-art.js";
 import hbWasm from "harfbuzzjs/hb.wasm";
 import amiriBold from "../../../assets/fonts/Amiri-Bold.ttf";
 import { createNameRenderer, serveNameArtwork, type NameRenderer } from "../../core/name-art.js";
@@ -37,11 +38,14 @@ export default {
   async fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
     const path = new URL(request.url).pathname;
     if ((request.method === "GET" || request.method === "HEAD") && path.startsWith("/art/") && path.endsWith(".svg")) {
+      const cache = (caches as CacheStorage & { default: Cache }).default;
+      const waitUntil = (task: Promise<unknown>) => ctx.waitUntil(task);
+      if (path.startsWith("/art/borders/")) return serveBorderArtwork(request, cache, waitUntil);
       return serveNameArtwork(
         request,
         () => renderer ??= createNameRenderer(hbWasm, amiriBold),
-        (caches as CacheStorage & { default: Cache }).default,
-        (task) => ctx.waitUntil(task),
+        cache,
+        waitUntil,
       );
     }
     const store = new CloudflareKvStore(env.PLUGIN_KV);

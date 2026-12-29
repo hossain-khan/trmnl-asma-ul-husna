@@ -57,7 +57,7 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "cf1cbb4 + Worker SVG name artwork",
+  "audited_commit": "ff7cc6c + adaptive SVG rectangular borders",
   "variations": {
     "zellij": {
       "label": "Zellij with default text",
@@ -3246,7 +3246,7 @@
       "image": "tests/images/rectangular_zellij-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-landscape-half_horizontal",
@@ -3257,7 +3257,7 @@
       "image": "tests/images/rectangular_zellij-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-landscape-half_vertical",
@@ -3268,7 +3268,7 @@
       "image": "tests/images/rectangular_zellij-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-landscape-quadrant",
@@ -3279,7 +3279,7 @@
       "image": "tests/images/rectangular_zellij-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-portrait-full",
@@ -3290,7 +3290,7 @@
       "image": "tests/images/rectangular_zellij-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-portrait-half_horizontal",
@@ -3301,7 +3301,7 @@
       "image": "tests/images/rectangular_zellij-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-portrait-half_vertical",
@@ -3312,7 +3312,7 @@
       "image": "tests/images/rectangular_zellij-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-og_png-portrait-quadrant",
@@ -3323,7 +3323,7 @@
       "image": "tests/images/rectangular_zellij-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-landscape-full",
@@ -3334,7 +3334,7 @@
       "image": "tests/images/rectangular_zellij-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-landscape-half_horizontal",
@@ -3345,7 +3345,7 @@
       "image": "tests/images/rectangular_zellij-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-landscape-half_vertical",
@@ -3356,7 +3356,7 @@
       "image": "tests/images/rectangular_zellij-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-landscape-quadrant",
@@ -3367,7 +3367,7 @@
       "image": "tests/images/rectangular_zellij-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-portrait-full",
@@ -3378,7 +3378,7 @@
       "image": "tests/images/rectangular_zellij-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-portrait-half_horizontal",
@@ -3389,7 +3389,7 @@
       "image": "tests/images/rectangular_zellij-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-portrait-half_vertical",
@@ -3400,7 +3400,7 @@
       "image": "tests/images/rectangular_zellij-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_zellij-v2-portrait-quadrant",
@@ -3411,7 +3411,7 @@
       "image": "tests/images/rectangular_zellij-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-landscape-full",
@@ -3422,7 +3422,7 @@
       "image": "tests/images/rectangular_girih-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-landscape-half_horizontal",
@@ -3446,7 +3446,7 @@
       "image": "tests/images/rectangular_girih-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-landscape-quadrant",
@@ -3470,7 +3470,7 @@
       "image": "tests/images/rectangular_girih-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-portrait-half_horizontal",
@@ -3481,7 +3481,7 @@
       "image": "tests/images/rectangular_girih-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-portrait-half_vertical",
@@ -3492,7 +3492,7 @@
       "image": "tests/images/rectangular_girih-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-og_png-portrait-quadrant",
@@ -3503,7 +3503,7 @@
       "image": "tests/images/rectangular_girih-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-landscape-full",
@@ -3514,7 +3514,7 @@
       "image": "tests/images/rectangular_girih-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-landscape-half_horizontal",
@@ -3525,7 +3525,7 @@
       "image": "tests/images/rectangular_girih-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-landscape-half_vertical",
@@ -3536,7 +3536,7 @@
       "image": "tests/images/rectangular_girih-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-landscape-quadrant",
@@ -3547,7 +3547,7 @@
       "image": "tests/images/rectangular_girih-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-portrait-full",
@@ -3558,7 +3558,7 @@
       "image": "tests/images/rectangular_girih-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-portrait-half_horizontal",
@@ -3569,7 +3569,7 @@
       "image": "tests/images/rectangular_girih-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-portrait-half_vertical",
@@ -3580,7 +3580,7 @@
       "image": "tests/images/rectangular_girih-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_girih-v2-portrait-quadrant",
@@ -3591,7 +3591,7 @@
       "image": "tests/images/rectangular_girih-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-landscape-full",
@@ -3602,7 +3602,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-landscape-half_horizontal",
@@ -3613,7 +3613,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-landscape-half_vertical",
@@ -3624,7 +3624,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-landscape-quadrant",
@@ -3635,7 +3635,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-portrait-full",
@@ -3646,7 +3646,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-portrait-half_horizontal",
@@ -3657,7 +3657,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-portrait-half_vertical",
@@ -3668,7 +3668,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-og_bwry-portrait-quadrant",
@@ -3679,7 +3679,7 @@
       "image": "tests/images/rectangular_rosette-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-landscape-full",
@@ -3690,7 +3690,7 @@
       "image": "tests/images/rectangular_rosette-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-landscape-half_horizontal",
@@ -3701,7 +3701,7 @@
       "image": "tests/images/rectangular_rosette-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-landscape-half_vertical",
@@ -3712,7 +3712,7 @@
       "image": "tests/images/rectangular_rosette-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-landscape-quadrant",
@@ -3723,7 +3723,7 @@
       "image": "tests/images/rectangular_rosette-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-portrait-full",
@@ -3734,7 +3734,7 @@
       "image": "tests/images/rectangular_rosette-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-portrait-half_horizontal",
@@ -3745,7 +3745,7 @@
       "image": "tests/images/rectangular_rosette-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-portrait-half_vertical",
@@ -3756,7 +3756,7 @@
       "image": "tests/images/rectangular_rosette-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_rosette-frame-portrait-quadrant",
@@ -3767,7 +3767,7 @@
       "image": "tests/images/rectangular_rosette-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeated edge motifs stay within the layout and leave clear space around the Arabic and supporting text."
     },
     {
       "id": "rectangular_dark-og_png-landscape-full",
@@ -3778,7 +3778,7 @@
       "image": "tests/images/rectangular_dark-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-landscape-half_horizontal",
@@ -3789,7 +3789,7 @@
       "image": "tests/images/rectangular_dark-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-landscape-half_vertical",
@@ -3800,7 +3800,7 @@
       "image": "tests/images/rectangular_dark-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-landscape-quadrant",
@@ -3811,7 +3811,7 @@
       "image": "tests/images/rectangular_dark-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-portrait-full",
@@ -3822,7 +3822,7 @@
       "image": "tests/images/rectangular_dark-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The rectangular border stays inside the screen margins, with the Arabic centered above the enabled supporting text."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-portrait-half_horizontal",
@@ -3833,7 +3833,7 @@
       "image": "tests/images/rectangular_dark-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The shallow landscape panel keeps the border clear of the title bar and the Arabic balanced with its short supporting text."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-portrait-half_vertical",
@@ -3844,7 +3844,7 @@
       "image": "tests/images/rectangular_dark-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The tall panel centers the Arabic and enabled supporting text inside the rectangular frame."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     },
     {
       "id": "rectangular_dark-og_png-portrait-quadrant",
@@ -3855,7 +3855,7 @@
       "image": "tests/images/rectangular_dark-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "The simplified corner details remain distinct around the Arabic and enabled short text in the compact quadrant."
+      "assessment": "The repeating rosette border and centered Arabic render in white with clear separation on the dark canvas."
     }
   ]
 }
