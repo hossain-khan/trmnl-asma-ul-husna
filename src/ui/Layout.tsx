@@ -22,9 +22,10 @@ const BASE_STYLES = `
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: var(--ink);
-    opacity: .05;
-    mask: url("/patterns/zellij.svg") center top / 7rem 7rem repeat;
+    background: radial-gradient(ellipse 80% 55% at 50% 18%, #d4a13b 0%, #a97c28 52%, #745b2f 100%);
+    opacity: .14;
+    mask: url("/patterns/zellij.svg") center top / 8.5rem 14.72rem repeat;
+    -webkit-mask: url("/patterns/zellij.svg") center top / 8.5rem 14.72rem repeat;
   }
   .patterned-page main { position: relative; }
   h1, h2, legend, .preview-name { font-family: Georgia, serif; font-weight: 500; }
@@ -156,7 +157,10 @@ const BASE_STYLES = `
   }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #14231f; --surface: #1c302a; --ink: #f5f1e7; --muted: #b8c6bd; --line: #566d62; --accent: #e3eddd; --on-accent: #16251f; }
-    .patterned-page::before { background: white; }
+    .patterned-page::before {
+      background: radial-gradient(ellipse 80% 55% at 50% 18%, #f4cc6c 0%, #c69638 52%, #7a5e25 100%);
+      opacity: .13;
+    }
     .home-hero img, .preview img, .artwork-option img { filter: invert(1); }
   }
 `;
