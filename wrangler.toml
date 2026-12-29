@@ -14,13 +14,10 @@ type = "Text"
 globs = ["**/*.liquid"]
 fallthrough = true
 
-# Workers KV namespace for storing user installations, tokens, preferences, and cached data.
-# IMPORTANT: When cloning this template, create your OWN KV namespace:
-#   npx wrangler kv namespace create PLUGIN_KV
-# and replace the `id` below with your returned 32-char Namespace ID.
+# TRMNL_ASMA_UL_HUSNA stores installations, access tokens, preferences, and display schedules.
 [[kv_namespaces]]
 binding = "PLUGIN_KV"
-id = "00000000000000000000000000000000"
+id = "05a8285d5d564f5b82d790317105b884"
 
 [assets]
 directory = "./assets/public"

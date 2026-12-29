@@ -33,4 +33,4 @@ npm run names:compare
 - [Artwork source and font license](GETTING_STARTED.md#regenerate-the-artwork)
 - [Marketplace and deployment checklist](docs/GOING_LIVE.md)
 
-The Cloudflare Worker uses Hono and TRMNL Framework 3.4. The catalog and artwork ship with the Worker. KV holds installations and their display schedules. The Worker uses a local placeholder KV ID until a production namespace is configured.
+The Cloudflare Worker uses Hono and TRMNL Framework 3.4. The catalog and artwork ship with the Worker. The `PLUGIN_KV` binding points to the `TRMNL_ASMA_UL_HUSNA` namespace, which holds installations and their display schedules.
