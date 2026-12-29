@@ -30,7 +30,8 @@ npm run names:compare
 
 - [Screenshot gallery](tests/LAYOUT_TESTS.md) and [layout audit](docs/layout-audit/layout-audit-report.html)
 - [Dataset provenance and editorial review](resources/names-data/README.md)
+- [Technical architecture](ARCHITECTURE.md)
 - [Artwork source and font license](GETTING_STARTED.md#regenerate-the-artwork)
 - [Marketplace and deployment checklist](docs/GOING_LIVE.md)
 
-The Cloudflare Worker uses Hono and TRMNL Framework 3.4. The catalog and artwork ship with the Worker. The `PLUGIN_KV` binding points to the `TRMNL_ASMA_UL_HUSNA` namespace, which holds installations and their display schedules.
+The Cloudflare Worker uses Hono and returns Liquid for TRMNL Framework 3.4. It bundles the name catalog and generates SVG artwork on demand. The `PLUGIN_KV` binding points to the `TRMNL_ASMA_UL_HUSNA` namespace, which holds installations and their display schedules.
