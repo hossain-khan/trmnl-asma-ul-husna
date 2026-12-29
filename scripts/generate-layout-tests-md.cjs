@@ -22,8 +22,8 @@ const DEVICE_ORIENTATIONS = [
   { device: 'og_png', orientation: 'portrait', label: 'TRMNL OG (`og_png`) — Portrait (480×800)' },
   { device: 'og_bwry', orientation: 'landscape', label: 'TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)' },
   { device: 'og_bwry', orientation: 'portrait', label: 'TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)' },
-  { device: 'v2', orientation: 'landscape', label: 'TRMNL X (`v2`) — Landscape (1040×780)' },
-  { device: 'v2', orientation: 'portrait', label: 'TRMNL X (`v2`) — Portrait (780×1040)' },
+  { device: 'v2', orientation: 'landscape', label: 'TRMNL X (`v2`) — Landscape (1872×1404)' },
+  { device: 'v2', orientation: 'portrait', label: 'TRMNL X (`v2`) — Portrait (1404×1872)' },
   { device: 'frame', orientation: 'landscape', label: 'TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)' },
   { device: 'frame', orientation: 'portrait', label: 'TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)' },
 ];
@@ -125,6 +125,8 @@ function main() {
 
   // 1. Pass/Fail Summary Table
   lines.push('## Summary by Scenario');
+  lines.push('');
+  lines.push('TRMNL X appears as `v2` in the device column.');
   lines.push('');
   lines.push('| Scenario | Description | Devices | Passed | Failed | Total | Status |');
   lines.push('|---|---|---|---:|---:|---:|---|');

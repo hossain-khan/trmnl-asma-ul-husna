@@ -2,7 +2,7 @@
 
 The [gallery](../../tests/LAYOUT_TESTS.md) contains TRMNL Framework 3.4 renders across OG monochrome, OG color, X, and Frame. The matrix exercises landscape and portrait in all four layouts and covers the three art families, long English content, dark mode, and large text.
 
-OG monochrome covers all eight combinations of transliteration, English meaning, and explanation. The five mixed settings each have their own gallery section. Frame has a dedicated case for the longest explanation at large text scale. For the explanation-only case, expect the explanation in Full and Half Vertical and centered Arabic artwork in the two compact layouts.
+OG monochrome (`og_png`) and TRMNL X (`v2`) both cover all eight combinations of transliteration, English meaning, and explanation. The five mixed settings each have their own gallery section. Frame has a dedicated case for the longest explanation at large text scale. For the explanation-only case, expect the explanation in Full and Half Vertical and centered Arabic artwork in the two compact layouts.
 
 ```sh
 npm run test:visual

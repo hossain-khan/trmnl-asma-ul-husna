@@ -403,27 +403,27 @@
       </div>
       <div class="hero-meta">
         <span>Updated: <strong>2026-12-29</strong></span>
-        <span>Commit: <strong class="mono-id">b4c5bc4 + settings test expansion</strong></span>
+        <span>Commit: <strong class="mono-id">91fdd1c + TRMNL X settings coverage</strong></span>
         <span>Source: <strong>tests/LAYOUT_TESTS.md / tests/images/</strong></span>
-        <span>Summary: <strong>✅ 228 · ⚠️ 12 · ❌ 0</strong></span>
+        <span>Summary: <strong>✅ 268 · ⚠️ 12 · ❌ 0</strong></span>
       </div>
     </header>
 
     <section class="stats-grid" aria-label="Audit Summary">
       <div class="stat-card">
         <div class="stat-label">Total Renderings</div>
-        <div class="stat-value">240</div>
+        <div class="stat-value">280</div>
         <div class="stat-pct">100.0% of tests/images/</div>
       </div>
       <div class="stat-card stat-card--pass">
         <div class="stat-label">✅ Pass</div>
-        <div class="stat-value">228</div>
-        <div class="stat-pct">95.0%</div>
+        <div class="stat-value">268</div>
+        <div class="stat-pct">95.7%</div>
       </div>
       <div class="stat-card stat-card--warning">
         <div class="stat-label">⚠️ Warning</div>
         <div class="stat-value">12</div>
-        <div class="stat-pct">5.0%</div>
+        <div class="stat-pct">4.3%</div>
       </div>
       <div class="stat-card stat-card--broken">
         <div class="stat-label">❌ Broken</div>
@@ -585,10 +585,10 @@
                 <div class="mono-id">english_only</div>
               </td>
               <td>The longest English gloss appears alone with Mamluk rosette artwork.</td>
-              <td class="num"><span class="pill pill--pass">8</span></td>
+              <td class="num"><span class="pill pill--pass">16</span></td>
               <td class="num"><span class="pill pill--warning">0</span></td>
               <td class="num"><span class="pill pill--broken">0</span></td>
-              <td class="num"><strong>8</strong></td>
+              <td class="num"><strong>16</strong></td>
               <td class="actions-col">
                 <button type="button" class="btn-link" data-jump-variation="english_only">
                   Filter &rarr;
@@ -602,10 +602,10 @@
                 <div class="mono-id">transliteration_only</div>
               </td>
               <td>The longest transliteration appears alone with girih artwork.</td>
-              <td class="num"><span class="pill pill--pass">6</span></td>
+              <td class="num"><span class="pill pill--pass">14</span></td>
               <td class="num"><span class="pill pill--warning">2</span></td>
               <td class="num"><span class="pill pill--broken">0</span></td>
-              <td class="num"><strong>8</strong></td>
+              <td class="num"><strong>16</strong></td>
               <td class="actions-col">
                 <button type="button" class="btn-link" data-jump-variation="transliteration_only">
                   Filter &rarr;
@@ -619,10 +619,10 @@
                 <div class="mono-id">explanation_only</div>
               </td>
               <td>The longest explanation appears by itself where supported, with zellij artwork.</td>
-              <td class="num"><span class="pill pill--pass">8</span></td>
+              <td class="num"><span class="pill pill--pass">16</span></td>
               <td class="num"><span class="pill pill--warning">0</span></td>
               <td class="num"><span class="pill pill--broken">0</span></td>
-              <td class="num"><strong>8</strong></td>
+              <td class="num"><strong>16</strong></td>
               <td class="actions-col">
                 <button type="button" class="btn-link" data-jump-variation="explanation_only">
                   Filter &rarr;
@@ -636,10 +636,10 @@
                 <div class="mono-id">english_explanation</div>
               </td>
               <td>The English gloss and longest explanation share the reading area with girih artwork.</td>
-              <td class="num"><span class="pill pill--pass">8</span></td>
+              <td class="num"><span class="pill pill--pass">16</span></td>
               <td class="num"><span class="pill pill--warning">0</span></td>
               <td class="num"><span class="pill pill--broken">0</span></td>
-              <td class="num"><strong>8</strong></td>
+              <td class="num"><strong>16</strong></td>
               <td class="actions-col">
                 <button type="button" class="btn-link" data-jump-variation="english_explanation">
                   Filter &rarr;
@@ -653,10 +653,10 @@
                 <div class="mono-id">transliteration_explanation</div>
               </td>
               <td>The longest transliteration and an explanation are shown with rosette artwork.</td>
-              <td class="num"><span class="pill pill--pass">6</span></td>
+              <td class="num"><span class="pill pill--pass">14</span></td>
               <td class="num"><span class="pill pill--warning">2</span></td>
               <td class="num"><span class="pill pill--broken">0</span></td>
-              <td class="num"><strong>8</strong></td>
+              <td class="num"><strong>16</strong></td>
               <td class="actions-col">
                 <button type="button" class="btn-link" data-jump-variation="transliteration_explanation">
                   Filter &rarr;
@@ -774,7 +774,7 @@
 
         <button type="button" id="filter-reset" class="btn-reset">Reset</button>
 
-        <span id="row-count" class="row-count">Showing 240 of 240</span>
+        <span id="row-count" class="row-count">Showing 280 of 280</span>
       </div>
 
       <div class="table-wrap">
@@ -11013,6 +11013,1686 @@
                 <span class="pill pill--pass">✅ Pass</span>
               </td>
               <td class="assessment-cell">The short text stays readable at large scale with the compact artwork.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="english_only-v2-landscape-full english_only english meaning only v2 trmnl x landscape full full pass the long meaning reads as a single caption beside the rosette in landscape and below it in portrait.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-landscape-full.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for english_only-v2-landscape-full"
+                >
+                  <img src="../../tests/images/english_only-v2-landscape-full.png" alt="English meaning only (english_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long meaning reads as a single caption beside the rosette in landscape and below it in portrait.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="english_only-v2-landscape-half_horizontal english_only english meaning only v2 trmnl x landscape half_horizontal half horizontal pass the rosette and english caption fit with a clear separation.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for english_only-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/english_only-v2-landscape-half_horizontal.png" alt="English meaning only (english_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rosette and English caption fit with a clear separation.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="english_only-v2-landscape-half_vertical english_only english meaning only v2 trmnl x landscape half_vertical half vertical pass the longest english meaning stays on one line below the rosette in both orientations.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for english_only-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/english_only-v2-landscape-half_vertical.png" alt="English meaning only (english_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The longest English meaning stays on one line below the rosette in both orientations.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="english_only-v2-landscape-quadrant english_only english meaning only v2 trmnl x landscape quadrant quadrant pass the longest english meaning fits on one line and leaves the rosette distinct.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-landscape-quadrant.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for english_only-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/english_only-v2-landscape-quadrant.png" alt="English meaning only (english_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The longest English meaning fits on one line and leaves the rosette distinct.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="english_only-v2-portrait-full english_only english meaning only v2 trmnl x portrait full full pass the long meaning reads as a single caption beside the rosette in landscape and below it in portrait.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-portrait-full.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for english_only-v2-portrait-full"
+                >
+                  <img src="../../tests/images/english_only-v2-portrait-full.png" alt="English meaning only (english_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long meaning reads as a single caption beside the rosette in landscape and below it in portrait.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="english_only-v2-portrait-half_horizontal english_only english meaning only v2 trmnl x portrait half_horizontal half horizontal pass the rosette and english caption fit with a clear separation.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for english_only-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/english_only-v2-portrait-half_horizontal.png" alt="English meaning only (english_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The rosette and English caption fit with a clear separation.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="english_only-v2-portrait-half_vertical english_only english meaning only v2 trmnl x portrait half_vertical half vertical pass the longest english meaning stays on one line below the rosette in both orientations.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for english_only-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/english_only-v2-portrait-half_vertical.png" alt="English meaning only (english_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The longest English meaning stays on one line below the rosette in both orientations.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="english_only-v2-portrait-quadrant english_only english meaning only v2 trmnl x portrait quadrant quadrant pass the longest english meaning fits on one line and leaves the rosette distinct.  "
+            >
+              <td>
+                <div class="cell-title">English meaning only</div>
+                <div class="mono-id">english_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_only-v2-portrait-quadrant.png"
+                  data-lightbox-caption="English meaning only (english_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for english_only-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/english_only-v2-portrait-quadrant.png" alt="English meaning only (english_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The longest English meaning fits on one line and leaves the rosette distinct.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="transliteration_only-v2-landscape-full transliteration_only transliteration only v2 trmnl x landscape full full pass the long transliteration is the only supporting line beside or below the girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-landscape-full.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-landscape-full"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-landscape-full.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration is the only supporting line beside or below the girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="transliteration_only-v2-landscape-half_horizontal transliteration_only transliteration only v2 trmnl x landscape half_horizontal half horizontal pass the long transliteration fits with the girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-landscape-half_horizontal.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits with the girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="transliteration_only-v2-landscape-half_vertical transliteration_only transliteration only v2 trmnl x landscape half_vertical half vertical pass the long transliteration stays on one centered line beneath the medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-landscape-half_vertical.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration stays on one centered line beneath the medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="transliteration_only-v2-landscape-quadrant transliteration_only transliteration only v2 trmnl x landscape quadrant quadrant pass the long transliteration fits on one line with the simplified medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-landscape-quadrant.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits on one line with the simplified medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="transliteration_only-v2-portrait-full transliteration_only transliteration only v2 trmnl x portrait full full pass the long transliteration is the only supporting line beside or below the girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-portrait-full.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-portrait-full"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-portrait-full.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration is the only supporting line beside or below the girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="transliteration_only-v2-portrait-half_horizontal transliteration_only transliteration only v2 trmnl x portrait half_horizontal half horizontal pass the long transliteration fits with the girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-portrait-half_horizontal.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits with the girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="transliteration_only-v2-portrait-half_vertical transliteration_only transliteration only v2 trmnl x portrait half_vertical half vertical pass the long transliteration stays on one centered line beneath the medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-portrait-half_vertical.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration stays on one centered line beneath the medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="transliteration_only-v2-portrait-quadrant transliteration_only transliteration only v2 trmnl x portrait quadrant quadrant pass the long transliteration fits on one line with the simplified medallion.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration only</div>
+                <div class="mono-id">transliteration_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_only-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_only-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/transliteration_only-v2-portrait-quadrant.png" alt="Transliteration only (transliteration_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits on one line with the simplified medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="explanation_only-v2-landscape-full explanation_only explanation only v2 trmnl x landscape full full pass the complete explanation sits in a reading block with the zellij medallion.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-landscape-full.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-landscape-full"
+                >
+                  <img src="../../tests/images/explanation_only-v2-landscape-full.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The complete explanation sits in a reading block with the zellij medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="explanation_only-v2-landscape-half_horizontal explanation_only explanation only v2 trmnl x landscape half_horizontal half horizontal pass the compact view centers the artwork on its own.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/explanation_only-v2-landscape-half_horizontal.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The compact view centers the artwork on its own.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="explanation_only-v2-landscape-half_vertical explanation_only explanation only v2 trmnl x landscape half_vertical half vertical pass the complete explanation wraps under the medallion in the narrow column.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/explanation_only-v2-landscape-half_vertical.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The complete explanation wraps under the medallion in the narrow column.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="explanation_only-v2-landscape-quadrant explanation_only explanation only v2 trmnl x landscape quadrant quadrant pass the enlarged medallion stands alone in the quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/explanation_only-v2-landscape-quadrant.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The enlarged medallion stands alone in the quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="explanation_only-v2-portrait-full explanation_only explanation only v2 trmnl x portrait full full pass the complete explanation sits in a reading block with the zellij medallion.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-portrait-full.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-portrait-full"
+                >
+                  <img src="../../tests/images/explanation_only-v2-portrait-full.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The complete explanation sits in a reading block with the zellij medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="explanation_only-v2-portrait-half_horizontal explanation_only explanation only v2 trmnl x portrait half_horizontal half horizontal pass the compact view centers the artwork on its own.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/explanation_only-v2-portrait-half_horizontal.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The compact view centers the artwork on its own.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="explanation_only-v2-portrait-half_vertical explanation_only explanation only v2 trmnl x portrait half_vertical half vertical pass the complete explanation wraps under the medallion in the narrow column.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/explanation_only-v2-portrait-half_vertical.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The complete explanation wraps under the medallion in the narrow column.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="explanation_only"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="explanation_only-v2-portrait-quadrant explanation_only explanation only v2 trmnl x portrait quadrant quadrant pass the enlarged medallion stands alone in the quadrant.  "
+            >
+              <td>
+                <div class="cell-title">Explanation only</div>
+                <div class="mono-id">explanation_only</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/explanation_only-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for explanation_only-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/explanation_only-v2-portrait-quadrant.png" alt="Explanation only (explanation_only) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The enlarged medallion stands alone in the quadrant.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="english_explanation-v2-landscape-full english_explanation english meaning and explanation v2 trmnl x landscape full full pass the english gloss and the full explanation share a reading block with clear separation.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-landscape-full.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-landscape-full"
+                >
+                  <img src="../../tests/images/english_explanation-v2-landscape-full.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The English gloss and the full explanation share a reading block with clear separation.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="english_explanation-v2-landscape-half_horizontal english_explanation english meaning and explanation v2 trmnl x landscape half_horizontal half horizontal pass the english gloss remains beside or below the compact girih artwork.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/english_explanation-v2-landscape-half_horizontal.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The English gloss remains beside or below the compact girih artwork.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="english_explanation-v2-landscape-half_vertical english_explanation english meaning and explanation v2 trmnl x landscape half_vertical half vertical pass the gloss sits on its own line and the long explanation wraps below it without overlap.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/english_explanation-v2-landscape-half_vertical.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The gloss sits on its own line and the long explanation wraps below it without overlap.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="english_explanation-v2-landscape-quadrant english_explanation english meaning and explanation v2 trmnl x landscape quadrant quadrant pass the short english gloss sits with the simplified girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-landscape-quadrant.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/english_explanation-v2-landscape-quadrant.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The short English gloss sits with the simplified girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="english_explanation-v2-portrait-full english_explanation english meaning and explanation v2 trmnl x portrait full full pass the english gloss and the full explanation share a reading block with clear separation.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-portrait-full.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-portrait-full"
+                >
+                  <img src="../../tests/images/english_explanation-v2-portrait-full.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The English gloss and the full explanation share a reading block with clear separation.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="english_explanation-v2-portrait-half_horizontal english_explanation english meaning and explanation v2 trmnl x portrait half_horizontal half horizontal pass the english gloss remains beside or below the compact girih artwork.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/english_explanation-v2-portrait-half_horizontal.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The English gloss remains beside or below the compact girih artwork.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="english_explanation-v2-portrait-half_vertical english_explanation english meaning and explanation v2 trmnl x portrait half_vertical half vertical pass the gloss sits on its own line and the long explanation wraps below it without overlap.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/english_explanation-v2-portrait-half_vertical.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The gloss sits on its own line and the long explanation wraps below it without overlap.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="english_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="english_explanation-v2-portrait-quadrant english_explanation english meaning and explanation v2 trmnl x portrait quadrant quadrant pass the short english gloss sits with the simplified girih medallion.  "
+            >
+              <td>
+                <div class="cell-title">English meaning and explanation</div>
+                <div class="mono-id">english_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/english_explanation-v2-portrait-quadrant.png"
+                  data-lightbox-caption="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for english_explanation-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/english_explanation-v2-portrait-quadrant.png" alt="English meaning and explanation (english_explanation) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The short English gloss sits with the simplified girih medallion.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="transliteration_explanation-v2-landscape-full transliteration_explanation transliteration and explanation v2 trmnl x landscape full full pass the explanation follows the long transliteration directly, with the rosette held apart.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-landscape-full.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-landscape-full"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-landscape-full.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The explanation follows the long transliteration directly, with the rosette held apart.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="transliteration_explanation-v2-landscape-half_horizontal transliteration_explanation transliteration and explanation v2 trmnl x landscape half_horizontal half horizontal pass the long transliteration fits with the compact rosette.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-landscape-half_horizontal.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits with the compact rosette.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="transliteration_explanation-v2-landscape-half_vertical transliteration_explanation transliteration and explanation v2 trmnl x landscape half_vertical half vertical pass the explanation follows the transliteration without an empty gloss line.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-landscape-half_vertical.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The explanation follows the transliteration without an empty gloss line.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="transliteration_explanation-v2-landscape-quadrant transliteration_explanation transliteration and explanation v2 trmnl x landscape quadrant quadrant pass the transliteration fits on one line with the simplified rosette and its two-line arabic name.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-landscape-quadrant.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The transliteration fits on one line with the simplified rosette and its two-line Arabic name.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="transliteration_explanation-v2-portrait-full transliteration_explanation transliteration and explanation v2 trmnl x portrait full full pass the explanation follows the long transliteration directly, with the rosette held apart.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-portrait-full.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-portrait-full"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-portrait-full.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The explanation follows the long transliteration directly, with the rosette held apart.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="transliteration_explanation-v2-portrait-half_horizontal transliteration_explanation transliteration and explanation v2 trmnl x portrait half_horizontal half horizontal pass the long transliteration fits with the compact rosette.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-portrait-half_horizontal.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The long transliteration fits with the compact rosette.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="transliteration_explanation-v2-portrait-half_vertical transliteration_explanation transliteration and explanation v2 trmnl x portrait half_vertical half vertical pass the explanation follows the transliteration without an empty gloss line.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-portrait-half_vertical.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The explanation follows the transliteration without an empty gloss line.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+
+            <tr
+              data-status="pass"
+              data-variation="transliteration_explanation"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="transliteration_explanation-v2-portrait-quadrant transliteration_explanation transliteration and explanation v2 trmnl x portrait quadrant quadrant pass the transliteration fits on one line with the simplified rosette and its two-line arabic name.  "
+            >
+              <td>
+                <div class="cell-title">Transliteration and explanation</div>
+                <div class="mono-id">transliteration_explanation</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/transliteration_explanation-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for transliteration_explanation-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/transliteration_explanation-v2-portrait-quadrant.png" alt="Transliteration and explanation (transliteration_explanation) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">The transliteration fits on one line with the simplified rosette and its two-line Arabic name.</td>
               <td class="issues-cell"><span class="muted">None</span></td>
             </tr>
 

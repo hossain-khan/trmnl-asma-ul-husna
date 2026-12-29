@@ -46,7 +46,7 @@ RSpec.describe 'Asma ul Husna' do
   context 'data variation scenarios' do
     default_text = %i[transliteration english]
     all_text = %i[transliteration english explanation]
-    og = %w[og_png]
+    mixed_text_devices = %w[og_png v2]
     scenarios = [
       { id: 'zellij', label: 'Zellij with default text', pattern: 'zellij', number: 1 },
       { id: 'arabic_only', label: 'Girih with Arabic only', pattern: 'girih', number: 85, fields: [] },
@@ -54,11 +54,11 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'long_explanation', label: 'Zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text },
       { id: 'dark_mode', label: 'Girih in dark mode', pattern: 'girih', number: 67, dark_mode: true },
       { id: 'large_text', label: 'Rosette at large text scale', pattern: 'rosette', number: 85, fields: all_text, text_scale: 'large' },
-      { id: 'english_only', label: 'English meaning only', pattern: 'rosette', number: 80, fields: %i[english], devices: og },
-      { id: 'transliteration_only', label: 'Transliteration only', pattern: 'girih', number: 85, fields: %i[transliteration], devices: og },
-      { id: 'explanation_only', label: 'Explanation only', pattern: 'zellij', number: 94, fields: %i[explanation], devices: og },
-      { id: 'english_explanation', label: 'English meaning and explanation', pattern: 'girih', number: 94, fields: %i[english explanation], devices: og },
-      { id: 'transliteration_explanation', label: 'Transliteration and explanation', pattern: 'rosette', number: 85, fields: %i[transliteration explanation], devices: og },
+      { id: 'english_only', label: 'English meaning only', pattern: 'rosette', number: 80, fields: %i[english], devices: mixed_text_devices },
+      { id: 'transliteration_only', label: 'Transliteration only', pattern: 'girih', number: 85, fields: %i[transliteration], devices: mixed_text_devices },
+      { id: 'explanation_only', label: 'Explanation only', pattern: 'zellij', number: 94, fields: %i[explanation], devices: mixed_text_devices },
+      { id: 'english_explanation', label: 'English meaning and explanation', pattern: 'girih', number: 94, fields: %i[english explanation], devices: mixed_text_devices },
+      { id: 'transliteration_explanation', label: 'Transliteration and explanation', pattern: 'rosette', number: 85, fields: %i[transliteration explanation], devices: mixed_text_devices },
       { id: 'frame_long_explanation', label: 'Longest explanation at large text scale', pattern: 'zellij', number: 94, fields: all_text, devices: %w[frame], text_scale: 'large' }
     ]
 
