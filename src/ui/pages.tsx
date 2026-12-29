@@ -22,6 +22,8 @@ const settingsScript = `
     preview.dataset.shape = form.elements.frame_shape.value;
     form.dataset.shape = preview.dataset.shape;
     preview.querySelector("[data-preview-medallion]").src = selected.dataset.medallion;
+    form.querySelector("[data-frame-medallion]").src = selected.dataset.medallion;
+    form.querySelector("[data-frame-border]").src = selected.dataset.border;
     for (const item of preview.querySelectorAll("[data-preference]")) {
       item.hidden = !form.elements[item.dataset.preference].checked;
     }
@@ -45,6 +47,9 @@ export function renderSettingsPage({
   pluginName, trmnlBaseUrl, today, pluginSettingId, saved, debug, nonce,
 }: SettingsPageProps) {
   const { entry, pattern, preferences, requestedOrder, pendingOrder } = today;
+  const medallion = artworkPath(entry.number, pattern, "regular");
+  const border = borderPath(pattern, "og", "landscape", "full");
+  const lettering = letteringPath(entry.number, "regular");
   const base = trmnlBaseUrl.replace(/\/+$/, "");
   const backUrl = pluginSettingId ? `${base}/plugin_settings/${pluginSettingId}/edit` : `${base}/plugins`;
   const dayPatterns = [
@@ -59,10 +64,10 @@ export function renderSettingsPage({
       {saved && <p role="status" class="banner banner-success">Preferences saved.</p>}
       <section id="daily-preview" class="preview" data-shape={preferences.frameShape} aria-label="Today’s name preview">
         <div class="preview-border" aria-hidden="true">
-          <img data-preview-border="" src={borderPath(pattern, "og", "landscape", "full")} alt="" />
+          <img data-preview-border="" src={border} alt="" />
         </div>
-        <img class="preview-arabic preview-medallion" data-preview-medallion="" src={artworkPath(entry.number, pattern, "regular")} alt={entry.arabic} lang="ar" />
-        <img class="preview-arabic preview-lettering" src={letteringPath(entry.number, "regular")} alt={entry.arabic} lang="ar" />
+        <img class="preview-arabic preview-medallion" data-preview-medallion="" src={medallion} alt={entry.arabic} lang="ar" />
+        <img class="preview-arabic preview-lettering" src={lettering} alt={entry.arabic} lang="ar" />
         <div class="preview-text">
           <p class="preview-name" data-preference="show_transliteration" hidden={!preferences.showTransliteration}>{entry.transliteration}</p>
           <p class="preview-gloss" data-preference="show_english" hidden={!preferences.showEnglish}>{entry.english}</p>
@@ -73,34 +78,44 @@ export function renderSettingsPage({
         <fieldset>
           <legend>Frame shape</legend>
           <div class="frame-options">
-            <label class="checkbox-row">
+            <label class="artwork-option frame-option">
               <input type="radio" name="frame_shape" value="medallion" checked={preferences.frameShape === "medallion"} />
-              Medallion
+              <span class="frame-thumbnail" aria-hidden="true">
+                <img data-frame-medallion="" src={medallion} alt="" />
+              </span>
+              <span>Medallion</span>
             </label>
-            <label class="checkbox-row">
+            <label class="artwork-option frame-option">
               <input type="radio" name="frame_shape" value="rectangular" checked={preferences.frameShape === "rectangular"} />
-              Rectangular border
+              <span class="frame-thumbnail" aria-hidden="true">
+                <img data-frame-border="" src={border} alt="" />
+                <img class="frame-lettering" src={lettering} alt="" />
+              </span>
+              <span>Rectangular border</span>
             </label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Geometric artwork</legend>
           <div class="pattern-options">
-            {dayPatterns.map((option) => (
-              <label class="pattern-option">
+            {dayPatterns.map((option) => {
+              const optionMedallion = artworkPath(entry.number, option.art, "regular");
+              const optionBorder = borderPath(option.art, "og", "landscape", "full");
+              return <label class="artwork-option pattern-option">
                 <input
                   type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
-                  data-medallion={artworkPath(entry.number, option.art, "regular")}
+                  data-medallion={optionMedallion}
+                  data-border={optionBorder}
                   data-border-style={option.art}
                 />
-                <img class="pattern-medallion" src={artworkPath(entry.number, option.art, "regular")} alt="" />
+                <img class="pattern-medallion" src={optionMedallion} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">
-                  <img src={borderPath(option.art, "og", "landscape", "full")} alt="" />
-                  <img class="pattern-lettering" src={letteringPath(entry.number, "regular")} alt="" />
+                  <img src={optionBorder} alt="" />
+                  <img class="pattern-lettering" src={lettering} alt="" />
                 </div>
                 <span>{option.label}</span>
-              </label>
-            ))}
+              </label>;
+            })}
           </div>
         </fieldset>
         <div class="settings-options">
