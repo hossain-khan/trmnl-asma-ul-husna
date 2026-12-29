@@ -30,7 +30,7 @@ directory = "./assets/public"
 [vars]
 # Public plugin metadata shown in your Management UI and /docs Knowledge Base
 PLUGIN_NAME = "Asma ul Husna"
-PLUGIN_DESCRIPTION = "The 99 Names of Allah"
+PLUGIN_DESCRIPTION = "The 99 Beautiful Names of Allah"
 TRMNL_BASE_URL = "https://trmnl.com"
 # Set to "true" ONLY in local dev (.dev.vars) to allow unauthenticated `trmnlp serve` previews
 ALLOW_DEV_PREVIEW = "false"

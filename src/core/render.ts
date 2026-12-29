@@ -29,7 +29,7 @@ export function buildMarkupResponse(params: {
   const orientation = params.device?.orientation?.toLowerCase() === "portrait" ||
     (!params.device?.orientation && width < height) ? "portrait" : "landscape";
   const url = (path: string) => new URL(path, params.origin).href;
-  const script = preferences.letteringStyle ?? "naskh";
+  const script = preferences.letteringStyle ?? "thuluth";
   return {
     ...COMPOSED_VIEWS,
     merge_variables: {

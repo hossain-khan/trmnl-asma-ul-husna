@@ -6,7 +6,7 @@ import { DEFAULT_PREFERENCES, type AppConfig } from "../../src/core/trmnl/types.
 
 const TEST_CONFIG: AppConfig = {
   pluginName: "Asma ul Husna",
-  pluginDescription: "The 99 Names of Allah",
+  pluginDescription: "The 99 Beautiful Names of Allah",
   trmnlBaseUrl: "https://trmnl.com",
   clientId: "client_test_123",
   sessionSecret: "super-secret-session-key-at-least-32-chars",
@@ -115,6 +115,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(settingsHtml).toContain('name="frame_shape" value="mihrab" checked=""');
     expect(settingsHtml).toContain('name="mihrab_style" value="rotate" checked=""');
     expect(settingsHtml).toContain('name="pattern" value="rotate" checked=""');
+    expect(settingsHtml).toContain('name="lettering_style" value="thuluth" checked=""');
     expect(settingsHtml).toContain('name="frame_shape" value="medallion"');
     expect(settingsHtml).toContain('name="frame_shape" value="rectangular"');
     expect(settingsHtml).toContain("Render diagnostics");
@@ -182,7 +183,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(markupJson.merge_variables.explanation).not.toBe("");
     expect(markupJson.merge_variables.pattern).toBe("girih");
     expect(markupJson.merge_variables.frame_shape).toBe("mihrab");
-    expect(markupJson.merge_variables.art_regular).toContain("/art/girih/");
+    expect(markupJson.merge_variables.art_regular).toContain("/art/thuluth/girih/");
     expect((await store.getByUuid(uuid))?.schedule?.changes.at(-1)?.order).toBe("canonical");
 
     const markupRes2 = await requestMarkup();
@@ -215,7 +216,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       pattern: "rosette",
       frameShape: "rectangular",
       mihrabStyle: "rotate",
-      letteringStyle: "naskh",
+      letteringStyle: "thuluth",
       showTransliteration: false,
       showEnglish: false,
       showExplanation: true,
@@ -231,16 +232,16 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         explanation: markupJson.merge_variables.explanation,
         pattern: "rosette",
         frame_shape: "rectangular",
-        lettering_regular: expect.stringContaining("/art/lettering/"),
-        lettering_compact: expect.stringContaining("/art/lettering/"),
+        lettering_regular: expect.stringContaining("/art/thuluth/lettering/"),
+        lettering_compact: expect.stringContaining("/art/thuluth/lettering/"),
         borders: {
           full: expect.stringContaining("/art/borders/rosette/og-landscape-full.svg"),
           half_horizontal: expect.stringContaining("/art/borders/rosette/og-landscape-half_horizontal.svg"),
           half_vertical: expect.stringContaining("/art/borders/rosette/og-landscape-half_vertical.svg"),
           quadrant: expect.stringContaining("/art/borders/rosette/og-landscape-quadrant.svg"),
         },
-        art_regular: expect.stringContaining("/art/rosette/"),
-        art_compact: expect.stringContaining("/art/rosette/"),
+        art_regular: expect.stringContaining("/art/thuluth/rosette/"),
+        art_compact: expect.stringContaining("/art/thuluth/rosette/"),
       },
     });
 

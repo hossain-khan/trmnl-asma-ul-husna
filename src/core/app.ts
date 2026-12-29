@@ -491,7 +491,7 @@ export function createApp(deps: AppDependencies): Hono {
     const existingPrefs = preferencesFor(installation);
     const shape = form.frame_shape ?? existingPrefs.frameShape;
     const mihrabStyle = form.mihrab_style ?? existingPrefs.mihrabStyle ?? "rotate";
-    const letteringStyle = form.lettering_style ?? existingPrefs.letteringStyle ?? "naskh";
+    const letteringStyle = form.lettering_style ?? existingPrefs.letteringStyle ?? DEFAULT_PREFERENCES.letteringStyle ?? "thuluth";
     if (
       (order !== "shuffle" && order !== "canonical") ||
       (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern)) ||

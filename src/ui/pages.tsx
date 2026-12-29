@@ -117,7 +117,7 @@ export function renderSettingsPage({
   pluginName, trmnlBaseUrl, today, pluginSettingId, saved, debug, nonce,
 }: SettingsPageProps) {
   const { entry, pattern, mihrabStyle, preferences, requestedOrder, pendingOrder } = today;
-  const selectedScript = preferences.letteringStyle ?? "naskh";
+  const selectedScript = preferences.letteringStyle ?? "thuluth";
   const medallion = artworkPath(entry.number, pattern, "regular", selectedScript);
   const border = borderPath(pattern, "og", "landscape", "full");
   const arch = mihrabPath(mihrabStyle, "og", "landscape");
@@ -307,7 +307,7 @@ export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: 
           <p>A daily Name of Allah on your TRMNL, framed in geometric art.</p>
           <div class="actions"><a class="btn btn-primary" href="/docs">Set up on TRMNL</a><a class="btn btn-secondary" href={`${trmnlBaseUrl}/plugins`}>Marketplace</a></div>
         </div>
-        <img src={artworkPath(entry.number, "zellij", "regular")} alt={entry.arabic} lang="ar" />
+        <img src={artworkPath(entry.number, "rosette", "regular", "thuluth")} alt={entry.arabic} lang="ar" />
       </div>
     </Layout>
   );
