@@ -1,5 +1,15 @@
 import { raw } from "hono/html";
-import { artworkPath, borderPath, BORDER_VERSION, dailyName, letteringPath, NAMES, PATTERNS } from "../core/data.js";
+import {
+  artworkPath,
+  borderPath,
+  BORDER_VERSION,
+  dailyName,
+  letteringPath,
+  MIHRAB_STYLES,
+  mihrabPath,
+  NAMES,
+  PATTERNS,
+} from "../core/data.js";
 import { DebugInspector, type SettingsDebugContext } from "./DebugInspector.js";
 import { Layout } from "./Layout.js";
 
@@ -12,6 +22,7 @@ const settingsScript = `
   let nameIndex = todayIndex;
   const border = preview.querySelector("[data-preview-border]");
   const selectedPattern = () => form.querySelector('[name="pattern"]:checked');
+  const selectedMihrab = () => form.querySelector('[name="mihrab_style"]:checked');
   function setImage(image, source) {
     if (image.getAttribute("src") !== source) image.setAttribute("src", source);
   }
@@ -21,12 +32,14 @@ const settingsScript = `
     const { width, height } = border.getBoundingClientRect();
     if (!width || !height) return;
     const bucket = (size) => Math.max(64, Math.min(1024, Math.round(size / 16) * 16));
-    const source = "/art/borders/" + selectedPattern().dataset.borderStyle
-      + (shape === "mihrab" ? "/mihrab-preview-" : "/preview-") + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}";
+    const source = shape === "mihrab"
+      ? "/art/borders/mihrab/" + selectedMihrab().dataset.mihrabStyle + "-preview-" + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}"
+      : "/art/borders/" + selectedPattern().dataset.borderStyle + "/preview-" + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}";
     if (border.getAttribute("src") !== source) border.setAttribute("src", source);
   }
   function updatePreview() {
     const selected = selectedPattern();
+    const mihrab = selectedMihrab();
     const name = catalog[nameIndex];
     const medallion = name.medallions[selected.dataset.borderStyle];
     preview.dataset.shape = form.elements.frame_shape.value;
@@ -34,11 +47,7 @@ const settingsScript = `
     setImage(preview.querySelector("[data-preview-medallion]"), medallion);
     setImage(form.querySelector("[data-frame-medallion]"), medallion);
     setImage(form.querySelector("[data-frame-border]"), selected.dataset.border);
-    setImage(form.querySelector("[data-frame-mihrab]"), selected.dataset.mihrab);
-    for (const image of form.querySelectorAll("[data-pattern-border]")) {
-      const option = image.closest("label").querySelector("input");
-      setImage(image, form.dataset.shape === "mihrab" ? option.dataset.mihrab : option.dataset.border);
-    }
+    setImage(form.querySelector("[data-frame-mihrab]"), mihrab.dataset.mihrab);
     for (const image of form.querySelectorAll(".pattern-medallion")) {
       const pattern = image.closest("label").querySelector("input").dataset.borderStyle;
       setImage(image, name.medallions[pattern]);
@@ -97,10 +106,10 @@ interface SettingsPageProps {
 export function renderSettingsPage({
   pluginName, trmnlBaseUrl, today, pluginSettingId, saved, debug, nonce,
 }: SettingsPageProps) {
-  const { entry, pattern, preferences, requestedOrder, pendingOrder } = today;
+  const { entry, pattern, mihrabStyle, preferences, requestedOrder, pendingOrder } = today;
   const medallion = artworkPath(entry.number, pattern, "regular");
   const border = borderPath(pattern, "og", "landscape", "full");
-  const arch = borderPath(pattern, "og", "landscape", "full", "mihrab");
+  const arch = mihrabPath(mihrabStyle, "og", "landscape");
   const lettering = letteringPath(entry.number, "regular");
   const base = trmnlBaseUrl.replace(/\/+$/, "");
   const backUrl = pluginSettingId ? `${base}/plugin_settings/${pluginSettingId}/edit` : `${base}/plugins`;
@@ -108,6 +117,11 @@ export function renderSettingsPage({
     { id: "rotate", label: "Rotate patterns", art: today.rotatingPattern },
     ...PATTERNS.map(({ id, label }) => ({ id, label, art: id })),
   ];
+  const dayMihrabStyles = [
+    { id: "rotate", label: "Rotate styles", art: today.rotatingMihrabStyle },
+    ...MIHRAB_STYLES.map(({ id, label }) => ({ id, label, art: id })),
+  ];
+  const selectedMihrabPref = preferences.mihrabStyle ?? "rotate";
 
   return (
     <Layout title={`${pluginName} — Settings`} patterned>
@@ -164,23 +178,42 @@ export function renderSettingsPage({
           </div>
           <p id="mihrab-help" class="hint">On Half Horizontal, Half Vertical, and Quadrant, this style uses the rectangular border.</p>
         </fieldset>
+        <fieldset class="mihrab-style-fieldset">
+          <legend>Mihrab arch style</legend>
+          <div class="mihrab-options">
+            {dayMihrabStyles.map((option) => {
+              const optionArch = mihrabPath(option.art, "og", "landscape");
+              return <label class="artwork-option pattern-option">
+                <input
+                  type="radio" name="mihrab_style" value={option.id} checked={selectedMihrabPref === option.id}
+                  data-mihrab={optionArch}
+                  data-mihrab-style={option.art}
+                />
+                <div class="mihrab-thumbnail" aria-hidden="true">
+                  <img src={optionArch} alt="" />
+                  <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
+                </div>
+                <span>{option.label}</span>
+              </label>;
+            })}
+          </div>
+        </fieldset>
         <fieldset>
           <legend>Geometric artwork</legend>
+          <p class="hint mihrab-fallback-hint">Used for the rectangular fallback border on Half Horizontal, Half Vertical, and Quadrant.</p>
           <div class="pattern-options">
             {dayPatterns.map((option) => {
               const optionMedallion = artworkPath(entry.number, option.art, "regular");
               const optionBorder = borderPath(option.art, "og", "landscape", "full");
-              const optionArch = borderPath(option.art, "og", "landscape", "full", "mihrab");
               return <label class="artwork-option pattern-option">
                 <input
                   type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
                   data-border={optionBorder}
-                  data-mihrab={optionArch}
                   data-border-style={option.art}
                 />
                 <img class="pattern-medallion" src={optionMedallion} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">
-                  <img data-pattern-border="" src={preferences.frameShape === "mihrab" ? optionArch : optionBorder} alt="" />
+                  <img data-pattern-border="" src={optionBorder} alt="" />
                   <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
                 </div>
                 <span>{option.label}</span>

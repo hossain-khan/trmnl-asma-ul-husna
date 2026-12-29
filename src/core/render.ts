@@ -3,7 +3,7 @@ import fullLiquid from "../views/full.liquid";
 import halfHorizontalLiquid from "../views/half_horizontal.liquid";
 import halfVerticalLiquid from "../views/half_vertical.liquid";
 import quadrantLiquid from "../views/quadrant.liquid";
-import { artworkPath, borderPath, dailyName, FRAME_VIEWS, letteringPath } from "./data.js";
+import { artworkPath, borderPath, dailyName, FRAME_VIEWS, letteringPath, mihrabPath } from "./data.js";
 import type { PluginInstallation, TrmnlMarkupMetadata, TrmnlMarkupResponse } from "./trmnl/types.js";
 
 const COMPOSED_VIEWS = {
@@ -20,7 +20,7 @@ export function buildMarkupResponse(params: {
   nowMs: number;
   device?: TrmnlMarkupMetadata["device"];
 }): TrmnlMarkupResponse {
-  const { entry, pattern, preferences } = dailyName(params.installation, params.nowMs);
+  const { entry, pattern, mihrabStyle, preferences } = dailyName(params.installation, params.nowMs);
   const width = Number(params.device?.width) || 0;
   const height = Number(params.device?.height) || 0;
   const model = params.device?.model?.toLowerCase();
@@ -39,6 +39,7 @@ export function buildMarkupResponse(params: {
       english_gloss: preferences.showEnglish ? entry.english : "",
       explanation: preferences.showExplanation ? entry.meaning : "",
       pattern,
+      mihrab_style: mihrabStyle,
       is_frame: isFrame,
       frame_shape: preferences.frameShape,
       art_regular: url(artworkPath(entry.number, pattern, "regular")),
@@ -46,8 +47,12 @@ export function buildMarkupResponse(params: {
       ...(preferences.frameShape !== "medallion" && {
         lettering_regular: url(letteringPath(entry.number, "regular")),
         lettering_compact: url(letteringPath(entry.number, "compact")),
-        borders: Object.fromEntries(FRAME_VIEWS.map((view) =>
-          [view, url(borderPath(pattern, profile, orientation, view, preferences.frameShape === "mihrab" ? "mihrab" : "rectangular"))])),
+        borders: Object.fromEntries(FRAME_VIEWS.map((view) => [
+          view,
+          url(preferences.frameShape === "mihrab" && view === "full"
+            ? mihrabPath(mihrabStyle, profile, orientation)
+            : borderPath(pattern, profile, orientation, view)),
+        ])),
       }),
     },
   };

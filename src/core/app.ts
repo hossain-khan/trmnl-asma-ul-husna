@@ -3,7 +3,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { NONCE, secureHeaders } from "hono/secure-headers";
-import { dailyName, isFrameShape, localDay, PATTERNS, preferencesFor, scheduleFor, scheduleOrder } from "./data.js";
+import { dailyName, isFrameShape, isMihrabStyle, localDay, PATTERNS, preferencesFor, scheduleFor, scheduleOrder } from "./data.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
 import { parseMarkupRequest } from "./trmnl/form.js";
@@ -488,11 +488,14 @@ export function createApp(deps: AppDependencies): Hono {
     const form = await c.req.parseBody();
     const order = form.name_order;
     const pattern = form.pattern;
-    const shape = form.frame_shape ?? preferencesFor(installation).frameShape;
+    const existingPrefs = preferencesFor(installation);
+    const shape = form.frame_shape ?? existingPrefs.frameShape;
+    const mihrabStyle = form.mihrab_style ?? existingPrefs.mihrabStyle ?? "rotate";
     if (
       (order !== "shuffle" && order !== "canonical") ||
       (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern)) ||
-      !isFrameShape(shape)
+      !isFrameShape(shape) ||
+      (mihrabStyle !== "rotate" && !isMihrabStyle(mihrabStyle))
     ) {
       return c.html(renderErrorPage({
         pluginName: config.pluginName,
@@ -506,6 +509,7 @@ export function createApp(deps: AppDependencies): Hono {
     const updatedPrefs: UserPreferences = {
       pattern: selectedPattern?.id ?? "rotate",
       frameShape: shape,
+      mihrabStyle: isMihrabStyle(mihrabStyle) ? mihrabStyle : "rotate",
       showTransliteration: form.show_transliteration === "true",
       showEnglish: form.show_english === "true",
       showExplanation: form.show_explanation === "true",

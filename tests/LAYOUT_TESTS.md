@@ -27,17 +27,17 @@ TRMNL X appears as `v2` in the device column.
 | `rectangular_girih` | Rectangular girih with longest Arabic and transliteration | `og_png`, `v2` | 16 | 0 | 16 | PASS |
 | `rectangular_rosette` | Rectangular rosette with large text | `og_bwry`, `frame` | 16 | 0 | 16 | PASS |
 | `rectangular_dark` | Rectangular rosette with Arabic only in dark mode | `og_png` | 8 | 0 | 8 | PASS |
-| `mihrab_arabic_only` | Mihrab Full, arabic only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_transliteration_only` | Mihrab Full, transliteration only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_english_only` | Mihrab Full, english only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_explanation_only` | Mihrab Full, explanation only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_default_text` | Mihrab Full, default text | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_transliteration_explanation` | Mihrab Full, transliteration explanation | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_english_explanation` | Mihrab Full, english explanation | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_all_text` | Mihrab Full, all text | `og_png`, `v2` | 4 | 0 | 4 | PASS |
-| `mihrab_long_gloss` | Mihrab Full, longest gloss | `og_bwry` | 2 | 0 | 2 | PASS |
-| `mihrab_dark` | Mihrab Full, dark mode and widest Arabic | `og_png` | 2 | 0 | 2 | PASS |
-| `mihrab_frame_large_text` | Mihrab Full, Frame and longest explanation at large scale | `frame` | 2 | 0 | 2 | PASS |
+| `mihrab_arabic_only` | Mihrab Full (arabesque), arabic only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_transliteration_only` | Mihrab Full (minimalist), transliteration only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_english_only` | Mihrab Full (celestial), english only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_explanation_only` | Mihrab Full (zellige), explanation only | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_default_text` | Mihrab Full (arabesque), default text | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_transliteration_explanation` | Mihrab Full (minimalist), transliteration explanation | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_english_explanation` | Mihrab Full (celestial), english explanation | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_all_text` | Mihrab Full (zellige), all text | `og_png`, `v2` | 4 | 0 | 4 | PASS |
+| `mihrab_long_gloss` | Mihrab Full (minimalist), longest gloss | `og_bwry` | 2 | 0 | 2 | PASS |
+| `mihrab_dark` | Mihrab Full (celestial), dark mode and widest Arabic | `og_png` | 2 | 0 | 2 | PASS |
+| `mihrab_frame_large_text` | Mihrab Full (zellige), Frame and longest explanation at large scale | `frame` | 2 | 0 | 2 | PASS |
 | `mihrab_rectangular_fallback` | Mihrab selection uses rectangular border outside Full | `og_png`, `v2` | 12 | 0 | 12 | PASS |
 
 ## Failures
@@ -582,7 +582,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![rectangular_dark og_png portrait full](images/rectangular_dark-og_png-portrait-full.png)<br>PASS (480×800) | ![rectangular_dark og_png portrait half_horizontal](images/rectangular_dark-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![rectangular_dark og_png portrait half_vertical](images/rectangular_dark-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![rectangular_dark og_png portrait quadrant](images/rectangular_dark-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
-### `mihrab_arabic_only` — Mihrab Full, arabic only
+### `mihrab_arabic_only` — Mihrab Full (arabesque), arabic only
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -608,7 +608,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_arabic_only v2 portrait full](images/mihrab_arabic_only-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_transliteration_only` — Mihrab Full, transliteration only
+### `mihrab_transliteration_only` — Mihrab Full (minimalist), transliteration only
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -634,7 +634,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_transliteration_only v2 portrait full](images/mihrab_transliteration_only-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_english_only` — Mihrab Full, english only
+### `mihrab_english_only` — Mihrab Full (celestial), english only
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -660,7 +660,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_english_only v2 portrait full](images/mihrab_english_only-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_explanation_only` — Mihrab Full, explanation only
+### `mihrab_explanation_only` — Mihrab Full (zellige), explanation only
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -686,7 +686,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_explanation_only v2 portrait full](images/mihrab_explanation_only-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_default_text` — Mihrab Full, default text
+### `mihrab_default_text` — Mihrab Full (arabesque), default text
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -712,7 +712,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_default_text v2 portrait full](images/mihrab_default_text-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_transliteration_explanation` — Mihrab Full, transliteration explanation
+### `mihrab_transliteration_explanation` — Mihrab Full (minimalist), transliteration explanation
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -738,7 +738,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_transliteration_explanation v2 portrait full](images/mihrab_transliteration_explanation-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_english_explanation` — Mihrab Full, english explanation
+### `mihrab_english_explanation` — Mihrab Full (celestial), english explanation
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -764,7 +764,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_english_explanation v2 portrait full](images/mihrab_english_explanation-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_all_text` — Mihrab Full, all text
+### `mihrab_all_text` — Mihrab Full (zellige), all text
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -790,7 +790,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_all_text v2 portrait full](images/mihrab_all_text-v2-portrait-full.png)<br>PASS (1404×1872) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_long_gloss` — Mihrab Full, longest gloss
+### `mihrab_long_gloss` — Mihrab Full (minimalist), longest gloss
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
@@ -804,7 +804,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_long_gloss og_bwry portrait full](images/mihrab_long_gloss-og_bwry-portrait-full.png)<br>PASS (480×800) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_dark` — Mihrab Full, dark mode and widest Arabic
+### `mihrab_dark` — Mihrab Full (celestial), dark mode and widest Arabic
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -818,7 +818,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![mihrab_dark og_png portrait full](images/mihrab_dark-og_png-portrait-full.png)<br>PASS (480×800) | _missing_ | _missing_ | _missing_ |
 
-### `mihrab_frame_large_text` — Mihrab Full, Frame and longest explanation at large scale
+### `mihrab_frame_large_text` — Mihrab Full (zellige), Frame and longest explanation at large scale
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 

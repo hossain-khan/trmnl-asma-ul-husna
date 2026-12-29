@@ -1,4 +1,4 @@
-import type { Pattern } from "../data.js";
+import type { MihrabStyle, Pattern } from "../data.js";
 
 export type NameOrder = "shuffle" | "canonical";
 export type FrameShape = "medallion" | "rectangular" | "mihrab";
@@ -13,6 +13,7 @@ export interface NameSchedule {
 export interface UserPreferences {
   pattern: Pattern | "rotate";
   frameShape: FrameShape;
+  mihrabStyle?: MihrabStyle | "rotate";
   showTransliteration: boolean;
   showEnglish: boolean;
   showExplanation: boolean;
@@ -21,6 +22,7 @@ export interface UserPreferences {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   pattern: "rotate",
   frameShape: "medallion",
+  mihrabStyle: "rotate",
   showTransliteration: true,
   showEnglish: true,
   showExplanation: false,

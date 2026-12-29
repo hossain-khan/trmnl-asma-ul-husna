@@ -81,8 +81,21 @@ const BASE_STYLES = `
   .artwork-option:has(> input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .pattern-option img { max-height: 8.75rem; }
   .frame-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .mihrab-style-fieldset, .mihrab-fallback-hint { display: none; }
+  form[data-shape="mihrab"] .mihrab-style-fieldset,
+  form[data-shape="mihrab"] .mihrab-fallback-hint { display: block; }
+  .mihrab-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+  .mihrab-thumbnail {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    aspect-ratio: 780 / 410;
+  }
+  .mihrab-thumbnail img { grid-area: 1 / 1; }
+  .mihrab-thumbnail .pattern-lettering { width: 50%; height: 55%; }
   .frame-scope { display: block; color: var(--muted); font-size: .8rem; }
-  .preview[data-shape="mihrab"] { padding-top: clamp(3rem, 8vw, 5rem); }
+  .preview[data-shape="mihrab"] { padding-top: clamp(2.5rem, 6vw, 4rem); }
   .preview[data-shape="mihrab"] [data-name-text="meaning"]:not([hidden]) {
     border-top: 1px solid var(--line);
     padding-top: .5rem;
@@ -119,7 +132,7 @@ const BASE_STYLES = `
   pre.debug-pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   @media (max-width: 38rem) {
     .home-hero, .preview, .settings-options { grid-template-columns: 1fr; gap: .75rem; }
-    .pattern-options, .frame-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pattern-options, .frame-options, .mihrab-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .preview { padding: .75rem 1rem; }
     .home-hero img, .preview img { max-height: 13rem; }
     .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) { padding: 2rem 1.5rem; }

@@ -1,4 +1,13 @@
-import { borderPath, BORDER_VERSION, FRAME_VIEWS, PATTERNS, type Pattern } from "./data.js";
+import {
+  borderPath,
+  BORDER_VERSION,
+  FRAME_VIEWS,
+  MIHRAB_STYLES,
+  mihrabPath,
+  PATTERNS,
+  type MihrabStyle,
+  type Pattern,
+} from "./data.js";
 import { serveSvg, svg, type ArtworkCache } from "./svg-art.js";
 
 type View = (typeof FRAME_VIEWS)[number];
@@ -83,45 +92,135 @@ export function renderBorder(pattern: Pattern, width: number, height: number, co
   return svg(width, height, `<g transform="scale(${scale})" fill="none" stroke="black" stroke-width="${compact ? 3 : 2.4}" stroke-linejoin="round" stroke-linecap="round">${ornament}</g>`);
 }
 
-/** A pointed arch with a patterned spandrel and a transparent reading area. */
-export function renderMihrab(pattern: Pattern, width: number, height: number) {
+function mihrabCornerCurve(style: MihrabStyle, ox: number, oy: number, sx: number, sy: number): string {
+  const x = (t: number) => (ox + sx * t).toFixed(2);
+  const y = (t: number) => (oy + sy * t).toFixed(2);
+  switch (style) {
+    case "arabesque":
+      // Stepped & scalloped ogee-cusped arch (Variation 1)
+      return `M${x(1)} ${y(0)}`
+        + ` Q${x(0.86)} ${y(0.22)} ${x(0.64)} ${y(0.24)}`
+        + ` V${y(0.38)} H${x(0.44)}`
+        + ` Q${x(0.40)} ${y(0.66)} ${x(0.14)} ${y(0.72)}`
+        + ` V${y(0.86)} Q${x(0.04)} ${y(0.90)} ${x(0)} ${y(1)}`;
+    case "minimalist":
+      // Architectural stepped chamfered diagonal arch (Variation 2)
+      return `M${x(1)} ${y(0)}`
+        + ` L${x(0.78)} ${y(0.20)} H${x(0.56)}`
+        + ` L${x(0.22)} ${y(0.58)} V${y(0.78)}`
+        + ` L${x(0)} ${y(1)}`;
+    case "celestial":
+      // Sweeping curved pointed arch with shoulder cusp (Variation 3)
+      return `M${x(1)} ${y(0)}`
+        + ` C${x(0.76)} ${y(0.12)} ${x(0.56)} ${y(0.26)} ${x(0.44)} ${y(0.46)}`
+        + ` C${x(0.26)} ${y(0.54)} ${x(0.10)} ${y(0.72)} ${x(0)} ${y(1)}`;
+    case "zellige":
+      // Moroccan polylobed multi-cusped arch (Variation 4)
+      return `M${x(1)} ${y(0)}`
+        + ` Q${x(0.90)} ${y(0.24)} ${x(0.68)} ${y(0.22)}`
+        + ` Q${x(0.64)} ${y(0.48)} ${x(0.40)} ${y(0.48)}`
+        + ` Q${x(0.36)} ${y(0.74)} ${x(0.14)} ${y(0.74)}`
+        + ` Q${x(0.10)} ${y(0.92)} ${x(0)} ${y(1)}`;
+  }
+}
+
+function mihrabLattice(style: MihrabStyle): { size: number; content: string; strokeWidth: number } {
+  switch (style) {
+    case "arabesque": {
+      const s = 44;
+      const h = s / 2;
+      return {
+        size: s,
+        strokeWidth: 1.25,
+        content: `<polygon points="${star(h, h, 8, 16, 10.5)}"/>`
+          + `<path d="M0 ${h} ${h * 0.5} ${h * 0.5} ${h} 0 ${h * 1.5} ${h * 0.5} ${s} ${h} ${h * 1.5} ${h * 1.5} ${h} ${s} ${h * 0.5} ${h * 1.5}Z"/>`
+          + `<path d="M${h} ${h - 7} ${h + 7} ${h} ${h} ${h + 7} ${h - 7} ${h}Z"/>`
+          + `<polygon points="${star(0, 0, 8, 12, 8)}"/><polygon points="${star(s, 0, 8, 12, 8)}"/>`
+          + `<polygon points="${star(0, s, 8, 12, 8)}"/><polygon points="${star(s, s, 8, 12, 8)}"/>`,
+      };
+    }
+    case "minimalist": {
+      const s = 48;
+      const h = s / 2;
+      return {
+        size: s,
+        strokeWidth: 1.15,
+        content: `<path d="M0 0 ${s} ${s} M${s} 0 0 ${s} M${h} 0 ${s} ${h} ${h} ${s} 0 ${h}Z"/>`
+          + `<polygon points="${star(h, h, 8, 17, 7.5)}"/>`
+          + `<rect x="${h - 8}" y="${h - 8}" width="16" height="16"/>`,
+      };
+    }
+    case "celestial": {
+      const s = 52;
+      const h = s / 2;
+      return {
+        size: s,
+        strokeWidth: 1.2,
+        content: `<polygon points="${star(h, h, 12, 20, 11)}"/>`
+          + `<circle cx="${h}" cy="${h}" r="5.5"/>`
+          + `<path d="M${h} 0V6 M${h} ${s - 6}V${s} M0 ${h}H6 M${s - 6} ${h}H${s}"/>`
+          + `<path d="M0 0 11 11 M${s} 0 ${s - 11} 11 M0 ${s} 11 ${s - 11} M${s} ${s} ${s - 11} ${s - 11}"/>`
+          + `<polygon points="${star(0, 0, 8, 13, 7)}"/><polygon points="${star(s, 0, 8, 13, 7)}"/>`
+          + `<polygon points="${star(0, s, 8, 13, 7)}"/><polygon points="${star(s, s, 8, 13, 7)}"/>`,
+      };
+    }
+    case "zellige": {
+      const s = 46;
+      const h = s / 2;
+      return {
+        size: s,
+        strokeWidth: 1.25,
+        content: `<polygon points="${star(h, h, 8, 18, 11.5)}"/>`
+          + `<polygon points="${star(h, h, 8, 5.2, 3.2)}" fill="black" stroke="none"/>`
+          + `<path d="M${h} 0 ${h + 5} 5 ${h} 10 ${h - 5} 5Z M${h} ${s - 10} ${h + 5} ${s - 5} ${h} ${s} ${h - 5} ${s - 5}Z"/>`
+          + `<path d="M0 ${h} 5 ${h - 5} 10 ${h} 5 ${h + 5}Z M${s - 10} ${h} ${s - 5} ${h - 5} ${s} ${h} ${s - 5} ${h + 5}Z"/>`
+          + `<polygon points="${star(0, 0, 8, 12, 7.5)}"/><polygon points="${star(s, 0, 8, 12, 7.5)}"/>`
+          + `<polygon points="${star(0, s, 8, 12, 7.5)}"/><polygon points="${star(s, s, 8, 12, 7.5)}"/>`,
+      };
+    }
+  }
+}
+
+/** An open-top architectural Mihrab frame with mirror-symmetric geometric corner spandrels. */
+export function renderMihrab(style: MihrabStyle, width: number, height: number) {
   const unit = Math.min(width, height) / 400;
   const w = width / unit;
   const h = height / unit;
-  const center = w / 2;
-  const top = 8;
-  const side = 19;
-  const shoulder = 148;
-  const leftWing = `C${side} 116 ${side + 15} 96 ${side + 43} 91
-    V73 H${side + 63} C${side + 74} 40 ${center - 67} 43 ${center} 19`;
-  const rightWing = `C${center + 67} 43 ${w - side - 74} 40 ${w - side - 63} 73
-    H${w - side - 43} V91 C${w - side - 15} 96 ${w - side} 116 ${w - side} ${shoulder}`;
-  const arch = `M${side} ${shoulder} ${leftWing} ${rightWing}`;
-  const { corner, edge, pitch } = motifs(pattern, false);
-  const spandrelMotif = pattern === "girih"
-    ? '<path d="M16 5 26 11V21L16 27 6 21V11Z M16 10 22 16 16 22 10 16Z"/>'
-    : corner;
-  const tile = pattern === "girih" ? pitch + 4 : 43;
+  const pad = 8;
+  const portrait = h >= w;
+  const cw = portrait ? Math.min(w * 0.35, 140) : Math.min(w * 0.25, 192);
+  const ch = portrait ? Math.min(h * 0.25, 165) : Math.min(h * 0.48, 192);
+  const outerCorner = mihrabCornerCurve(style, pad, pad, cw, ch);
+  const innerCorner = mihrabCornerCurve(style, pad + 6, pad + 6, cw + 5, ch + 5);
+  const { size, content, strokeWidth } = mihrabLattice(style);
+  const innerPad = pad + 6;
   const ornament = `<defs>
-    <clipPath id="spandrel"><path d="${arch} V${top} H${side}Z"/></clipPath>
-    <pattern id="motif" x="${(center - tile / 2).toFixed(2)}" y="${top}" width="${tile}" height="52" patternUnits="userSpaceOnUse">
-      <g stroke-width="1.35">
-        <g transform="translate(${(tile - 32) / 2} -1)">${spandrelMotif}</g>
-        <g transform="translate(${tile / 2} 23) scale(.72) translate(0 7)">${edge}</g>
-      </g>
+    <clipPath id="spandrel"><path d="${outerCorner} V${pad + 10} Q${pad} ${pad} ${pad + 10} ${pad} H${(pad + cw).toFixed(2)}Z"/></clipPath>
+    <pattern id="lattice" x="${pad}" y="${pad}" width="${size}" height="${size}" patternUnits="userSpaceOnUse">
+      <g stroke-width="${strokeWidth}">${content}</g>
     </pattern>
+    <g id="corner-spandrel">
+      <rect x="${pad}" y="${pad}" width="${cw.toFixed(2)}" height="${ch.toFixed(2)}" fill="url(#lattice)" stroke="none" clip-path="url(#spandrel)"/>
+      <path d="${outerCorner}" stroke-width="2.25"/>
+      <path d="${innerCorner}" stroke-width="1.15"/>
+    </g>
   </defs>
-  <rect x="${side}" y="${top}" width="${w - 2 * side}" height="${shoulder - top}"
-    fill="url(#motif)" stroke="none" clip-path="url(#spandrel)"/>
-  <rect x="5" y="5" width="${w - 10}" height="${h - 10}" rx="8" stroke-width="1.5"/>
-  <path d="${arch} V${h - 18} H${side}Z" stroke-width="2.25"/>`;
+  <rect x="${pad}" y="${pad}" width="${(w - 2 * pad).toFixed(2)}" height="${(h - 2 * pad).toFixed(2)}" rx="10" stroke-width="2"/>
+  <path d="M${(innerPad + cw + 5).toFixed(2)} ${innerPad} H${(w - innerPad - cw - 5).toFixed(2)}" stroke-width="1.15"/>
+  <path d="M${innerPad} ${(innerPad + ch + 5).toFixed(2)} V${(h - innerPad).toFixed(2)} H${(w - innerPad).toFixed(2)} V${(innerPad + ch + 5).toFixed(2)}" stroke-width="1.15"/>
+  <use href="#corner-spandrel"/>
+  <use href="#corner-spandrel" transform="translate(${w.toFixed(2)} 0) scale(-1 1)"/>`;
   return svg(width, height, `<g transform="scale(${unit})" fill="none" stroke="black" stroke-linejoin="round" stroke-linecap="round">${ornament}</g>`);
 }
 
-export function displayBorder(pattern: Pattern, profile: keyof typeof BORDER_SIZES, orientation: Orientation, view: View, shape: "rectangular" | "mihrab" = "rectangular") {
+export function displayBorder(pattern: Pattern, profile: keyof typeof BORDER_SIZES, orientation: Orientation, view: View) {
   const [width, height] = BORDER_SIZES[profile][orientation][FRAME_VIEWS.indexOf(view)]!;
-  if (shape === "mihrab" && view === "full") return renderMihrab(pattern, width, height);
   return renderBorder(pattern, width, height, view === "half_horizontal" || view === "quadrant");
+}
+
+export function displayMihrab(style: MihrabStyle, profile: keyof typeof BORDER_SIZES, orientation: Orientation) {
+  const [width, height] = BORDER_SIZES[profile][orientation][0]!;
+  return renderMihrab(style, width, height);
 }
 
 export function serveBorderArtwork(
@@ -130,25 +229,42 @@ export function serveBorderArtwork(
   waitUntil?: (task: Promise<unknown>) => void,
 ): Promise<Response> | Response {
   const url = new URL(request.url);
-  const match = /^\/art\/borders\/(zellij|girih|rosette)\/(mihrab-)?(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
+  const mihrabMatch = /^\/art\/borders\/mihrab\/(arabesque|minimalist|celestial|zellige)-(?:(og|x|frame)-(landscape|portrait)-full|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
+  if (mihrabMatch) {
+    const style = MIHRAB_STYLES.find(({ id }) => id === mihrabMatch[1])?.id;
+    if (!style) return new Response("Artwork not found", { status: 404 });
+    if (mihrabMatch[4]) {
+      const width = Number(mihrabMatch[4]);
+      const height = Number(mihrabMatch[5]);
+      if ([width, height].some((size) => size < 64 || size > 1024 || size % 16 !== 0)) {
+        return new Response("Unsupported preview dimensions", { status: 400 });
+      }
+      const canonical = new URL(`/art/borders/mihrab/${style}-preview-${width}x${height}.svg?v=${BORDER_VERSION}`, url.origin);
+      return serveSvg(request, canonical, () => renderMihrab(style, width, height), cache, waitUntil);
+    }
+    const profile = mihrabMatch[2] as keyof typeof BORDER_SIZES;
+    const orientation = mihrabMatch[3] as Orientation;
+    const canonical = new URL(mihrabPath(style, profile, orientation), url.origin);
+    return serveSvg(request, canonical, () => displayMihrab(style, profile, orientation), cache, waitUntil);
+  }
+
+  const match = /^\/art\/borders\/(zellij|girih|rosette)\/(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
   const pattern = PATTERNS.find(({ id }) => id === match?.[1])?.id;
   if (!match || !pattern) return new Response("Artwork not found", { status: 404 });
 
-  const shape = match[2] ? "mihrab" : "rectangular";
-  if (match[6]) {
-    const width = Number(match[6]);
-    const height = Number(match[7]);
+  if (match[5]) {
+    const width = Number(match[5]);
+    const height = Number(match[6]);
     if ([width, height].some((size) => size < 64 || size > 1024 || size % 16 !== 0)) {
       return new Response("Unsupported preview dimensions", { status: 400 });
     }
-    const canonical = new URL(`/art/borders/${pattern}/${match[2] ?? ""}preview-${width}x${height}.svg?v=${BORDER_VERSION}`, url.origin);
-    return serveSvg(request, canonical, () => shape === "mihrab" ? renderMihrab(pattern, width, height) : renderBorder(pattern, width, height, Math.min(width, height) < 240), cache, waitUntil);
+    const canonical = new URL(`/art/borders/${pattern}/preview-${width}x${height}.svg?v=${BORDER_VERSION}`, url.origin);
+    return serveSvg(request, canonical, () => renderBorder(pattern, width, height, Math.min(width, height) < 240), cache, waitUntil);
   }
 
-  const profile = match[3] as keyof typeof BORDER_SIZES;
-  const orientation = match[4] as Orientation;
-  const view = match[5] as View;
-  if (shape === "mihrab" && view !== "full") return new Response("Artwork not found", { status: 404 });
-  const canonical = new URL(borderPath(pattern, profile, orientation, view, shape), url.origin);
-  return serveSvg(request, canonical, () => displayBorder(pattern, profile, orientation, view, shape), cache, waitUntil);
+  const profile = match[2] as keyof typeof BORDER_SIZES;
+  const orientation = match[3] as Orientation;
+  const view = match[4] as View;
+  const canonical = new URL(borderPath(pattern, profile, orientation, view), url.origin);
+  return serveSvg(request, canonical, () => displayBorder(pattern, profile, orientation, view), cache, waitUntil);
 }

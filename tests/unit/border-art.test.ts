@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BORDER_SIZES, displayBorder, renderBorder, serveBorderArtwork } from "../../src/core/border-art.js";
-import { borderPath, FRAME_VIEWS, PATTERNS } from "../../src/core/data.js";
+import { borderPath, FRAME_VIEWS, MIHRAB_STYLES, mihrabPath, PATTERNS } from "../../src/core/data.js";
 
 describe("adaptive border artwork", () => {
   it("serves SVG for each supported screen layout", async () => {
@@ -22,10 +22,10 @@ describe("adaptive border artwork", () => {
     }
   });
 
-  it("serves distinct Mihrab vectors for Full and bounds the portal route", async () => {
+  it("serves 4 distinct Mihrab corner-arch vectors for Full and bounds the portal route", async () => {
     const artworks = new Set<string>();
-    for (const { id } of PATTERNS) {
-      const path = borderPath(id, "og", "portrait", "full", "mihrab");
+    for (const { id } of MIHRAB_STYLES) {
+      const path = mihrabPath(id, "og", "portrait");
       const result = await serveBorderArtwork(new Request(`https://example.com${path}`));
       expect(result.headers.get("Content-Type")).toContain("image/svg+xml");
       expect(result.headers.get("Access-Control-Allow-Origin")).toBe("*");
@@ -33,15 +33,17 @@ describe("adaptive border artwork", () => {
       const image = await result.text();
       expect(image).toContain('viewBox="0 0 460 730"');
       expect(image).toContain('<clipPath id="spandrel">');
+      expect(image).toContain('id="corner-spandrel"');
       artworks.add(image);
     }
-    expect(artworks.size).toBe(PATTERNS.length);
+    expect(artworks.size).toBe(MIHRAB_STYLES.length);
     const request = (part: string) => serveBorderArtwork(
-      new Request(`https://example.com/art/borders/girih/mihrab-${part}.svg`),
+      new Request(`https://example.com/art/borders/mihrab/${part}.svg`),
     );
-    expect(await (await request("preview-960x320")).text()).toContain('viewBox="0 0 960 320"');
-    expect((await request("preview-960x321")).status).toBe(400);
-    expect((await request("og-landscape-quadrant")).status).toBe(404);
+    expect(await (await request("celestial-preview-960x320")).text()).toContain('viewBox="0 0 960 320"');
+    expect((await request("celestial-preview-960x321")).status).toBe(400);
+    expect((await request("celestial-og-landscape-quadrant")).status).toBe(404);
+    expect((await request("unknown-og-landscape-full")).status).toBe(404);
   });
 
   it("repeats tiles independently of aspect ratio and bounds preview requests", async () => {

@@ -57,7 +57,7 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "3ebb7c1 + Full-only Mihrab arch frame",
+  "audited_commit": "99a0f70 + 4 corner-only Mihrab arch variations",
   "variations": {
     "zellij": {
       "label": "Zellij with default text",
@@ -124,48 +124,48 @@
       "description": "Dark mode with white Arabic lettering and a simplified rosette border on OG monochrome."
     },
     "mihrab_arabic_only": {
-      "label": "Mihrab Full, arabic only",
-      "description": "Stepped pointed zellij arch in Full with all supporting text disabled so the Arabic lettering centers and enlarges."
+      "label": "Mihrab Full (arabesque), arabic only",
+      "description": "Arabesque stepped corner arch in Full with all supporting text disabled so the Arabic lettering centers and enlarges."
     },
     "mihrab_transliteration_only": {
-      "label": "Mihrab Full, transliteration only",
-      "description": "Stepped pointed zellij arch in Full with the widest Arabic name and transliteration only."
+      "label": "Mihrab Full (minimalist), transliteration only",
+      "description": "Minimalist chamfered corner arch in Full with the widest Arabic name and transliteration only."
     },
     "mihrab_english_only": {
-      "label": "Mihrab Full, english only",
-      "description": "Stepped pointed zellij arch in Full with Arabic and short English meaning only."
+      "label": "Mihrab Full (celestial), english only",
+      "description": "Celestial curved corner arch in Full with Arabic and short English meaning only."
     },
     "mihrab_explanation_only": {
-      "label": "Mihrab Full, explanation only",
-      "description": "Stepped pointed zellij arch in Full with Arabic, hairline divider, and the longest explanation only."
+      "label": "Mihrab Full (zellige), explanation only",
+      "description": "Moroccan zellige polylobed corner arch in Full with Arabic, hairline divider, and the longest explanation only."
     },
     "mihrab_default_text": {
-      "label": "Mihrab Full, default text",
-      "description": "Stepped pointed zellij arch in Full with the widest Arabic name, transliteration, and short English meaning."
+      "label": "Mihrab Full (arabesque), default text",
+      "description": "Arabesque stepped corner arch in Full with the widest Arabic name, transliteration, and short English meaning."
     },
     "mihrab_transliteration_explanation": {
-      "label": "Mihrab Full, transliteration explanation",
-      "description": "Stepped pointed zellij arch in Full with transliteration and the longest explanation."
+      "label": "Mihrab Full (minimalist), transliteration explanation",
+      "description": "Minimalist chamfered corner arch in Full with transliteration and the longest explanation."
     },
     "mihrab_english_explanation": {
-      "label": "Mihrab Full, english explanation",
-      "description": "Stepped pointed zellij arch in Full with short English meaning and the longest explanation."
+      "label": "Mihrab Full (celestial), english explanation",
+      "description": "Celestial curved corner arch in Full with short English meaning and the longest explanation."
     },
     "mihrab_all_text": {
-      "label": "Mihrab Full, all text",
-      "description": "Stepped pointed zellij arch in Full with transliteration, short English meaning, divider, and longest explanation."
+      "label": "Mihrab Full (zellige), all text",
+      "description": "Moroccan zellige polylobed corner arch in Full with transliteration, short English meaning, divider, and longest explanation."
     },
     "mihrab_long_gloss": {
-      "label": "Mihrab Full, longest gloss",
-      "description": "Symmetric girih spandrel arch in Full with the longest English gloss and full supporting text on OG Color (BWRY)."
+      "label": "Mihrab Full (minimalist), longest gloss",
+      "description": "Minimalist chamfered corner arch in Full with the longest English gloss and full supporting text on OG Color (BWRY)."
     },
     "mihrab_dark": {
-      "label": "Mihrab Full, dark mode and widest Arabic",
-      "description": "Girih spandrel arch and widest Arabic lettering reversed onto the dark canvas on OG monochrome."
+      "label": "Mihrab Full (celestial), dark mode and widest Arabic",
+      "description": "Celestial curved corner arch and widest Arabic lettering reversed onto the dark canvas on OG monochrome."
     },
     "mihrab_frame_large_text": {
-      "label": "Mihrab Full, Frame and longest explanation at large scale",
-      "description": "Mamluk rosette spandrel arch in Full with all supporting text and longest explanation at large text scale on Frame."
+      "label": "Mihrab Full (zellige), Frame and longest explanation at large scale",
+      "description": "Moroccan zellige polylobed corner arch in Full with all supporting text and longest explanation at large text scale on Frame."
     },
     "mihrab_rectangular_fallback": {
       "label": "Mihrab selection uses rectangular border outside Full",
@@ -3914,7 +3914,7 @@
       "image": "tests/images/mihrab_all_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic, transliteration, short gloss, divider, and longest explanation all fit comfortably inside the landscape zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_all_text-og_png-portrait-full",
@@ -3925,7 +3925,7 @@
       "image": "tests/images/mihrab_all_text-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic, transliteration, short gloss, divider, and longest explanation all fit comfortably inside the portrait zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_all_text-v2-landscape-full",
@@ -3936,7 +3936,7 @@
       "image": "tests/images/mihrab_all_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic, transliteration, short gloss, divider, and longest explanation all fit comfortably inside the landscape zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_all_text-v2-portrait-full",
@@ -3947,7 +3947,7 @@
       "image": "tests/images/mihrab_all_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic, transliteration, short gloss, divider, and longest explanation all fit comfortably inside the portrait zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_arabic_only-og_png-landscape-full",
@@ -3958,7 +3958,7 @@
       "image": "tests/images/mihrab_arabic_only-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric zellij spandrel arch in landscape Full centers enlarged Arabic lettering with crisp joins and diacritics."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_arabic_only-og_png-portrait-full",
@@ -3969,7 +3969,7 @@
       "image": "tests/images/mihrab_arabic_only-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric zellij spandrel arch in portrait Full centers enlarged Arabic lettering with crisp joins and diacritics."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_arabic_only-v2-landscape-full",
@@ -3980,7 +3980,7 @@
       "image": "tests/images/mihrab_arabic_only-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric zellij spandrel arch in landscape Full centers enlarged Arabic lettering with crisp joins and diacritics."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_arabic_only-v2-portrait-full",
@@ -3991,7 +3991,7 @@
       "image": "tests/images/mihrab_arabic_only-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric zellij spandrel arch in portrait Full centers enlarged Arabic lettering with crisp joins and diacritics."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_dark-og_png-landscape-full",
@@ -4002,7 +4002,7 @@
       "image": "tests/images/mihrab_dark-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Girih spandrel arch and widest Arabic lettering invert cleanly to crisp white-on-black contrast in landscape dark mode."
+      "assessment": "Celestial curved corner arch in white-on-black dark mode frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_dark-og_png-portrait-full",
@@ -4013,7 +4013,7 @@
       "image": "tests/images/mihrab_dark-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Girih spandrel arch and widest Arabic lettering invert cleanly to crisp white-on-black contrast in portrait dark mode."
+      "assessment": "Celestial curved corner arch in white-on-black dark mode frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_default_text-og_png-landscape-full",
@@ -4024,7 +4024,7 @@
       "image": "tests/images/mihrab_default_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name, transliteration, and short gloss sit well inside the landscape zellij arch with clear margins."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_default_text-og_png-portrait-full",
@@ -4035,7 +4035,7 @@
       "image": "tests/images/mihrab_default_text-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name, transliteration, and short gloss sit well inside the portrait zellij arch with clear margins."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_default_text-v2-landscape-full",
@@ -4046,7 +4046,7 @@
       "image": "tests/images/mihrab_default_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name, transliteration, and short gloss sit well inside the landscape zellij arch with clear margins."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_default_text-v2-portrait-full",
@@ -4057,7 +4057,7 @@
       "image": "tests/images/mihrab_default_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name, transliteration, and short gloss sit well inside the portrait zellij arch with clear margins."
+      "assessment": "Arabesque stepped corner arch with continuous 8-fold lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_explanation-og_png-landscape-full",
@@ -4068,7 +4068,7 @@
       "image": "tests/images/mihrab_english_explanation-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Short English meaning and longest explanation share the reading area cleanly inside the landscape zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_explanation-og_png-portrait-full",
@@ -4079,7 +4079,7 @@
       "image": "tests/images/mihrab_english_explanation-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Short English meaning and longest explanation share the reading area cleanly inside the portrait zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_explanation-v2-landscape-full",
@@ -4090,7 +4090,7 @@
       "image": "tests/images/mihrab_english_explanation-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Short English meaning and longest explanation share the reading area cleanly inside the landscape zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_explanation-v2-portrait-full",
@@ -4101,7 +4101,7 @@
       "image": "tests/images/mihrab_english_explanation-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Short English meaning and longest explanation share the reading area cleanly inside the portrait zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_only-og_png-landscape-full",
@@ -4112,7 +4112,7 @@
       "image": "tests/images/mihrab_english_only-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and short English gloss balance cleanly inside the landscape zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_only-og_png-portrait-full",
@@ -4123,7 +4123,7 @@
       "image": "tests/images/mihrab_english_only-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and short English gloss balance cleanly inside the portrait zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_only-v2-landscape-full",
@@ -4134,7 +4134,7 @@
       "image": "tests/images/mihrab_english_only-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and short English gloss balance cleanly inside the landscape zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_english_only-v2-portrait-full",
@@ -4145,7 +4145,7 @@
       "image": "tests/images/mihrab_english_only-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and short English gloss balance cleanly inside the portrait zellij arch."
+      "assessment": "Celestial curved corner arch with 12-point star-and-kite lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_explanation_only-og_png-landscape-full",
@@ -4156,7 +4156,7 @@
       "image": "tests/images/mihrab_explanation_only-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and the longest explanation read cleanly across the hairline divider inside the landscape zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_explanation_only-og_png-portrait-full",
@@ -4167,7 +4167,7 @@
       "image": "tests/images/mihrab_explanation_only-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and the longest explanation read cleanly across the hairline divider inside the portrait zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_explanation_only-v2-landscape-full",
@@ -4178,7 +4178,7 @@
       "image": "tests/images/mihrab_explanation_only-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and the longest explanation read cleanly across the hairline divider inside the landscape zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_explanation_only-v2-portrait-full",
@@ -4189,7 +4189,7 @@
       "image": "tests/images/mihrab_explanation_only-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Arabic lettering and the longest explanation read cleanly across the hairline divider inside the portrait zellij arch."
+      "assessment": "Moroccan zellige polylobed corner arch with rosette-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_frame_large_text-frame-landscape-full",
@@ -4200,7 +4200,7 @@
       "image": "tests/images/mihrab_frame_large_text-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Rosette spandrel arch and large-scale typography fill the landscape Frame canvas with balanced proportions and no truncation."
+      "assessment": "Moroccan zellige polylobed corner arch on Frame at large text scale frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_frame_large_text-frame-portrait-full",
@@ -4211,7 +4211,7 @@
       "image": "tests/images/mihrab_frame_large_text-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Rosette spandrel arch and large-scale typography fill the portrait Frame canvas with balanced proportions and no truncation."
+      "assessment": "Moroccan zellige polylobed corner arch on Frame at large text scale frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_long_gloss-og_bwry-landscape-full",
@@ -4222,7 +4222,7 @@
       "image": "tests/images/mihrab_long_gloss-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric girih hexagon-and-weave spandrels frame the longest English gloss and explanation clearly on landscape OG BWRY."
+      "assessment": "Minimalist chamfered corner arch on OG BWRY frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_long_gloss-og_bwry-portrait-full",
@@ -4233,7 +4233,7 @@
       "image": "tests/images/mihrab_long_gloss-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Symmetric girih hexagon-and-weave spandrels frame the longest English gloss and explanation clearly on portrait OG BWRY."
+      "assessment": "Minimalist chamfered corner arch on OG BWRY frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_rectangular_fallback-og_png-landscape-half_horizontal",
@@ -4376,7 +4376,7 @@
       "image": "tests/images/mihrab_transliteration_explanation-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Transliteration and longest explanation stack cleanly under Arabic inside the landscape zellij arch without clipping."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_explanation-og_png-portrait-full",
@@ -4387,7 +4387,7 @@
       "image": "tests/images/mihrab_transliteration_explanation-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Transliteration and longest explanation stack cleanly under Arabic inside the portrait zellij arch without clipping."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_explanation-v2-landscape-full",
@@ -4398,7 +4398,7 @@
       "image": "tests/images/mihrab_transliteration_explanation-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Transliteration and longest explanation stack cleanly under Arabic inside the landscape zellij arch without clipping."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_explanation-v2-portrait-full",
@@ -4409,7 +4409,7 @@
       "image": "tests/images/mihrab_transliteration_explanation-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Transliteration and longest explanation stack cleanly under Arabic inside the portrait zellij arch without clipping."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_only-og_png-landscape-full",
@@ -4420,7 +4420,7 @@
       "image": "tests/images/mihrab_transliteration_only-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name and transliteration sit centered inside the landscape zellij arch with no empty rows or divider."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_only-og_png-portrait-full",
@@ -4431,7 +4431,7 @@
       "image": "tests/images/mihrab_transliteration_only-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name and transliteration sit centered inside the portrait zellij arch with no empty rows or divider."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_only-v2-landscape-full",
@@ -4442,7 +4442,7 @@
       "image": "tests/images/mihrab_transliteration_only-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name and transliteration sit centered inside the landscape zellij arch with no empty rows or divider."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the landscape Full composition cleanly with open-top clearance and no clipping."
     },
     {
       "id": "mihrab_transliteration_only-v2-portrait-full",
@@ -4453,7 +4453,7 @@
       "image": "tests/images/mihrab_transliteration_only-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Widest Arabic name and transliteration sit centered inside the portrait zellij arch with no empty rows or divider."
+      "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
     }
   ]
 }
