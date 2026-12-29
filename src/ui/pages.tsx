@@ -58,7 +58,7 @@ export function renderSettingsPage({
   ];
 
   return (
-    <Layout title={`${pluginName} — Settings`}>
+    <Layout title={`${pluginName} — Settings`} patterned>
       <a class="back-link" href={backUrl}>Back to TRMNL</a>
       <h1>Display settings</h1>
       {saved && <p role="status" class="banner banner-success">Preferences saved.</p>}

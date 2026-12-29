@@ -23,7 +23,7 @@ const BASE_STYLES = `
     inset: 0;
     pointer-events: none;
     background: var(--ink);
-    opacity: .065;
+    opacity: .05;
     mask: url("/patterns/zellij.svg") center top / 7rem 7rem repeat;
   }
   .patterned-page main { position: relative; }
@@ -117,7 +117,7 @@ const BASE_STYLES = `
   }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #14231f; --surface: #1c302a; --ink: #f5f1e7; --muted: #b8c6bd; --line: #566d62; --accent: #e3eddd; --on-accent: #16251f; }
-    .patterned-page::before { background: white; opacity: .1; }
+    .patterned-page::before { background: white; }
     .home-hero img, .preview img, .artwork-option img { filter: invert(1); }
   }
 `;
