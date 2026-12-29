@@ -26,7 +26,7 @@ RSpec.describe 'Asma ul Husna' do
     entry.merge(corrections.fetch(number.to_s, {}))
   end
 
-  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:)
+  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:, mihrab_style: 'arabesque')
     number = entry.fetch('number')
     vars = {
       'plugin_title' => 'Asma ul Husna',
@@ -36,6 +36,7 @@ RSpec.describe 'Asma ul Husna' do
       'english_gloss' => fields.include?(:english) ? entry.fetch('english') : '',
       'explanation' => fields.include?(:explanation) ? entry.fetch('meaning') : '',
       'pattern' => pattern,
+      'mihrab_style' => mihrab_style,
       'frame_shape' => shape,
       'is_frame' => device == 'frame',
       'art_regular' => artwork(pattern, number, 'regular'),
@@ -44,8 +45,11 @@ RSpec.describe 'Asma ul Husna' do
     if shape != "medallion"
       profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
       vars['borders'] = VIEWS.to_h do |view|
-        prefix = shape == "mihrab" && view == "full" ? "mihrab-" : ""
-        [view, artwork("borders/#{pattern}", "#{prefix}#{profile}", "#{orientation}-#{view}")]
+        if shape == "mihrab" && view == "full"
+          [view, artwork("borders/mihrab", "#{mihrab_style}-#{profile}", "#{orientation}-full")]
+        else
+          [view, artwork("borders/#{pattern}", profile, "#{orientation}-#{view}")]
+        end
       end
       vars['lettering_regular'] = artwork('lettering', number, 'regular')
       vars['lettering_compact'] = artwork('lettering', number, 'compact')
@@ -76,6 +80,7 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'rectangular_dark', label: 'Rectangular rosette with Arabic only in dark mode', pattern: 'rosette', number: 67, fields: [], devices: %w[og_png], shape: 'rectangular', dark_mode: true }
     ]
 
+    mihrab_styles = %w[arabesque minimalist celestial zellige]
     mihrab_text = {
       arabic_only: [],
       transliteration_only: %i[transliteration],
@@ -86,16 +91,17 @@ RSpec.describe 'Asma ul Husna' do
       english_explanation: %i[english explanation],
       all_text: all_text
     }
-    scenarios.concat(mihrab_text.map do |id, fields|
+    scenarios.concat(mihrab_text.each_with_index.map do |(id, fields), index|
       number = fields.include?(:explanation) ? 94 : fields.include?(:transliteration) ? 85 : 1
-      { id: "mihrab_#{id}", label: "Mihrab Full, #{id.to_s.tr('_', ' ')}", pattern: 'zellij',
-        number:, fields:, devices: mixed_text_devices, views: %w[full], shape: 'mihrab' }
+      style = mihrab_styles[index % mihrab_styles.length]
+      { id: "mihrab_#{id}", label: "Mihrab Full (#{style}), #{id.to_s.tr('_', ' ')}", pattern: 'zellij',
+        mihrab_style: style, number:, fields:, devices: mixed_text_devices, views: %w[full], shape: 'mihrab' }
     end)
     scenarios.concat([
-      { id: 'mihrab_long_gloss', label: 'Mihrab Full, longest gloss', pattern: 'girih', number: 80, fields: all_text, devices: %w[og_bwry], views: %w[full], shape: 'mihrab' },
-      { id: 'mihrab_dark', label: 'Mihrab Full, dark mode and widest Arabic', pattern: 'girih', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true },
-      { id: 'mihrab_frame_large_text', label: 'Mihrab Full, Frame and longest explanation at large scale', pattern: 'rosette', number: 94, fields: all_text, devices: %w[frame], views: %w[full], shape: 'mihrab', text_scale: 'large' },
-      { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' }
+      { id: 'mihrab_long_gloss', label: 'Mihrab Full (minimalist), longest gloss', pattern: 'girih', mihrab_style: 'minimalist', number: 80, fields: all_text, devices: %w[og_bwry], views: %w[full], shape: 'mihrab' },
+      { id: 'mihrab_dark', label: 'Mihrab Full (celestial), dark mode and widest Arabic', pattern: 'girih', mihrab_style: 'celestial', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true },
+      { id: 'mihrab_frame_large_text', label: 'Mihrab Full (zellige), Frame and longest explanation at large scale', pattern: 'rosette', mihrab_style: 'zellige', number: 94, fields: all_text, devices: %w[frame], views: %w[full], shape: 'mihrab', text_scale: 'large' },
+      { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', mihrab_style: 'arabesque', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' }
     ])
 
     scenarios.each do |scenario|
@@ -108,7 +114,8 @@ RSpec.describe 'Asma ul Husna' do
                 entry = catalog_entry(scenario.fetch(:number))
                 mocks = markup_mocks(
                   pattern: scenario.fetch(:pattern), entry:, device:, orientation:, fields:,
-                  shape: scenario.fetch(:shape, "medallion")
+                  shape: scenario.fetch(:shape, "medallion"),
+                  mihrab_style: scenario.fetch(:mihrab_style, 'arabesque')
                 )
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'

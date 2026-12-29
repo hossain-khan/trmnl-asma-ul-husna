@@ -16,6 +16,14 @@ export const PATTERNS = [
 ] as const;
 export type Pattern = (typeof PATTERNS)[number]["id"];
 
+export const MIHRAB_STYLES = [
+  { id: "arabesque", label: "Arabesque stepped" },
+  { id: "minimalist", label: "Minimalist chamfered" },
+  { id: "celestial", label: "Celestial curved" },
+  { id: "zellige", label: "Moroccan zellige" },
+] as const;
+export type MihrabStyle = (typeof MIHRAB_STYLES)[number]["id"];
+
 const MS_PER_DAY = 86_400_000;
 
 export function localDay(now: number, zone: string, utcOffset: number): number {
@@ -39,11 +47,16 @@ export function isFrameShape(value: unknown): value is FrameShape {
   return value === "medallion" || value === "rectangular" || value === "mihrab";
 }
 
+export function isMihrabStyle(value: unknown): value is MihrabStyle {
+  return MIHRAB_STYLES.some(({ id }) => id === value);
+}
+
 export function preferencesFor(installation: PluginInstallation): UserPreferences {
   const saved = installation.preferences;
   return {
     pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
     frameShape: isFrameShape(saved?.frameShape) ? saved.frameShape : DEFAULT_PREFERENCES.frameShape,
+    mihrabStyle: isMihrabStyle(saved?.mihrabStyle) ? saved.mihrabStyle : "rotate",
     showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
     showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
     showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,
@@ -120,12 +133,17 @@ export function dailyName(installation: PluginInstallation, now: number) {
   const number = buildCycle(schedule, cycle, offset, last)[offset]!;
   const preferences = preferencesFor(installation);
   const rotatingPattern = PATTERNS[(day + cycle) % PATTERNS.length]!.id;
+  const rotatingMihrabStyle = MIHRAB_STYLES[(day + cycle) % MIHRAB_STYLES.length]!.id;
   return {
     entry: NAMES[number - 1]!,
     rotatingPattern,
     pattern: preferences.pattern === "rotate"
       ? rotatingPattern
       : preferences.pattern,
+    rotatingMihrabStyle,
+    mihrabStyle: !preferences.mihrabStyle || preferences.mihrabStyle === "rotate"
+      ? rotatingMihrabStyle
+      : preferences.mihrabStyle,
     preferences,
     requestedOrder: schedule.changes.at(-1)?.order ?? schedule.baseOrder,
     pendingOrder: schedule.changes.find((change) => change.day === day + 1)?.order,
@@ -151,7 +169,7 @@ export function letteringPath(number: number, size: ArtSize): string {
   return nameArtworkPath(number, "lettering", size);
 }
 
-export const BORDER_VERSION = "1";
+export const BORDER_VERSION = "2";
 export const FRAME_VIEWS = ["full", "half_horizontal", "half_vertical", "quadrant"] as const;
 
 export function borderPath(
@@ -159,8 +177,14 @@ export function borderPath(
   profile: "og" | "x" | "frame",
   orientation: "landscape" | "portrait",
   view: (typeof FRAME_VIEWS)[number],
-  shape: "rectangular" | "mihrab" = "rectangular",
 ): string {
-  const prefix = shape === "mihrab" && view === "full" ? "mihrab-" : "";
-  return `/art/borders/${pattern}/${prefix}${profile}-${orientation}-${view}.svg?v=${BORDER_VERSION}`;
+  return `/art/borders/${pattern}/${profile}-${orientation}-${view}.svg?v=${BORDER_VERSION}`;
+}
+
+export function mihrabPath(
+  style: MihrabStyle,
+  profile: "og" | "x" | "frame",
+  orientation: "landscape" | "portrait",
+): string {
+  return `/art/borders/mihrab/${style}-${profile}-${orientation}-full.svg?v=${BORDER_VERSION}`;
 }

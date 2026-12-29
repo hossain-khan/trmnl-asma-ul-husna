@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { BORDER_SIZES, displayBorder } from "../src/core/border-art.js";
-import { FRAME_VIEWS, NAMES, PATTERNS } from "../src/core/data.js";
+import { BORDER_SIZES, displayBorder, displayMihrab } from "../src/core/border-art.js";
+import { FRAME_VIEWS, MIHRAB_STYLES, NAMES, PATTERNS } from "../src/core/data.js";
 import { loadNameRenderer } from "../tests/name-art-renderer.js";
 
 async function main() {
@@ -14,11 +14,13 @@ async function main() {
       }
     }
   }
-  for (const { id } of PATTERNS) {
-    for (const profile of Object.keys(BORDER_SIZES) as (keyof typeof BORDER_SIZES)[]) {
-      for (const orientation of ["landscape", "portrait"] as const) {
-        artwork[`borders/${id}/mihrab-${profile}-${orientation}-full`] =
-          Buffer.from(displayBorder(id, profile, orientation, "full", "mihrab")).toString("base64");
+  for (const profile of Object.keys(BORDER_SIZES) as (keyof typeof BORDER_SIZES)[]) {
+    for (const orientation of ["landscape", "portrait"] as const) {
+      for (const { id } of MIHRAB_STYLES) {
+        artwork[`borders/mihrab/${id}-${profile}-${orientation}-full`] =
+          Buffer.from(displayMihrab(id, profile, orientation)).toString("base64");
+      }
+      for (const { id } of PATTERNS) {
         for (const view of FRAME_VIEWS) {
           artwork[`borders/${id}/${profile}-${orientation}-${view}`] =
             Buffer.from(displayBorder(id, profile, orientation, view)).toString("base64");
