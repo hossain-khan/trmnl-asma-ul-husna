@@ -112,7 +112,10 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     const settingsHtml = await settingsGetRes.text();
     expect(settingsHtml).toContain("Display settings");
     expect(settingsHtml).toContain("Geometric artwork");
-    expect(settingsHtml).toContain('name="frame_shape" value="medallion" checked=""');
+    expect(settingsHtml).toContain('name="frame_shape" value="mihrab" checked=""');
+    expect(settingsHtml).toContain('name="mihrab_style" value="rotate" checked=""');
+    expect(settingsHtml).toContain('name="pattern" value="rotate" checked=""');
+    expect(settingsHtml).toContain('name="frame_shape" value="medallion"');
     expect(settingsHtml).toContain('name="frame_shape" value="rectangular"');
     expect(settingsHtml).toContain("Render diagnostics");
     // Ensure raw access_token is masked and never leaked in the debug inspector
@@ -178,7 +181,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(markupJson.merge_variables.english_gloss).toBe("");
     expect(markupJson.merge_variables.explanation).not.toBe("");
     expect(markupJson.merge_variables.pattern).toBe("girih");
-    expect(markupJson.merge_variables.frame_shape).toBe("medallion");
+    expect(markupJson.merge_variables.frame_shape).toBe("mihrab");
     expect(markupJson.merge_variables.art_regular).toContain("/art/girih/");
     expect((await store.getByUuid(uuid))?.schedule?.changes.at(-1)?.order).toBe("canonical");
 

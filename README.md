@@ -2,7 +2,7 @@
 
 ![Asma ul Husna displayed on a TRMNL OG](assets/banner/social-preview.png)
 
-A daily Name of Allah, framed in original geometric artwork on TRMNL e-paper. Viewers can choose a medallion or a rectangular border and rotate between Andalusian zellij, Persian and Central Asian girih, and Mamluk-inspired rosettes. The settings preview updates as viewers choose a frame and pattern.
+A daily Name of Allah, framed in original geometric artwork on TRMNL e-paper. New installations default to the Full-layout **Mihrab arch** rotating daily across four architectural corner styles (Arabesque stepped, Minimalist chamfered, Celestial curved, and Moroccan zellige), with compact layouts automatically using the rectangular border. Viewers can also choose **Medallion** or **Rectangular border** and rotate daily across Andalusian Rub el Hizb, Persian girih, Quranic shamsa, and Interlaced strapwork. The settings preview updates live as viewers choose a frame and style.
 
 The cycle starts on the local installation date. The default shuffle shows each name once per 99-day cycle. Canonical order follows the Ummah numbering, and order changes apply the next day to the names still remaining. Arabic always appears. Transliteration, short English meaning, and the longer explanation are individually configurable. Longer explanations are available in Full and Half Vertical.
 
