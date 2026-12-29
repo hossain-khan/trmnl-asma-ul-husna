@@ -19,20 +19,24 @@ RSpec.describe 'Asma ul Husna' do
     "data:image/png;base64,#{Base64.strict_encode64(png)}"
   end
 
-  def markup_mocks(pattern:, number:, **options)
+  def catalog_entry(number)
     catalog = JSON.parse(File.read(File.join(ROOT, 'resources/names-data/ummah-99-names.json')))
     entry = catalog.fetch('data').fetch('names').fetch(number - 1)
     corrections = JSON.parse(File.read(File.join(ROOT, 'resources/names-data/reviewed-corrections.json')))
-    entry = entry.merge(corrections.fetch(number.to_s, {}))
+    entry.merge(corrections.fetch(number.to_s, {}))
+  end
+
+  def markup_mocks(pattern:, entry:, device:, fields:)
+    number = entry.fetch('number')
     vars = {
       'plugin_title' => 'Asma ul Husna',
       'name_number' => number,
       'arabic_name' => entry.fetch('arabic'),
-      'transliteration' => options[:arabic_only] ? '' : entry.fetch('transliteration'),
-      'english_gloss' => options[:arabic_only] ? '' : entry.fetch('english'),
-      'explanation' => options[:explanation] ? entry.fetch('meaning') : '',
+      'transliteration' => fields.include?(:transliteration) ? entry.fetch('transliteration') : '',
+      'english_gloss' => fields.include?(:english) ? entry.fetch('english') : '',
+      'explanation' => fields.include?(:explanation) ? entry.fetch('meaning') : '',
       'pattern' => pattern,
-      'is_frame' => options[:device] == 'frame',
+      'is_frame' => device == 'frame',
       'art_regular' => artwork(pattern, number, 'regular'),
       'art_compact' => artwork(pattern, number, 'compact')
     }
@@ -40,36 +44,50 @@ RSpec.describe 'Asma ul Husna' do
   end
 
   context 'data variation scenarios' do
+    default_text = %i[transliteration english]
+    all_text = %i[transliteration english explanation]
+    og = %w[og_png]
     scenarios = [
       { id: 'zellij', label: 'Zellij with default text', pattern: 'zellij', number: 1 },
-      { id: 'arabic_only', label: 'Girih with Arabic only', pattern: 'girih', number: 85, arabic_only: true },
-      { id: 'long_gloss', label: 'Rosette with longest gloss', pattern: 'rosette', number: 80, explanation: true },
-      { id: 'long_explanation', label: 'Zellij with longest explanation', pattern: 'zellij', number: 94, explanation: true },
+      { id: 'arabic_only', label: 'Girih with Arabic only', pattern: 'girih', number: 85, fields: [] },
+      { id: 'long_gloss', label: 'Rosette with longest gloss', pattern: 'rosette', number: 80, fields: all_text },
+      { id: 'long_explanation', label: 'Zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text },
       { id: 'dark_mode', label: 'Girih in dark mode', pattern: 'girih', number: 67, dark_mode: true },
-      { id: 'large_text', label: 'Rosette at large text scale', pattern: 'rosette', number: 85, explanation: true, text_scale: 'large' }
+      { id: 'large_text', label: 'Rosette at large text scale', pattern: 'rosette', number: 85, fields: all_text, text_scale: 'large' },
+      { id: 'english_only', label: 'English meaning only', pattern: 'rosette', number: 80, fields: %i[english], devices: og },
+      { id: 'transliteration_only', label: 'Transliteration only', pattern: 'girih', number: 85, fields: %i[transliteration], devices: og },
+      { id: 'explanation_only', label: 'Explanation only', pattern: 'zellij', number: 94, fields: %i[explanation], devices: og },
+      { id: 'english_explanation', label: 'English meaning and explanation', pattern: 'girih', number: 94, fields: %i[english explanation], devices: og },
+      { id: 'transliteration_explanation', label: 'Transliteration and explanation', pattern: 'rosette', number: 85, fields: %i[transliteration explanation], devices: og },
+      { id: 'frame_long_explanation', label: 'Longest explanation at large text scale', pattern: 'zellij', number: 94, fields: all_text, devices: %w[frame], text_scale: 'large' }
     ]
 
     scenarios.each do |scenario|
       context "[#{scenario[:id]}] #{scenario[:label]}" do
-        %w[og_png og_bwry v2 frame].each do |device|
+        fields = scenario.fetch(:fields, default_text)
+        scenario.fetch(:devices, %w[og_png og_bwry v2 frame]).each do |device|
           %w[landscape portrait].each do |orientation|
             VIEWS.each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
-                mocks = markup_mocks(**scenario, device:)
-                vars = mocks.fetch(MARKUP_URL).fetch(:json).fetch('merge_variables')
+                entry = catalog_entry(scenario.fetch(:number))
+                mocks = markup_mocks(pattern: scenario.fetch(:pattern), entry:, device:, fields:)
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'
                 options[:dark_mode] = true if scenario[:dark_mode]
                 options[:text_scale] = scenario[:text_scale] if scenario[:text_scale]
                 screen = trmnl.render(**options)
                 expect(screen).to have_text('Asma ul Husna')
-                expect(screen).to have_text(vars['transliteration']) unless vars['transliteration'].empty?
-                expect(screen).to have_text(vars['english_gloss']) unless vars['english_gloss'].empty?
-                if scenario[:explanation]
-                  if %w[half_horizontal quadrant].include?(view)
-                    expect(screen).not_to have_text(vars["explanation"])
+                text = screen.text.gsub(/\s+/, ' ')
+                {
+                  transliteration: entry.fetch('transliteration'),
+                  english: entry.fetch('english'),
+                  explanation: entry.fetch('meaning')
+                }.each do |field, value|
+                  visible = fields.include?(field) && (field != :explanation || %w[full half_vertical].include?(view))
+                  if visible
+                    expect(text).to include(value)
                   else
-                    expect(screen.text.gsub(/\s+/, " ")).to include(vars["explanation"])
+                    expect(text).not_to include(value)
                   end
                 end
                 expect(screen).to have_no_cut_text

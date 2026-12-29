@@ -57,7 +57,7 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "276e828 + implementation working tree",
+  "audited_commit": "b4c5bc4 + settings test expansion",
   "variations": {
     "zellij": {
       "label": "Zellij with default text",
@@ -82,6 +82,30 @@
     "large_text": {
       "label": "Rosette at large text scale",
       "description": "Mamluk rosette artwork with the longest transliteration and all supporting text at large text scale."
+    },
+    "english_only": {
+      "label": "English meaning only",
+      "description": "The longest English gloss appears alone with Mamluk rosette artwork."
+    },
+    "transliteration_only": {
+      "label": "Transliteration only",
+      "description": "The longest transliteration appears alone with girih artwork."
+    },
+    "explanation_only": {
+      "label": "Explanation only",
+      "description": "The longest explanation appears by itself where supported, with zellij artwork."
+    },
+    "english_explanation": {
+      "label": "English meaning and explanation",
+      "description": "The English gloss and longest explanation share the reading area with girih artwork."
+    },
+    "transliteration_explanation": {
+      "label": "Transliteration and explanation",
+      "description": "The longest transliteration and an explanation are shown with rosette artwork."
+    },
+    "frame_long_explanation": {
+      "label": "Longest explanation at large text scale",
+      "description": "The longest explanation and all supporting text are enabled at large scale on Frame."
     }
   },
   "findings": {
@@ -2220,6 +2244,542 @@
       "status": "pass",
       "issue_ids": [],
       "assessment": "The simplified frame keeps the lettering separate from the ornament. The short text remains visible and the longer explanation is omitted."
+    },
+    {
+      "id": "english_only-og_png-landscape-full",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/english_only-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long meaning reads as a single caption beside the rosette in landscape and below it in portrait."
+    },
+    {
+      "id": "english_only-og_png-landscape-half_horizontal",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/english_only-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rosette and English caption fit with a clear separation."
+    },
+    {
+      "id": "english_only-og_png-landscape-half_vertical",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/english_only-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long meaning stays below the rosette and wraps in the narrow column when needed."
+    },
+    {
+      "id": "english_only-og_png-landscape-quadrant",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/english_only-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long English caption wraps while leaving the rosette distinct."
+    },
+    {
+      "id": "english_only-og_png-portrait-full",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/english_only-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long meaning reads as a single caption beside the rosette in landscape and below it in portrait."
+    },
+    {
+      "id": "english_only-og_png-portrait-half_horizontal",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/english_only-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The rosette and English caption fit with a clear separation."
+    },
+    {
+      "id": "english_only-og_png-portrait-half_vertical",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/english_only-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long meaning stays below the rosette and wraps in the narrow column when needed."
+    },
+    {
+      "id": "english_only-og_png-portrait-quadrant",
+      "variation": "english_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/english_only-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long English caption wraps while leaving the rosette distinct."
+    },
+    {
+      "id": "transliteration_only-og_png-landscape-full",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration_only-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long transliteration is the only supporting line beside or below the girih medallion."
+    },
+    {
+      "id": "transliteration_only-og_png-landscape-half_horizontal",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration_only-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The long transliteration fits with the girih medallion. Fine joins and vowel marks warrant a check on hardware."
+    },
+    {
+      "id": "transliteration_only-og_png-landscape-half_vertical",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration_only-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The transliteration is centered under the medallion and wraps in portrait."
+    },
+    {
+      "id": "transliteration_only-og_png-landscape-quadrant",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration_only-og_png-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The long transliteration fits on one line with the simplified medallion. Fine joins and vowel marks warrant a check on hardware."
+    },
+    {
+      "id": "transliteration_only-og_png-portrait-full",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration_only-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long transliteration is the only supporting line beside or below the girih medallion."
+    },
+    {
+      "id": "transliteration_only-og_png-portrait-half_horizontal",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration_only-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long transliteration fits with the girih medallion."
+    },
+    {
+      "id": "transliteration_only-og_png-portrait-half_vertical",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration_only-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The transliteration is centered under the medallion and wraps in portrait."
+    },
+    {
+      "id": "transliteration_only-og_png-portrait-quadrant",
+      "variation": "transliteration_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration_only-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long transliteration fits on one line with the simplified medallion."
+    },
+    {
+      "id": "explanation_only-og_png-landscape-full",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/explanation_only-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The complete explanation sits in a reading block with the zellij medallion."
+    },
+    {
+      "id": "explanation_only-og_png-landscape-half_horizontal",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/explanation_only-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The compact view centers the artwork on its own."
+    },
+    {
+      "id": "explanation_only-og_png-landscape-half_vertical",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/explanation_only-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The complete explanation wraps under the medallion in the narrow column."
+    },
+    {
+      "id": "explanation_only-og_png-landscape-quadrant",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/explanation_only-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The enlarged medallion stands alone in the quadrant."
+    },
+    {
+      "id": "explanation_only-og_png-portrait-full",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/explanation_only-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The complete explanation sits in a reading block with the zellij medallion."
+    },
+    {
+      "id": "explanation_only-og_png-portrait-half_horizontal",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/explanation_only-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The compact view centers the artwork on its own."
+    },
+    {
+      "id": "explanation_only-og_png-portrait-half_vertical",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/explanation_only-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The complete explanation wraps under the medallion in the narrow column."
+    },
+    {
+      "id": "explanation_only-og_png-portrait-quadrant",
+      "variation": "explanation_only",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/explanation_only-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The enlarged medallion stands alone in the quadrant."
+    },
+    {
+      "id": "english_explanation-og_png-landscape-full",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/english_explanation-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The English gloss and the full explanation share a reading block with clear separation."
+    },
+    {
+      "id": "english_explanation-og_png-landscape-half_horizontal",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/english_explanation-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The English gloss remains beside or below the compact girih artwork."
+    },
+    {
+      "id": "english_explanation-og_png-landscape-half_vertical",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/english_explanation-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The gloss and long explanation both wrap under the medallion without overlap."
+    },
+    {
+      "id": "english_explanation-og_png-landscape-quadrant",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/english_explanation-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The short English gloss sits with the simplified girih medallion."
+    },
+    {
+      "id": "english_explanation-og_png-portrait-full",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/english_explanation-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The English gloss and the full explanation share a reading block with clear separation."
+    },
+    {
+      "id": "english_explanation-og_png-portrait-half_horizontal",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/english_explanation-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The English gloss remains beside or below the compact girih artwork."
+    },
+    {
+      "id": "english_explanation-og_png-portrait-half_vertical",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/english_explanation-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The gloss and long explanation both wrap under the medallion without overlap."
+    },
+    {
+      "id": "english_explanation-og_png-portrait-quadrant",
+      "variation": "english_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/english_explanation-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The short English gloss sits with the simplified girih medallion."
+    },
+    {
+      "id": "transliteration_explanation-og_png-landscape-full",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration_explanation-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The explanation follows the long transliteration directly, with the rosette held apart."
+    },
+    {
+      "id": "transliteration_explanation-og_png-landscape-half_horizontal",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration_explanation-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The long transliteration fits with the compact rosette. Fine joins and vowel marks warrant a check on hardware."
+    },
+    {
+      "id": "transliteration_explanation-og_png-landscape-half_vertical",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration_explanation-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The explanation follows the transliteration without an empty gloss line."
+    },
+    {
+      "id": "transliteration_explanation-og_png-landscape-quadrant",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration_explanation-og_png-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "og-long-arabic-compact"
+      ],
+      "assessment": "The transliteration fits on one line with the simplified rosette and its two-line Arabic name. Fine joins and vowel marks warrant a check on hardware."
+    },
+    {
+      "id": "transliteration_explanation-og_png-portrait-full",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration_explanation-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The explanation follows the long transliteration directly, with the rosette held apart."
+    },
+    {
+      "id": "transliteration_explanation-og_png-portrait-half_horizontal",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration_explanation-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The long transliteration fits with the compact rosette."
+    },
+    {
+      "id": "transliteration_explanation-og_png-portrait-half_vertical",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration_explanation-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The explanation follows the transliteration without an empty gloss line."
+    },
+    {
+      "id": "transliteration_explanation-og_png-portrait-quadrant",
+      "variation": "transliteration_explanation",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration_explanation-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The transliteration fits on one line with the simplified rosette and its two-line Arabic name."
+    },
+    {
+      "id": "frame_long_explanation-frame-landscape-full",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/frame_long_explanation-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "All supporting text fits at large scale, including the complete explanation."
+    },
+    {
+      "id": "frame_long_explanation-frame-landscape-half_horizontal",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/frame_long_explanation-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The large short text fits beside or below the artwork and keeps the entire gloss."
+    },
+    {
+      "id": "frame_long_explanation-frame-landscape-half_vertical",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/frame_long_explanation-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The full explanation wraps cleanly beneath the transliteration and gloss."
+    },
+    {
+      "id": "frame_long_explanation-frame-landscape-quadrant",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/frame_long_explanation-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The short text stays readable at large scale with the compact artwork."
+    },
+    {
+      "id": "frame_long_explanation-frame-portrait-full",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/frame_long_explanation-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "All supporting text fits at large scale, including the complete explanation."
+    },
+    {
+      "id": "frame_long_explanation-frame-portrait-half_horizontal",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/frame_long_explanation-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The large short text fits beside or below the artwork and keeps the entire gloss."
+    },
+    {
+      "id": "frame_long_explanation-frame-portrait-half_vertical",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/frame_long_explanation-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The full explanation wraps cleanly beneath the transliteration and gloss."
+    },
+    {
+      "id": "frame_long_explanation-frame-portrait-quadrant",
+      "variation": "frame_long_explanation",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/frame_long_explanation-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "The short text stays readable at large scale with the compact artwork."
     }
   ]
 }

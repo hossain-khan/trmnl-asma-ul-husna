@@ -75,7 +75,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
           email: "ronak@trmnl.com",
           first_name: "Ronak",
           last_name: "J",
-              time_zone_iana: "America/Los_Angeles",
+          time_zone_iana: "America/Los_Angeles",
           utc_offset: -28800,
           plugin_setting_id: 1234,
           uuid,
@@ -116,20 +116,21 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     // Ensure raw access_token is masked and never leaked in the debug inspector
     expect(settingsHtml).not.toContain("tok_permanent_1");
 
-    const settingsPostRes = await app.request("/settings", {
+    const saveSettings = (preferences: Record<string, string>, cookie = cookiePair) => app.request("/settings", {
       method: "POST",
       headers: {
-        Cookie: cookiePair,
+        Cookie: cookie,
         Origin: "http://localhost",
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({
-        name_order: "canonical",
-        pattern: "girih",
-        show_transliteration: "true",
-        show_explanation: "true",
-        return_to_trmnl: "true",
-      }).toString(),
+      body: new URLSearchParams(preferences).toString(),
+    });
+    const settingsPostRes = await saveSettings({
+      name_order: "canonical",
+      pattern: "girih",
+      show_transliteration: "true",
+      show_explanation: "true",
+      return_to_trmnl: "true",
     });
     expect(settingsPostRes.status).toBe(302);
     expect(settingsPostRes.headers.get("location")).toBe(
@@ -148,7 +149,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       "trmnl[plugin_settings][instance_name]": "My Instance",
     }).toString();
 
-    const markupRes1 = await app.request("/markup", {
+    const requestMarkup = () => app.request("/markup", {
       method: "POST",
       headers: {
         Authorization: "Bearer tok_permanent_1",
@@ -156,6 +157,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       },
       body: markupBody,
     });
+    const markupRes1 = await requestMarkup();
     expect(markupRes1.status).toBe(200);
     const markupJson = (await markupRes1.json()) as {
       markup: string;
@@ -177,14 +179,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(markupJson.merge_variables.art_regular).toContain("/art/girih/");
     expect((await store.getByUuid(uuid))?.schedule?.changes.at(-1)?.order).toBe("canonical");
 
-    const markupRes2 = await app.request("/markup", {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer tok_permanent_1",
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: markupBody,
-    });
+    const markupRes2 = await requestMarkup();
     expect(markupRes2.status).toBe(200);
     expect(await markupRes2.json()).toEqual(markupJson);
 
@@ -195,6 +190,37 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(lastMarkup?.rawFormParams["trmnl[device][width]"]).toBe("800");
     expect(lastMarkup?.trmnl.device?.width).toBe("800");
     expect(lastMarkup?.trmnl.user).toBeUndefined();
+
+    // Save only the explanation and choose a different fixed artwork family.
+    const reopenSettings = await app.request(`/manage?uuid=${uuid}&jwt=${goodJwt}`);
+    expect(reopenSettings.status).toBe(302);
+    const freshCookie = reopenSettings.headers.get("set-cookie")!.split(";")[0]!;
+    const explanationSettings = await saveSettings({
+      name_order: "canonical",
+      pattern: "rosette",
+      show_explanation: "true",
+    }, freshCookie);
+    expect(explanationSettings.status).toBe(200);
+    expect((await store.getByUuid(uuid))?.preferences).toEqual({
+      pattern: "rosette",
+      showTransliteration: false,
+      showEnglish: false,
+      showExplanation: true,
+    });
+    const explanationMarkup = await requestMarkup();
+    expect(explanationMarkup.status).toBe(200);
+    expect(await explanationMarkup.json()).toMatchObject({
+      merge_variables: {
+        name_number: markupJson.merge_variables.name_number,
+        arabic_name: markupJson.merge_variables.arabic_name,
+        transliteration: "",
+        english_gloss: "",
+        explanation: markupJson.merge_variables.explanation,
+        pattern: "rosette",
+        art_regular: expect.stringContaining("/art/rosette/"),
+        art_compact: expect.stringContaining("/art/rosette/"),
+      },
+    });
 
     // 6. POST /webhook/uninstalled: deletes all user data idempotently
     const uninstallRes = await app.request("/webhook/uninstalled", {
