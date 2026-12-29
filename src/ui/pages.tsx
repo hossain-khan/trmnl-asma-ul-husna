@@ -4,6 +4,7 @@ import {
   borderPath,
   BORDER_VERSION,
   dailyName,
+  LETTERING_STYLES,
   letteringPath,
   MIHRAB_STYLES,
   mihrabPath,
@@ -40,8 +41,9 @@ const settingsScript = `
   function updatePreview() {
     const selected = selectedPattern();
     const mihrab = selectedMihrab();
+    const script = form.elements.lettering_style.value;
     const name = catalog[nameIndex];
-    const medallion = name.medallions[selected.dataset.borderStyle];
+    const medallion = name.medallions[script][selected.dataset.borderStyle];
     preview.dataset.shape = form.elements.frame_shape.value;
     form.dataset.shape = preview.dataset.shape;
     setImage(preview.querySelector("[data-preview-medallion]"), medallion);
@@ -49,10 +51,13 @@ const settingsScript = `
     setImage(form.querySelector("[data-frame-border]"), selected.dataset.border);
     setImage(form.querySelector("[data-frame-mihrab]"), mihrab.dataset.mihrab);
     for (const image of form.querySelectorAll("[data-medallion-pattern]")) {
-      setImage(image, name.medallions[image.dataset.medallionPattern]);
+      setImage(image, name.medallions[script][image.dataset.medallionPattern]);
     }
     for (const image of document.querySelectorAll("[data-name-lettering]")) {
-      setImage(image, name.lettering);
+      setImage(image, name.lettering[script]);
+    }
+    for (const image of form.querySelectorAll("[data-script-preview]")) {
+      setImage(image, name.lettering[image.dataset.scriptPreview]);
     }
     for (const image of preview.querySelectorAll(".preview-arabic")) image.alt = name.arabic;
     for (const item of preview.querySelectorAll("[data-preference]")) {
@@ -88,8 +93,14 @@ const previewCatalog = JSON.stringify(NAMES.map(({ number, arabic, transliterati
   transliteration,
   english,
   meaning,
-  lettering: letteringPath(number, "regular"),
-  medallions: Object.fromEntries(PATTERNS.map(({ id }) => [id, artworkPath(number, id, "regular")])),
+  lettering: {
+    naskh: letteringPath(number, "regular", "naskh"),
+    thuluth: letteringPath(number, "regular", "thuluth"),
+  },
+  medallions: {
+    naskh: Object.fromEntries(PATTERNS.map(({ id }) => [id, artworkPath(number, id, "regular", "naskh")])),
+    thuluth: Object.fromEntries(PATTERNS.map(({ id }) => [id, artworkPath(number, id, "regular", "thuluth")])),
+  },
 })));
 
 interface SettingsPageProps {
@@ -106,10 +117,11 @@ export function renderSettingsPage({
   pluginName, trmnlBaseUrl, today, pluginSettingId, saved, debug, nonce,
 }: SettingsPageProps) {
   const { entry, pattern, mihrabStyle, preferences, requestedOrder, pendingOrder } = today;
-  const medallion = artworkPath(entry.number, pattern, "regular");
+  const selectedScript = preferences.letteringStyle ?? "naskh";
+  const medallion = artworkPath(entry.number, pattern, "regular", selectedScript);
   const border = borderPath(pattern, "og", "landscape", "full");
   const arch = mihrabPath(mihrabStyle, "og", "landscape");
-  const lettering = letteringPath(entry.number, "regular");
+  const lettering = letteringPath(entry.number, "regular", selectedScript);
   const base = trmnlBaseUrl.replace(/\/+$/, "");
   const backUrl = pluginSettingId ? `${base}/plugin_settings/${pluginSettingId}/edit` : `${base}/plugins`;
   const selectedMihrabPref = preferences.mihrabStyle ?? "rotate";
@@ -211,7 +223,7 @@ export function renderSettingsPage({
                 data-border-style={today.rotatingPattern}
               />
               <div class="pattern-medallion rotate-collage rotate-collage--square" aria-hidden="true">
-                {PATTERNS.map(({ id }) => <img data-medallion-pattern={id} src={artworkPath(entry.number, id, "regular")} alt="" />)}
+                {PATTERNS.map(({ id }) => <img data-medallion-pattern={id} src={artworkPath(entry.number, id, "regular", selectedScript)} alt="" />)}
               </div>
               <div class="pattern-rectangle rotate-collage" aria-hidden="true">
                 {PATTERNS.map(({ id }) => <img src={borderPath(id, "og", "landscape", "full")} alt="" />)}
@@ -219,7 +231,7 @@ export function renderSettingsPage({
               <span>Rotate daily <small class="frame-scope">Cycles all 4 patterns</small></span>
             </label>
             {PATTERNS.map(({ id, label }) => {
-              const optionMedallion = artworkPath(entry.number, id, "regular");
+              const optionMedallion = artworkPath(entry.number, id, "regular", selectedScript);
               const optionBorder = borderPath(id, "og", "landscape", "full");
               return <label class="artwork-option pattern-option">
                 <input
@@ -235,6 +247,20 @@ export function renderSettingsPage({
                 <span>{label}</span>
               </label>;
             })}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Arabic script</legend>
+          <div class="script-options">
+            {LETTERING_STYLES.map(({ id, label }) => (
+              <label class="artwork-option script-option">
+                <input type="radio" name="lettering_style" value={id} checked={selectedScript === id} />
+                <span class="script-thumbnail" aria-hidden="true">
+                  <img data-script-preview={id} src={letteringPath(entry.number, "regular", id)} alt="" />
+                </span>
+                <span>{label} <small class="frame-scope">{id === "thuluth" ? "Classical calligraphic art" : "Crisp e-ink lettering"}</small></span>
+              </label>
+            ))}
           </div>
         </fieldset>
         <div class="settings-options">

@@ -215,6 +215,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       pattern: "rosette",
       frameShape: "rectangular",
       mihrabStyle: "rotate",
+      letteringStyle: "naskh",
       showTransliteration: false,
       showEnglish: false,
       showExplanation: true,
@@ -254,25 +255,34 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     }, freshCookie);
     expect(invalidMihrabStyle.status).toBe(400);
 
+    const invalidScript = await saveSettings({
+      name_order: "canonical", pattern: "rotate", frame_shape: "mihrab", lettering_style: "unknown",
+    }, freshCookie);
+    expect(invalidScript.status).toBe(400);
+
     const mihrabSettings = await saveSettings({
-      name_order: "canonical", pattern: "rotate", frame_shape: "mihrab", mihrab_style: "celestial", show_explanation: "true",
+      name_order: "canonical", pattern: "rotate", frame_shape: "mihrab", mihrab_style: "celestial", lettering_style: "thuluth", show_explanation: "true",
     }, freshCookie);
     expect(mihrabSettings.status).toBe(200);
     const mihrabHtml = await mihrabSettings.text();
     expect(mihrabHtml).toContain('value="mihrab" checked="" aria-describedby="mihrab-help"');
     expect(mihrabHtml).toContain('name="mihrab_style" value="celestial" checked=""');
+    expect(mihrabHtml).toContain('name="lettering_style" value="thuluth" checked=""');
     expect(mihrabHtml).toContain("Full layout only");
     expect(mihrabHtml).toContain("On Half Horizontal, Half Vertical, and Quadrant, this style uses the rectangular border.");
     const storedMihrab = await store.getByUuid(uuid);
     expect(storedMihrab?.schedule).toEqual(scheduleBeforeMihrab);
     expect(storedMihrab?.preferences?.frameShape).toBe("mihrab");
     expect(storedMihrab?.preferences?.mihrabStyle).toBe("celestial");
+    expect(storedMihrab?.preferences?.letteringStyle).toBe("thuluth");
     const mihrabMarkup = await (await requestMarkup()).json() as { merge_variables: Record<string, unknown> };
     const resolved = mihrabMarkup.merge_variables.pattern;
     expect(["zellij", "girih", "rosette", "strapwork"]).toContain(resolved);
     expect(mihrabMarkup.merge_variables).toMatchObject({
       frame_shape: "mihrab",
       mihrab_style: "celestial",
+      lettering_style: "thuluth",
+      lettering_regular: expect.stringContaining("/art/thuluth/lettering/"),
       name_number: markupJson.merge_variables.name_number,
       borders: {
         full: expect.stringContaining("/art/borders/mihrab/celestial-og-landscape-full.svg"),

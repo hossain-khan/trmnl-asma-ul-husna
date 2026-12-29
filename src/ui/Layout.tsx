@@ -82,6 +82,10 @@ const BASE_STYLES = `
   .artwork-option:has(> input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .pattern-option img { max-height: 8.75rem; }
   .frame-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .script-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .script-option { padding: .65rem; }
+  .script-thumbnail { display: grid; place-items: center; width: 100%; height: 4.5rem; }
+  .script-thumbnail img { max-height: 4.25rem; width: auto; max-width: 100%; }
   .mihrab-style-fieldset, .mihrab-fallback-hint { display: none; }
   form[data-shape="mihrab"] .mihrab-style-fieldset,
   form[data-shape="mihrab"] .mihrab-fallback-hint { display: block; }

@@ -26,8 +26,9 @@ RSpec.describe 'Asma ul Husna' do
     entry.merge(corrections.fetch(number.to_s, {}))
   end
 
-  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:, mihrab_style: 'arabesque')
+  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:, mihrab_style: 'arabesque', script: 'naskh')
     number = entry.fetch('number')
+    script_prefix = script == 'thuluth' ? 'thuluth/' : ''
     vars = {
       'plugin_title' => 'Asma ul Husna',
       'name_number' => number,
@@ -37,10 +38,11 @@ RSpec.describe 'Asma ul Husna' do
       'explanation' => fields.include?(:explanation) ? entry.fetch('meaning') : '',
       'pattern' => pattern,
       'mihrab_style' => mihrab_style,
+      'lettering_style' => script,
       'frame_shape' => shape,
       'is_frame' => device == 'frame',
-      'art_regular' => artwork(pattern, number, 'regular'),
-      'art_compact' => artwork(pattern, number, 'compact')
+      'art_regular' => artwork("#{script_prefix}#{pattern}", number, 'regular'),
+      'art_compact' => artwork("#{script_prefix}#{pattern}", number, 'compact')
     }
     if shape != "medallion"
       profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
@@ -51,8 +53,8 @@ RSpec.describe 'Asma ul Husna' do
           [view, artwork("borders/#{pattern}", profile, "#{orientation}-#{view}")]
         end
       end
-      vars['lettering_regular'] = artwork('lettering', number, 'regular')
-      vars['lettering_compact'] = artwork('lettering', number, 'compact')
+      vars['lettering_regular'] = artwork("#{script_prefix}lettering", number, 'regular')
+      vars['lettering_compact'] = artwork("#{script_prefix}lettering", number, 'compact')
     end
     { MARKUP_URL => { json: views.merge('merge_variables' => vars) } }
   end
@@ -101,7 +103,10 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'mihrab_long_gloss', label: 'Mihrab Full (minimalist), longest gloss', pattern: 'girih', mihrab_style: 'minimalist', number: 80, fields: all_text, devices: %w[og_bwry], views: %w[full], shape: 'mihrab' },
       { id: 'mihrab_dark', label: 'Mihrab Full (celestial), dark mode and widest Arabic', pattern: 'girih', mihrab_style: 'celestial', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true },
       { id: 'mihrab_frame_large_text', label: 'Mihrab Full (zellige), Frame and longest explanation at large scale', pattern: 'rosette', mihrab_style: 'zellige', number: 94, fields: all_text, devices: %w[frame], views: %w[full], shape: 'mihrab', text_scale: 'large' },
-      { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', mihrab_style: 'arabesque', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' }
+      { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', mihrab_style: 'arabesque', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' },
+      { id: 'thuluth_mihrab', label: 'Thuluth calligraphy in Arabesque Mihrab Full', pattern: 'zellij', mihrab_style: 'arabesque', number: 1, fields: default_text, devices: mixed_text_devices, views: %w[full], shape: 'mihrab', script: 'thuluth' },
+      { id: 'thuluth_medallion', label: 'Thuluth calligraphy in Quranic shamsa medallion', pattern: 'rosette', number: 80, fields: default_text, devices: %w[og_png], views: %w[full quadrant], shape: 'medallion', script: 'thuluth' },
+      { id: 'thuluth_dark', label: 'Thuluth calligraphy in Celestial Mihrab dark mode', pattern: 'girih', mihrab_style: 'celestial', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true, script: 'thuluth' }
     ])
 
     scenarios.each do |scenario|
@@ -115,7 +120,8 @@ RSpec.describe 'Asma ul Husna' do
                 mocks = markup_mocks(
                   pattern: scenario.fetch(:pattern), entry:, device:, orientation:, fields:,
                   shape: scenario.fetch(:shape, "medallion"),
-                  mihrab_style: scenario.fetch(:mihrab_style, 'arabesque')
+                  mihrab_style: scenario.fetch(:mihrab_style, 'arabesque'),
+                  script: scenario.fetch(:script, 'naskh')
                 )
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'

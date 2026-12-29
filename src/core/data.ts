@@ -25,6 +25,12 @@ export const MIHRAB_STYLES = [
 ] as const;
 export type MihrabStyle = (typeof MIHRAB_STYLES)[number]["id"];
 
+export const LETTERING_STYLES = [
+  { id: "naskh", label: "Naskh (Amiri)" },
+  { id: "thuluth", label: "Thuluth calligraphy" },
+] as const;
+export type LetteringStyle = (typeof LETTERING_STYLES)[number]["id"];
+
 const MS_PER_DAY = 86_400_000;
 
 export function localDay(now: number, zone: string, utcOffset: number): number {
@@ -52,12 +58,17 @@ export function isMihrabStyle(value: unknown): value is MihrabStyle {
   return MIHRAB_STYLES.some(({ id }) => id === value);
 }
 
+export function isLetteringStyle(value: unknown): value is LetteringStyle {
+  return LETTERING_STYLES.some(({ id }) => id === value);
+}
+
 export function preferencesFor(installation: PluginInstallation): UserPreferences {
   const saved = installation.preferences;
   return {
     pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
     frameShape: isFrameShape(saved?.frameShape) ? saved.frameShape : DEFAULT_PREFERENCES.frameShape,
     mihrabStyle: isMihrabStyle(saved?.mihrabStyle) ? saved.mihrabStyle : "rotate",
+    letteringStyle: isLetteringStyle(saved?.letteringStyle) ? saved.letteringStyle : "naskh",
     showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
     showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
     showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,
@@ -153,21 +164,36 @@ export function dailyName(installation: PluginInstallation, now: number) {
 
 export type ArtSize = "regular" | "compact";
 
-export function nameArtworkPath(number: number, style: Pattern | "lettering", size: ArtSize): string {
+export function nameArtworkPath(
+  number: number,
+  style: Pattern | "lettering",
+  size: ArtSize,
+  letteringStyle: LetteringStyle = "naskh",
+): string {
   // A correction changes the name's URL without rebuilding any image assets.
   let spellingHash = 2166136261;
   for (const letter of NAMES[number - 1]!.arabic) {
     spellingHash = Math.imul(spellingHash ^ letter.codePointAt(0)!, 16777619);
   }
-  return `/art/${style}/${number}-${size}.svg?v=1-${revision}-${(spellingHash >>> 0).toString(16)}`;
+  const scriptPrefix = letteringStyle === "thuluth" ? "thuluth/" : "";
+  return `/art/${scriptPrefix}${style}/${number}-${size}.svg?v=1-${revision}-${(spellingHash >>> 0).toString(16)}`;
 }
 
-export function artworkPath(number: number, pattern: Pattern, size: ArtSize): string {
-  return nameArtworkPath(number, pattern, size);
+export function artworkPath(
+  number: number,
+  pattern: Pattern,
+  size: ArtSize,
+  letteringStyle: LetteringStyle = "naskh",
+): string {
+  return nameArtworkPath(number, pattern, size, letteringStyle);
 }
 
-export function letteringPath(number: number, size: ArtSize): string {
-  return nameArtworkPath(number, "lettering", size);
+export function letteringPath(
+  number: number,
+  size: ArtSize,
+  letteringStyle: LetteringStyle = "naskh",
+): string {
+  return nameArtworkPath(number, "lettering", size, letteringStyle);
 }
 
 export const BORDER_VERSION = "2";

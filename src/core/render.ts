@@ -29,6 +29,7 @@ export function buildMarkupResponse(params: {
   const orientation = params.device?.orientation?.toLowerCase() === "portrait" ||
     (!params.device?.orientation && width < height) ? "portrait" : "landscape";
   const url = (path: string) => new URL(path, params.origin).href;
+  const script = preferences.letteringStyle ?? "naskh";
   return {
     ...COMPOSED_VIEWS,
     merge_variables: {
@@ -40,13 +41,14 @@ export function buildMarkupResponse(params: {
       explanation: preferences.showExplanation ? entry.meaning : "",
       pattern,
       mihrab_style: mihrabStyle,
+      lettering_style: script,
       is_frame: isFrame,
       frame_shape: preferences.frameShape,
-      art_regular: url(artworkPath(entry.number, pattern, "regular")),
-      art_compact: url(artworkPath(entry.number, pattern, "compact")),
+      art_regular: url(artworkPath(entry.number, pattern, "regular", script)),
+      art_compact: url(artworkPath(entry.number, pattern, "compact", script)),
       ...(preferences.frameShape !== "medallion" && {
-        lettering_regular: url(letteringPath(entry.number, "regular")),
-        lettering_compact: url(letteringPath(entry.number, "compact")),
+        lettering_regular: url(letteringPath(entry.number, "regular", script)),
+        lettering_compact: url(letteringPath(entry.number, "compact", script)),
         borders: Object.fromEntries(FRAME_VIEWS.map((view) => [
           view,
           url(preferences.frameShape === "mihrab" && view === "full"
