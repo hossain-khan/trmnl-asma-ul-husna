@@ -154,7 +154,7 @@ interface PublicPageProps {
 export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: PublicPageProps) {
   const entry = NAMES[0]!;
   return (
-    <Layout title={pluginName}>
+    <Layout title={pluginName} patterned>
       <div class="home-hero">
         <div>
           <h1>{pluginName}</h1>
@@ -170,7 +170,7 @@ export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: 
 
 export function renderDocsPage({ pluginName }: PublicPageProps) {
   return (
-    <Layout title={`${pluginName} — Setup`}>
+    <Layout title={`${pluginName} — Setup`} patterned>
       <h1>Set up {pluginName}</h1>
       <section class="card">
         <h2>Add it to your playlist</h2>
@@ -191,7 +191,7 @@ export function renderDocsPage({ pluginName }: PublicPageProps) {
 
 export function renderSupportPage({ pluginName }: PublicPageProps) {
   return (
-    <Layout title={`${pluginName} — Support`}>
+    <Layout title={`${pluginName} — Support`} patterned>
       <h1>Support</h1>
       <section class="card">
         <h2>The screen hasn’t refreshed</h2>

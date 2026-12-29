@@ -16,6 +16,17 @@ const BASE_STYLES = `
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
   main { width: min(100% - 2.25rem, 62rem); margin: auto; padding: clamp(2rem, 6vw, 5rem) 0 3rem; }
+  .patterned-page { position: relative; min-height: 100vh; }
+  .patterned-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--ink);
+    opacity: .065;
+    mask: url("/patterns/zellij.svg") center top / 7rem 7rem repeat;
+  }
+  .patterned-page main { position: relative; }
   h1, h2, legend, .preview-name { font-family: Georgia, serif; font-weight: 500; }
   h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.05; margin: .6rem 0 1.25rem; letter-spacing: -.045em; }
   h2 { font-size: 1.5rem; line-height: 1.3; margin: 1.25rem 0 .45rem; }
@@ -106,15 +117,17 @@ const BASE_STYLES = `
   }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #14231f; --surface: #1c302a; --ink: #f5f1e7; --muted: #b8c6bd; --line: #566d62; --accent: #e3eddd; --on-accent: #16251f; }
+    .patterned-page::before { background: white; opacity: .1; }
     .home-hero img, .preview img, .artwork-option img { filter: invert(1); }
   }
 `;
 
 export interface LayoutProps {
   title: string;
+  patterned?: boolean;
 }
 
-export function Layout({ title, children }: PropsWithChildren<LayoutProps>) {
+export function Layout({ title, children, patterned }: PropsWithChildren<LayoutProps>) {
   return (
     <>
       {raw("<!doctype html>\n")}
@@ -125,7 +138,7 @@ export function Layout({ title, children }: PropsWithChildren<LayoutProps>) {
           <title>{title}</title>
           <style>{raw(BASE_STYLES)}</style>
         </head>
-        <body>
+        <body class={patterned ? "patterned-page" : undefined}>
           <main>
             {children}
             <footer><a href="/">Asma ul Husna</a><a href="/docs">Setup</a><a href="/support">Support</a></footer>
