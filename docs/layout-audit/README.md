@@ -1,8 +1,8 @@
 # Layout audit
 
-The [gallery](../../tests/LAYOUT_TESTS.md) contains TRMNL Framework 3.4 renders across OG monochrome, OG color, X, and Frame. The matrix exercises landscape and portrait in all four layouts and covers the three art families in both medallion and rectangular frame shapes, long English content, dark mode, and large text.
+The [gallery](../../tests/LAYOUT_TESTS.md) contains TRMNL Framework 3.4 renders across OG monochrome, OG color, X, and Frame. The matrix exercises landscape and portrait in all four layouts and covers all four Quranic medallion and rectangular border patterns (`zellij`, `girih`, `rosette`, `strapwork`) plus all four Full-only Mihrab corner-arch styles (`arabesque`, `minimalist`, `celestial`, `zellige`), compact rectangular fallbacks, long English content, dark mode, and large text.
 
-OG monochrome (`og_png`) and TRMNL X (`v2`) both cover all eight combinations of transliteration, English meaning, and explanation. The five mixed settings each have their own gallery section. Four rectangular frame scenarios exercise zellij, girih, and rosette borders across compact and full layouts, portrait and landscape orientations, dark mode, and the Frame display. Frame has a dedicated case for the longest explanation at large text scale. For the explanation-only case, expect the explanation in Full and Half Vertical and centered Arabic artwork in the two compact layouts.
+OG monochrome (`og_png`) and TRMNL X (`v2`) both cover all eight combinations of transliteration, English meaning, and explanation for both medallions and Full Mihrab arches. Four rectangular frame scenarios exercise borders across compact and full layouts, portrait and landscape orientations, dark mode, and the Frame display. Frame has dedicated cases for the longest explanation at large text scale. For the explanation-only case, expect the explanation in Full and Half Vertical and centered Arabic artwork in the two compact layouts.
 
 ```sh
 npm run test:visual
