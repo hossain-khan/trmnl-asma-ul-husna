@@ -26,7 +26,7 @@ RSpec.describe 'Asma ul Husna' do
     entry.merge(corrections.fetch(number.to_s, {}))
   end
 
-  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, rectangular:)
+  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:)
     number = entry.fetch('number')
     vars = {
       'plugin_title' => 'Asma ul Husna',
@@ -36,15 +36,16 @@ RSpec.describe 'Asma ul Husna' do
       'english_gloss' => fields.include?(:english) ? entry.fetch('english') : '',
       'explanation' => fields.include?(:explanation) ? entry.fetch('meaning') : '',
       'pattern' => pattern,
-      'frame_shape' => rectangular ? 'rectangular' : 'medallion',
+      'frame_shape' => shape,
       'is_frame' => device == 'frame',
       'art_regular' => artwork(pattern, number, 'regular'),
       'art_compact' => artwork(pattern, number, 'compact')
     }
-    if rectangular
+    if shape != "medallion"
       profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
       vars['borders'] = VIEWS.to_h do |view|
-        [view, artwork("borders/#{pattern}", profile, "#{orientation}-#{view}")]
+        prefix = shape == "mihrab" && view == "full" ? "mihrab-" : ""
+        [view, artwork("borders/#{pattern}", "#{prefix}#{profile}", "#{orientation}-#{view}")]
       end
       vars['lettering_regular'] = artwork('lettering', number, 'regular')
       vars['lettering_compact'] = artwork('lettering', number, 'compact')
@@ -69,23 +70,45 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'english_explanation', label: 'English meaning and explanation', pattern: 'girih', number: 94, fields: %i[english explanation], devices: mixed_text_devices },
       { id: 'transliteration_explanation', label: 'Transliteration and explanation', pattern: 'rosette', number: 85, fields: %i[transliteration explanation], devices: mixed_text_devices },
       { id: 'frame_long_explanation', label: 'Longest explanation at large text scale', pattern: 'zellij', number: 94, fields: all_text, devices: %w[frame], text_scale: 'large' },
-      { id: 'rectangular_zellij', label: 'Rectangular zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text, devices: mixed_text_devices, rectangular: true },
-      { id: 'rectangular_girih', label: 'Rectangular girih with longest Arabic and transliteration', pattern: 'girih', number: 85, devices: mixed_text_devices, rectangular: true },
-      { id: 'rectangular_rosette', label: 'Rectangular rosette with large text', pattern: 'rosette', number: 80, fields: all_text, devices: %w[og_bwry frame], rectangular: true, text_scale: 'large' },
-      { id: 'rectangular_dark', label: 'Rectangular rosette with Arabic only in dark mode', pattern: 'rosette', number: 67, fields: [], devices: %w[og_png], rectangular: true, dark_mode: true }
+      { id: 'rectangular_zellij', label: 'Rectangular zellij with longest explanation', pattern: 'zellij', number: 94, fields: all_text, devices: mixed_text_devices, shape: 'rectangular' },
+      { id: 'rectangular_girih', label: 'Rectangular girih with longest Arabic and transliteration', pattern: 'girih', number: 85, devices: mixed_text_devices, shape: 'rectangular' },
+      { id: 'rectangular_rosette', label: 'Rectangular rosette with large text', pattern: 'rosette', number: 80, fields: all_text, devices: %w[og_bwry frame], shape: 'rectangular', text_scale: 'large' },
+      { id: 'rectangular_dark', label: 'Rectangular rosette with Arabic only in dark mode', pattern: 'rosette', number: 67, fields: [], devices: %w[og_png], shape: 'rectangular', dark_mode: true }
     ]
+
+    mihrab_text = {
+      arabic_only: [],
+      transliteration_only: %i[transliteration],
+      english_only: %i[english],
+      explanation_only: %i[explanation],
+      default_text: default_text,
+      transliteration_explanation: %i[transliteration explanation],
+      english_explanation: %i[english explanation],
+      all_text: all_text
+    }
+    scenarios.concat(mihrab_text.map do |id, fields|
+      number = fields.include?(:explanation) ? 94 : fields.include?(:transliteration) ? 85 : 1
+      { id: "mihrab_#{id}", label: "Mihrab Full, #{id.to_s.tr('_', ' ')}", pattern: 'zellij',
+        number:, fields:, devices: mixed_text_devices, views: %w[full], shape: 'mihrab' }
+    end)
+    scenarios.concat([
+      { id: 'mihrab_long_gloss', label: 'Mihrab Full, longest gloss', pattern: 'girih', number: 80, fields: all_text, devices: %w[og_bwry], views: %w[full], shape: 'mihrab' },
+      { id: 'mihrab_dark', label: 'Mihrab Full, dark mode and widest Arabic', pattern: 'girih', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true },
+      { id: 'mihrab_frame_large_text', label: 'Mihrab Full, Frame and longest explanation at large scale', pattern: 'rosette', number: 94, fields: all_text, devices: %w[frame], views: %w[full], shape: 'mihrab', text_scale: 'large' },
+      { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' }
+    ])
 
     scenarios.each do |scenario|
       context "[#{scenario[:id]}] #{scenario[:label]}" do
         fields = scenario.fetch(:fields, default_text)
         scenario.fetch(:devices, %w[og_png og_bwry v2 frame]).each do |device|
           %w[landscape portrait].each do |orientation|
-            VIEWS.each do |view|
+            scenario.fetch(:views, VIEWS).each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
                 entry = catalog_entry(scenario.fetch(:number))
                 mocks = markup_mocks(
                   pattern: scenario.fetch(:pattern), entry:, device:, orientation:, fields:,
-                  rectangular: scenario.fetch(:rectangular, false)
+                  shape: scenario.fetch(:shape, "medallion")
                 )
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'
@@ -93,6 +116,13 @@ RSpec.describe 'Asma ul Husna' do
                 options[:text_scale] = scenario[:text_scale] if scenario[:text_scale]
                 screen = trmnl.render(**options)
                 expect(screen).to have_text('Asma ul Husna')
+                if scenario[:shape] == 'mihrab'
+                  frame = view == 'full' ? 'mihrab' : 'rectangular'
+                  other_frame = frame == 'mihrab' ? 'rectangular' : 'mihrab'
+                  expect(screen).to have_css("img[data-frame-art='#{frame}']")
+                  expect(screen).to have_no_css("img[data-frame-art='#{other_frame}']")
+                  expect(screen).to have_css("img[lang='ar'][src^='data:image/svg+xml;base64,']")
+                end
                 text = screen.text.gsub(/\s+/, ' ')
                 {
                   transliteration: entry.fetch('transliteration'),

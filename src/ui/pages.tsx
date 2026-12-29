@@ -16,12 +16,13 @@ const settingsScript = `
     if (image.getAttribute("src") !== source) image.setAttribute("src", source);
   }
   function resizeBorder() {
-    if (preview.dataset.shape !== "rectangular") return;
+    const shape = preview.dataset.shape;
+    if (shape === "medallion") return;
     const { width, height } = border.getBoundingClientRect();
     if (!width || !height) return;
     const bucket = (size) => Math.max(64, Math.min(1024, Math.round(size / 16) * 16));
     const source = "/art/borders/" + selectedPattern().dataset.borderStyle
-      + "/preview-" + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}";
+      + (shape === "mihrab" ? "/mihrab-preview-" : "/preview-") + bucket(width) + "x" + bucket(height) + ".svg?v=${BORDER_VERSION}";
     if (border.getAttribute("src") !== source) border.setAttribute("src", source);
   }
   function updatePreview() {
@@ -33,6 +34,11 @@ const settingsScript = `
     setImage(preview.querySelector("[data-preview-medallion]"), medallion);
     setImage(form.querySelector("[data-frame-medallion]"), medallion);
     setImage(form.querySelector("[data-frame-border]"), selected.dataset.border);
+    setImage(form.querySelector("[data-frame-mihrab]"), selected.dataset.mihrab);
+    for (const image of form.querySelectorAll("[data-pattern-border]")) {
+      const option = image.closest("label").querySelector("input");
+      setImage(image, form.dataset.shape === "mihrab" ? option.dataset.mihrab : option.dataset.border);
+    }
     for (const image of form.querySelectorAll(".pattern-medallion")) {
       const pattern = image.closest("label").querySelector("input").dataset.borderStyle;
       setImage(image, name.medallions[pattern]);
@@ -94,6 +100,7 @@ export function renderSettingsPage({
   const { entry, pattern, preferences, requestedOrder, pendingOrder } = today;
   const medallion = artworkPath(entry.number, pattern, "regular");
   const border = borderPath(pattern, "og", "landscape", "full");
+  const arch = borderPath(pattern, "og", "landscape", "full", "mihrab");
   const lettering = letteringPath(entry.number, "regular");
   const base = trmnlBaseUrl.replace(/\/+$/, "");
   const backUrl = pluginSettingId ? `${base}/plugin_settings/${pluginSettingId}/edit` : `${base}/plugins`;
@@ -117,7 +124,7 @@ export function renderSettingsPage({
       </nav>
       <section id="daily-preview" class="preview" data-name-number={entry.number} data-shape={preferences.frameShape} aria-label="Name preview">
         <div class="preview-border" aria-hidden="true">
-          <img data-preview-border="" src={border} alt="" />
+          <img data-preview-border="" src={preferences.frameShape === "mihrab" ? arch : border} alt="" />
         </div>
         <img class="preview-arabic preview-medallion" data-preview-medallion="" src={medallion} alt={entry.arabic} lang="ar" />
         <img class="preview-arabic preview-lettering" data-name-lettering="" src={lettering} alt={entry.arabic} lang="ar" />
@@ -146,7 +153,16 @@ export function renderSettingsPage({
               </span>
               <span>Rectangular border</span>
             </label>
+            <label class="artwork-option frame-option">
+              <input type="radio" name="frame_shape" value="mihrab" checked={preferences.frameShape === "mihrab"} aria-describedby="mihrab-help" />
+              <span class="frame-thumbnail" aria-hidden="true">
+                <img data-frame-mihrab="" src={arch} alt="" />
+                <img class="frame-lettering" data-name-lettering="" src={lettering} alt="" />
+              </span>
+              <span>Mihrab arch <small class="frame-scope">Full layout only</small></span>
+            </label>
           </div>
+          <p id="mihrab-help" class="hint">On Half Horizontal, Half Vertical, and Quadrant, this style uses the rectangular border.</p>
         </fieldset>
         <fieldset>
           <legend>Geometric artwork</legend>
@@ -154,15 +170,17 @@ export function renderSettingsPage({
             {dayPatterns.map((option) => {
               const optionMedallion = artworkPath(entry.number, option.art, "regular");
               const optionBorder = borderPath(option.art, "og", "landscape", "full");
+              const optionArch = borderPath(option.art, "og", "landscape", "full", "mihrab");
               return <label class="artwork-option pattern-option">
                 <input
                   type="radio" name="pattern" value={option.id} checked={preferences.pattern === option.id}
                   data-border={optionBorder}
+                  data-mihrab={optionArch}
                   data-border-style={option.art}
                 />
                 <img class="pattern-medallion" src={optionMedallion} alt="" />
                 <div class="pattern-rectangle" aria-hidden="true">
-                  <img src={optionBorder} alt="" />
+                  <img data-pattern-border="" src={preferences.frameShape === "mihrab" ? optionArch : optionBorder} alt="" />
                   <img class="pattern-lettering" data-name-lettering="" src={lettering} alt="" />
                 </div>
                 <span>{option.label}</span>

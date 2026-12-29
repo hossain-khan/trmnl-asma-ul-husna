@@ -83,8 +83,44 @@ export function renderBorder(pattern: Pattern, width: number, height: number, co
   return svg(width, height, `<g transform="scale(${scale})" fill="none" stroke="black" stroke-width="${compact ? 3 : 2.4}" stroke-linejoin="round" stroke-linecap="round">${ornament}</g>`);
 }
 
-export function displayBorder(pattern: Pattern, profile: keyof typeof BORDER_SIZES, orientation: Orientation, view: View) {
+/** A pointed arch with a patterned spandrel and a transparent reading area. */
+export function renderMihrab(pattern: Pattern, width: number, height: number) {
+  const unit = Math.min(width, height) / 400;
+  const w = width / unit;
+  const h = height / unit;
+  const center = w / 2;
+  const top = 8;
+  const side = 19;
+  const shoulder = 148;
+  const leftWing = `C${side} 116 ${side + 15} 96 ${side + 43} 91
+    V73 H${side + 63} C${side + 74} 40 ${center - 67} 43 ${center} 19`;
+  const rightWing = `C${center + 67} 43 ${w - side - 74} 40 ${w - side - 63} 73
+    H${w - side - 43} V91 C${w - side - 15} 96 ${w - side} 116 ${w - side} ${shoulder}`;
+  const arch = `M${side} ${shoulder} ${leftWing} ${rightWing}`;
+  const { corner, edge, pitch } = motifs(pattern, false);
+  const spandrelMotif = pattern === "girih"
+    ? '<path d="M16 5 26 11V21L16 27 6 21V11Z M16 10 22 16 16 22 10 16Z"/>'
+    : corner;
+  const tile = pattern === "girih" ? pitch + 4 : 43;
+  const ornament = `<defs>
+    <clipPath id="spandrel"><path d="${arch} V${top} H${side}Z"/></clipPath>
+    <pattern id="motif" x="${(center - tile / 2).toFixed(2)}" y="${top}" width="${tile}" height="52" patternUnits="userSpaceOnUse">
+      <g stroke-width="1.35">
+        <g transform="translate(${(tile - 32) / 2} -1)">${spandrelMotif}</g>
+        <g transform="translate(${tile / 2} 23) scale(.72) translate(0 7)">${edge}</g>
+      </g>
+    </pattern>
+  </defs>
+  <rect x="${side}" y="${top}" width="${w - 2 * side}" height="${shoulder - top}"
+    fill="url(#motif)" stroke="none" clip-path="url(#spandrel)"/>
+  <rect x="5" y="5" width="${w - 10}" height="${h - 10}" rx="8" stroke-width="1.5"/>
+  <path d="${arch} V${h - 18} H${side}Z" stroke-width="2.25"/>`;
+  return svg(width, height, `<g transform="scale(${unit})" fill="none" stroke="black" stroke-linejoin="round" stroke-linecap="round">${ornament}</g>`);
+}
+
+export function displayBorder(pattern: Pattern, profile: keyof typeof BORDER_SIZES, orientation: Orientation, view: View, shape: "rectangular" | "mihrab" = "rectangular") {
   const [width, height] = BORDER_SIZES[profile][orientation][FRAME_VIEWS.indexOf(view)]!;
+  if (shape === "mihrab" && view === "full") return renderMihrab(pattern, width, height);
   return renderBorder(pattern, width, height, view === "half_horizontal" || view === "quadrant");
 }
 
@@ -94,23 +130,25 @@ export function serveBorderArtwork(
   waitUntil?: (task: Promise<unknown>) => void,
 ): Promise<Response> | Response {
   const url = new URL(request.url);
-  const match = /^\/art\/borders\/(zellij|girih|rosette)\/(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
+  const match = /^\/art\/borders\/(zellij|girih|rosette)\/(mihrab-)?(?:(og|x|frame)-(landscape|portrait)-(full|half_horizontal|half_vertical|quadrant)|preview-(\d{2,4})x(\d{2,4}))\.svg$/.exec(url.pathname);
   const pattern = PATTERNS.find(({ id }) => id === match?.[1])?.id;
   if (!match || !pattern) return new Response("Artwork not found", { status: 404 });
 
-  if (match[5]) {
-    const width = Number(match[5]);
-    const height = Number(match[6]);
+  const shape = match[2] ? "mihrab" : "rectangular";
+  if (match[6]) {
+    const width = Number(match[6]);
+    const height = Number(match[7]);
     if ([width, height].some((size) => size < 64 || size > 1024 || size % 16 !== 0)) {
       return new Response("Unsupported preview dimensions", { status: 400 });
     }
-    const canonical = new URL(`/art/borders/${pattern}/preview-${width}x${height}.svg?v=${BORDER_VERSION}`, url.origin);
-    return serveSvg(request, canonical, () => renderBorder(pattern, width, height, Math.min(width, height) < 240), cache, waitUntil);
+    const canonical = new URL(`/art/borders/${pattern}/${match[2] ?? ""}preview-${width}x${height}.svg?v=${BORDER_VERSION}`, url.origin);
+    return serveSvg(request, canonical, () => shape === "mihrab" ? renderMihrab(pattern, width, height) : renderBorder(pattern, width, height, Math.min(width, height) < 240), cache, waitUntil);
   }
 
-  const profile = match[2] as keyof typeof BORDER_SIZES;
-  const orientation = match[3] as Orientation;
-  const view = match[4] as View;
-  const canonical = new URL(borderPath(pattern, profile, orientation, view), url.origin);
-  return serveSvg(request, canonical, () => displayBorder(pattern, profile, orientation, view), cache, waitUntil);
+  const profile = match[3] as keyof typeof BORDER_SIZES;
+  const orientation = match[4] as Orientation;
+  const view = match[5] as View;
+  if (shape === "mihrab" && view !== "full") return new Response("Artwork not found", { status: 404 });
+  const canonical = new URL(borderPath(pattern, profile, orientation, view, shape), url.origin);
+  return serveSvg(request, canonical, () => displayBorder(pattern, profile, orientation, view, shape), cache, waitUntil);
 }

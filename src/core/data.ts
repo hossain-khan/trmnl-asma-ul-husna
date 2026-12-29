@@ -1,7 +1,7 @@
 import ummah from "../../resources/names-data/ummah-99-names.json";
 import corrections from "../../resources/names-data/reviewed-corrections.json";
 import { revision } from "../../assets/generated/manifest.json";
-import type { NameOrder, NameSchedule, PluginInstallation, UserPreferences } from "./trmnl/types.js";
+import type { FrameShape, NameOrder, NameSchedule, PluginInstallation, UserPreferences } from "./trmnl/types.js";
 import { DEFAULT_PREFERENCES } from "./trmnl/types.js";
 
 export const NAMES = ummah.data.names.map((entry) => ({
@@ -35,11 +35,15 @@ export function localDay(now: number, zone: string, utcOffset: number): number {
   return Math.floor((now + seconds * 1000) / MS_PER_DAY);
 }
 
+export function isFrameShape(value: unknown): value is FrameShape {
+  return value === "medallion" || value === "rectangular" || value === "mihrab";
+}
+
 export function preferencesFor(installation: PluginInstallation): UserPreferences {
   const saved = installation.preferences;
   return {
     pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
-    frameShape: saved?.frameShape === "rectangular" ? "rectangular" : DEFAULT_PREFERENCES.frameShape,
+    frameShape: isFrameShape(saved?.frameShape) ? saved.frameShape : DEFAULT_PREFERENCES.frameShape,
     showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
     showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
     showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,
@@ -155,6 +159,8 @@ export function borderPath(
   profile: "og" | "x" | "frame",
   orientation: "landscape" | "portrait",
   view: (typeof FRAME_VIEWS)[number],
+  shape: "rectangular" | "mihrab" = "rectangular",
 ): string {
-  return `/art/borders/${pattern}/${profile}-${orientation}-${view}.svg?v=${BORDER_VERSION}`;
+  const prefix = shape === "mihrab" && view === "full" ? "mihrab-" : "";
+  return `/art/borders/${pattern}/${prefix}${profile}-${orientation}-${view}.svg?v=${BORDER_VERSION}`;
 }

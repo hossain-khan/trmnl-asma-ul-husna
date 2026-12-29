@@ -22,6 +22,28 @@ describe("adaptive border artwork", () => {
     }
   });
 
+  it("serves distinct Mihrab vectors for Full and bounds the portal route", async () => {
+    const artworks = new Set<string>();
+    for (const { id } of PATTERNS) {
+      const path = borderPath(id, "og", "portrait", "full", "mihrab");
+      const result = await serveBorderArtwork(new Request(`https://example.com${path}`));
+      expect(result.headers.get("Content-Type")).toContain("image/svg+xml");
+      expect(result.headers.get("Access-Control-Allow-Origin")).toBe("*");
+      expect(result.headers.get("Cache-Control")).toContain("immutable");
+      const image = await result.text();
+      expect(image).toContain('viewBox="0 0 460 730"');
+      expect(image).toContain('<clipPath id="spandrel">');
+      artworks.add(image);
+    }
+    expect(artworks.size).toBe(PATTERNS.length);
+    const request = (part: string) => serveBorderArtwork(
+      new Request(`https://example.com/art/borders/girih/mihrab-${part}.svg`),
+    );
+    expect(await (await request("preview-960x320")).text()).toContain('viewBox="0 0 960 320"');
+    expect((await request("preview-960x321")).status).toBe(400);
+    expect((await request("og-landscape-quadrant")).status).toBe(404);
+  });
+
   it("repeats tiles independently of aspect ratio and bounds preview requests", async () => {
     const wide = renderBorder("zellij", 960, 192, true);
     const tall = renderBorder("zellij", 192, 960, true);

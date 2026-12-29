@@ -1,5 +1,5 @@
 <div class="layout layout--col">
-  {% if frame_shape == "rectangular" %}
+  {% if frame_shape == "rectangular" or frame_shape == "mihrab" %}
   {% render "rectangular_frame", border: borders.quadrant, lettering: lettering_compact, arabic_name: arabic_name, is_frame: is_frame, compact: true, transliteration: transliteration, gloss: english_gloss, heading: "title--small lg:title--base", label: "label--base" %}
   {% else %}
   {% if transliteration != blank or english_gloss != blank %}
