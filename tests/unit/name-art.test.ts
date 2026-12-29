@@ -24,6 +24,26 @@ describe("name SVG artwork", () => {
     }
   });
 
+  it("renders unique Thuluth calligraphy paths across the catalog with Naskh fallback for #96", async () => {
+    const unique = new Set<string>();
+    for (const entry of NAMES) {
+      const image = render(entry.arabic, "lettering", "regular", "thuluth", entry.number);
+      expect(image).toMatch(/viewBox="0 0 [1-9][\d.]* [1-9][\d.]*"/);
+      expect(image).toMatch(/<path d="M/);
+      expect(image).not.toMatch(/<text|<image|NaN|Infinity/);
+      unique.add(image);
+    }
+    expect(unique.size).toBe(NAMES.length);
+    expect(render(NAMES[95]!.arabic, "lettering", "regular", "thuluth", 96)).toBe(
+      render(NAMES[95]!.arabic, "lettering", "regular", "naskh", 96),
+    );
+    const thuluthUrl = `https://example.com${letteringPath(1, "regular", "thuluth")}`;
+    const res = await serveNameArtwork(new Request(thuluthUrl), async () => render);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("image/svg+xml");
+    expect(await res.text()).toContain("<path d=");
+  });
+
   it("serves the canonical artwork from cache and rejects names outside the catalog", async () => {
     const stored = new Map<string, Response>();
     const cache = {

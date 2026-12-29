@@ -1,0 +1,501 @@
+{
+  "source": "resources/calligraphy/Allah_names_1.svg",
+  "license": "CC0 1.0 Universal (Wikimedia Commons: File:Allah_names_1.svg by Aklar1)",
+  "entries": {
+    "1": {
+      "groupIndex": 0,
+      "sha256": "2a73fc56ead29f4a",
+      "verified": true
+    },
+    "2": {
+      "groupIndex": 1,
+      "sha256": "dd284e5ee8ccf32e",
+      "verified": true
+    },
+    "3": {
+      "groupIndex": 2,
+      "sha256": "4605e825d341a675",
+      "verified": true
+    },
+    "4": {
+      "groupIndex": 3,
+      "sha256": "0d18d41038edafa6",
+      "verified": true
+    },
+    "5": {
+      "groupIndex": 4,
+      "sha256": "9165d1b8a3291aad",
+      "verified": true
+    },
+    "6": {
+      "groupIndex": 5,
+      "sha256": "1ef34a0795a9d893",
+      "verified": true
+    },
+    "7": {
+      "groupIndex": 6,
+      "sha256": "f5ee8ffca553729d",
+      "verified": true
+    },
+    "8": {
+      "groupIndex": 7,
+      "sha256": "c4ee2936c0d23360",
+      "verified": true
+    },
+    "9": {
+      "groupIndex": 8,
+      "sha256": "3dde8888ee78c264",
+      "verified": true
+    },
+    "10": {
+      "groupIndex": 9,
+      "sha256": "473ef0939969b7a0",
+      "verified": true
+    },
+    "11": {
+      "groupIndex": 10,
+      "sha256": "1550602b1df7f732",
+      "verified": true
+    },
+    "12": {
+      "groupIndex": 11,
+      "sha256": "445caf151e185a6e",
+      "verified": true
+    },
+    "13": {
+      "groupIndex": 12,
+      "sha256": "81913d6725cc0baf",
+      "verified": true
+    },
+    "14": {
+      "groupIndex": 13,
+      "sha256": "29ce91a30fbb71cc",
+      "verified": true
+    },
+    "15": {
+      "groupIndex": 14,
+      "sha256": "50972b1bda337e01",
+      "verified": true
+    },
+    "16": {
+      "groupIndex": 15,
+      "sha256": "78e07f4edac7a091",
+      "verified": true
+    },
+    "17": {
+      "groupIndex": 16,
+      "sha256": "66804fc35e2df6ff",
+      "verified": true
+    },
+    "18": {
+      "groupIndex": 17,
+      "sha256": "95199c1d6832804a",
+      "verified": true
+    },
+    "19": {
+      "groupIndex": 18,
+      "sha256": "e82debb5be322c37",
+      "verified": true
+    },
+    "20": {
+      "groupIndex": 19,
+      "sha256": "30b85a6c1f8befb2",
+      "verified": true
+    },
+    "21": {
+      "groupIndex": 20,
+      "sha256": "db5bb9f37324a771",
+      "verified": true
+    },
+    "22": {
+      "groupIndex": 21,
+      "sha256": "0b224dc69599d912",
+      "verified": true
+    },
+    "23": {
+      "groupIndex": 22,
+      "sha256": "a0bb305264ad4af4",
+      "verified": true
+    },
+    "24": {
+      "groupIndex": 23,
+      "sha256": "04072dab59e985cc",
+      "verified": true
+    },
+    "25": {
+      "groupIndex": 24,
+      "sha256": "8538d55c1c8b9ca8",
+      "verified": true
+    },
+    "26": {
+      "groupIndex": 25,
+      "sha256": "61130d707087c228",
+      "verified": true
+    },
+    "27": {
+      "groupIndex": 26,
+      "sha256": "338401a0c2717a3a",
+      "verified": true
+    },
+    "28": {
+      "groupIndex": 27,
+      "sha256": "3e1db028a865e89a",
+      "verified": true
+    },
+    "29": {
+      "groupIndex": 28,
+      "sha256": "0f3e333497a0de9b",
+      "verified": true
+    },
+    "30": {
+      "groupIndex": 29,
+      "sha256": "eda4384ae3df648a",
+      "verified": true
+    },
+    "31": {
+      "groupIndex": 30,
+      "sha256": "5c1f1eda28a4bb5c",
+      "verified": true
+    },
+    "32": {
+      "groupIndex": 31,
+      "sha256": "2326a65f841498fa",
+      "verified": true
+    },
+    "33": {
+      "groupIndex": 32,
+      "sha256": "108b2d6ea06bc136",
+      "verified": true
+    },
+    "34": {
+      "groupIndex": 33,
+      "sha256": "2cf4c7ff88c15bbb",
+      "verified": true
+    },
+    "35": {
+      "groupIndex": 34,
+      "sha256": "a5502fce57554a80",
+      "verified": true
+    },
+    "36": {
+      "groupIndex": 35,
+      "sha256": "665dfcc3a19458fb",
+      "verified": true
+    },
+    "37": {
+      "groupIndex": 36,
+      "sha256": "db5dd65e87973630",
+      "verified": true
+    },
+    "38": {
+      "groupIndex": 37,
+      "sha256": "21d32295cbfabd63",
+      "verified": true
+    },
+    "39": {
+      "groupIndex": 38,
+      "sha256": "16179eafeb533e98",
+      "verified": true
+    },
+    "40": {
+      "groupIndex": 39,
+      "sha256": "4c4e9d43d1101bda",
+      "verified": true
+    },
+    "41": {
+      "groupIndex": 40,
+      "sha256": "8562ed4ed3b04772",
+      "verified": true
+    },
+    "42": {
+      "groupIndex": 41,
+      "sha256": "e32084e0697fc1dd",
+      "verified": true
+    },
+    "43": {
+      "groupIndex": 42,
+      "sha256": "b01ef00c56656c6f",
+      "verified": true
+    },
+    "44": {
+      "groupIndex": 43,
+      "sha256": "427664bb0b56e8a9",
+      "verified": true
+    },
+    "45": {
+      "groupIndex": 44,
+      "sha256": "efdeb7b52551251d",
+      "verified": true
+    },
+    "46": {
+      "groupIndex": 45,
+      "sha256": "c0d94a179876627a",
+      "verified": true
+    },
+    "47": {
+      "groupIndex": 46,
+      "sha256": "abbdff405cf3ef42",
+      "verified": true
+    },
+    "48": {
+      "groupIndex": 47,
+      "sha256": "25aa54489b3e4e6b",
+      "verified": true
+    },
+    "49": {
+      "groupIndex": 48,
+      "sha256": "2a9b909649bcab31",
+      "verified": true
+    },
+    "50": {
+      "groupIndex": 49,
+      "sha256": "fd0fa08dedc3d71e",
+      "verified": true
+    },
+    "51": {
+      "groupIndex": 50,
+      "sha256": "4174443c1598962f",
+      "verified": true
+    },
+    "52": {
+      "groupIndex": 51,
+      "sha256": "77492e76e9d0559b",
+      "verified": true
+    },
+    "53": {
+      "groupIndex": 52,
+      "sha256": "c84500e2accf64dc",
+      "verified": true
+    },
+    "54": {
+      "groupIndex": 53,
+      "sha256": "4b793ed323d01cdc",
+      "verified": true
+    },
+    "55": {
+      "groupIndex": 54,
+      "sha256": "aa86f19bbc6c09b6",
+      "verified": true
+    },
+    "56": {
+      "groupIndex": 55,
+      "sha256": "dc23ef8cf6971623",
+      "verified": true
+    },
+    "57": {
+      "groupIndex": 56,
+      "sha256": "ba5db0d0396d0df9",
+      "verified": true
+    },
+    "58": {
+      "groupIndex": 57,
+      "sha256": "f1773dac54c6a891",
+      "verified": true
+    },
+    "59": {
+      "groupIndex": 58,
+      "sha256": "9c6b4bdcf64b5c4e",
+      "verified": true
+    },
+    "60": {
+      "groupIndex": 59,
+      "sha256": "d2fbe5c7bce3c6cf",
+      "verified": true
+    },
+    "61": {
+      "groupIndex": 60,
+      "sha256": "b93f6ca87dab5ad9",
+      "verified": true
+    },
+    "62": {
+      "groupIndex": 61,
+      "sha256": "6aade565696d3d29",
+      "verified": true
+    },
+    "63": {
+      "groupIndex": 62,
+      "sha256": "4d55414047a94424",
+      "verified": true
+    },
+    "64": {
+      "groupIndex": 63,
+      "sha256": "89aa9d79e59049ed",
+      "verified": true
+    },
+    "65": {
+      "groupIndex": 64,
+      "sha256": "293585cfe6a2bdad",
+      "verified": true
+    },
+    "66": {
+      "groupIndex": 65,
+      "sha256": "899070d63f65c62a",
+      "verified": true
+    },
+    "67": {
+      "groupIndex": 66,
+      "sha256": "fba3811dcea64875",
+      "verified": true
+    },
+    "68": {
+      "groupIndex": 67,
+      "sha256": "b07864aa99a6dc79",
+      "verified": true
+    },
+    "69": {
+      "groupIndex": 68,
+      "sha256": "b9628aca47cad3fb",
+      "verified": true
+    },
+    "70": {
+      "groupIndex": 69,
+      "sha256": "06954840397d0297",
+      "verified": true
+    },
+    "71": {
+      "groupIndex": 71,
+      "sha256": "ecb27321078d5da2",
+      "verified": true
+    },
+    "72": {
+      "groupIndex": 72,
+      "sha256": "d1a334896e1c98ef",
+      "verified": true
+    },
+    "73": {
+      "groupIndex": 73,
+      "sha256": "36ab576224ecd85d",
+      "verified": true
+    },
+    "74": {
+      "groupIndex": 74,
+      "sha256": "55e9f68e9a962349",
+      "verified": true
+    },
+    "75": {
+      "groupIndex": 75,
+      "sha256": "0df43eb248df7565",
+      "verified": true
+    },
+    "76": {
+      "groupIndex": 76,
+      "sha256": "0c4ac9d85c3a3aa8",
+      "verified": true
+    },
+    "77": {
+      "groupIndex": 77,
+      "sha256": "6016195e08cc7b1d",
+      "verified": true
+    },
+    "78": {
+      "groupIndex": 78,
+      "sha256": "b40ef44613ae6ce7",
+      "verified": true
+    },
+    "79": {
+      "groupIndex": 79,
+      "sha256": "a25a2a3abfa984ae",
+      "verified": true
+    },
+    "80": {
+      "groupIndex": 80,
+      "sha256": "42d1a837fa410620",
+      "verified": true
+    },
+    "81": {
+      "groupIndex": 81,
+      "sha256": "53dd194f1853e12c",
+      "verified": true
+    },
+    "82": {
+      "groupIndex": 82,
+      "sha256": "f2d99a8fdb58b167",
+      "verified": true
+    },
+    "83": {
+      "groupIndex": 83,
+      "sha256": "22c1822c7363524f",
+      "verified": true
+    },
+    "84": {
+      "groupIndex": 84,
+      "sha256": "d10548cae323e6d2",
+      "verified": true
+    },
+    "85": {
+      "groupIndex": 85,
+      "sha256": "f5f000cc11254a0d",
+      "verified": true
+    },
+    "86": {
+      "groupIndex": 86,
+      "sha256": "5d44dbdca7e5c25f",
+      "verified": true
+    },
+    "87": {
+      "groupIndex": 87,
+      "sha256": "845b3b5ec9da951a",
+      "verified": true
+    },
+    "88": {
+      "groupIndex": 88,
+      "sha256": "659842946d4196ba",
+      "verified": true
+    },
+    "89": {
+      "groupIndex": 89,
+      "sha256": "1e30ae5f8b2473c9",
+      "verified": true
+    },
+    "90": {
+      "groupIndex": 90,
+      "sha256": "e49ebe0558e3ed0c",
+      "verified": true
+    },
+    "91": {
+      "groupIndex": 91,
+      "sha256": "c0b016e855e456bf",
+      "verified": true
+    },
+    "92": {
+      "groupIndex": 92,
+      "sha256": "b7c9755ffc699d64",
+      "verified": true
+    },
+    "93": {
+      "groupIndex": 93,
+      "sha256": "c793dc2d7066e443",
+      "verified": true
+    },
+    "94": {
+      "groupIndex": 94,
+      "sha256": "f05d87aaaf130625",
+      "verified": true
+    },
+    "95": {
+      "groupIndex": 95,
+      "sha256": "c15ad514cd6ffc6e",
+      "verified": true
+    },
+    "96": {
+      "fallback": "naskh",
+      "note": "Al-Baaqi (#96) is omitted from Allah_names_1.svg (which duplicates #70 Al-Muqtadir).",
+      "verified": true
+    },
+    "97": {
+      "groupIndex": 96,
+      "sha256": "f4273f75a46a4ff8",
+      "verified": true
+    },
+    "98": {
+      "groupIndex": 97,
+      "sha256": "f0e4bf9d958fa0f3",
+      "verified": true
+    },
+    "99": {
+      "groupIndex": 98,
+      "sha256": "8bea27da27a77d11",
+      "verified": true
+    }
+  }
+}

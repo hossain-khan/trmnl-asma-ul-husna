@@ -1,10 +1,13 @@
 import { serveSvg, svg, type ArtworkCache } from "./svg-art.js";
 import hbjs, { type HbInstance } from "harfbuzzjs/hbjs.js";
 import medallions from "../../assets/generated/medallions.json";
-import { NAMES, PATTERNS, nameArtworkPath, type ArtSize, type Pattern } from "./data.js";
+import calligraphy from "../../assets/generated/calligraphy.json";
+import { NAMES, PATTERNS, nameArtworkPath, type ArtSize, type LetteringStyle, type Pattern } from "./data.js";
 
 type Style = Pattern | "lettering";
 type Bounds = { left: number; right: number; top: number; bottom: number };
+type CalligraphyGlyph = { x: number; y: number; w: number; h: number; svg: string };
+const CALLIGRAPHY = calligraphy as Record<string, CalligraphyGlyph>;
 
 export async function createNameRenderer(wasm: WebAssembly.Module, fontBytes: ArrayBuffer | Uint8Array) {
   const hb: HbInstance = hbjs(await WebAssembly.instantiate(wasm));
@@ -65,18 +68,30 @@ export async function createNameRenderer(wasm: WebAssembly.Module, fontBytes: Ar
     };
   }
 
-  return (arabic: string, style: Style, size: ArtSize) => {
-    let { width, height, art } = shape(arabic);
-    const words = arabic.trim().split(/\s+/);
-    const stacked = size === "compact" && words.length === 2 && width / height >= 3;
-    if (stacked) {
-      const first = shape(words[0]!);
-      const second = shape(words[1]!);
-      const gap = Math.round(Math.max(first.height, second.height) * 0.14);
-      width = Math.max(first.width, second.width);
-      height = first.height + gap + second.height;
-      art = `<g transform="translate(${(width - first.width) / 2} 0)">${first.art}</g>`
-        + `<g transform="translate(${(width - second.width) / 2} ${first.height + gap})">${second.art}</g>`;
+  return (arabic: string, style: Style, size: ArtSize, letteringStyle: LetteringStyle = "naskh", number?: number) => {
+    const cal = letteringStyle === "thuluth" && number != null ? CALLIGRAPHY[String(number)] : undefined;
+    let width: number;
+    let height: number;
+    let art: string;
+    let stacked = false;
+
+    if (cal) {
+      width = cal.w;
+      height = cal.h;
+      art = `<g transform="translate(${-cal.x} ${-cal.y})">${cal.svg}</g>`;
+    } else {
+      ({ width, height, art } = shape(arabic));
+      const words = arabic.trim().split(/\s+/);
+      stacked = size === "compact" && words.length === 2 && width / height >= 3;
+      if (stacked) {
+        const first = shape(words[0]!);
+        const second = shape(words[1]!);
+        const gap = Math.round(Math.max(first.height, second.height) * 0.14);
+        width = Math.max(first.width, second.width);
+        height = first.height + gap + second.height;
+        art = `<g transform="translate(${(width - first.width) / 2} 0)">${first.art}</g>`
+          + `<g transform="translate(${(width - second.width) / 2} ${first.height + gap})">${second.art}</g>`;
+      }
     }
 
     if (style === "lettering") {
@@ -84,7 +99,9 @@ export async function createNameRenderer(wasm: WebAssembly.Module, fontBytes: Ar
       return svg(width + 2 * pad, height + 2 * pad, `<g transform="translate(${pad} ${pad})">${art}</g>`);
     }
 
-    const [limitWidth, limitHeight] = stacked ? [440, 330] : size === "compact" ? [525, 265] : [510, 269];
+    const [limitWidth, limitHeight] = cal
+      ? (size === "compact" ? [455, 345] : [440, 340])
+      : stacked ? [440, 330] : size === "compact" ? [525, 265] : [510, 269];
     const scale = Math.min(limitWidth / width, limitHeight / height);
     const x = (960 - width * scale) / 2;
     const y = (960 - height * scale) / 2;
@@ -102,15 +119,16 @@ export async function serveNameArtwork(
   waitUntil?: (task: Promise<unknown>) => void,
 ): Promise<Response> {
   const url = new URL(request.url);
-  const match = /^\/art\/(lettering|zellij|girih|rosette|strapwork)\/([1-9][0-9]?)-(regular|compact)\.svg$/.exec(url.pathname);
-  const entry = match && NAMES[Number(match[2]) - 1];
-  const style = match && (match[1] === "lettering" ? "lettering" : PATTERNS.find(({ id }) => id === match[1])?.id);
+  const match = /^\/art\/(thuluth\/)?(lettering|zellij|girih|rosette|strapwork)\/([1-9][0-9]?)-(regular|compact)\.svg$/.exec(url.pathname);
+  const letteringStyle: LetteringStyle = match?.[1] ? "thuluth" : "naskh";
+  const entry = match && NAMES[Number(match[3]) - 1];
+  const style = match && (match[2] === "lettering" ? "lettering" : PATTERNS.find(({ id }) => id === match[2])?.id);
   if (!match || !entry || !style) return new Response("Artwork not found", { status: 404 });
 
-  const size = match[3] === "compact" ? "compact" : "regular";
-  const canonical = new URL(nameArtworkPath(entry.number, style, size), url.origin);
+  const size = match[4] === "compact" ? "compact" : "regular";
+  const canonical = new URL(nameArtworkPath(entry.number, style, size, letteringStyle), url.origin);
   return serveSvg(request, canonical, async () => {
     const render = await getRenderer();
-    return render(entry.arabic, style, size);
+    return render(entry.arabic, style, size, letteringStyle, entry.number);
   }, cache, waitUntil);
 }

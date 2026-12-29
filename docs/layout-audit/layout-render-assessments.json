@@ -57,7 +57,7 @@
   "title": "Asma ul Husna — Layout Render Audit",
   "subtitle": "Islamic geometric artwork and Arabic lettering across the TRMNL device matrix",
   "updated_at": "2026-12-29",
-  "audited_commit": "cd0d9a2 + 4 Quranic-illumination medallion variations",
+  "audited_commit": "7a6ac49 + optional Thuluth Arabic calligraphy",
   "variations": {
     "zellij": {
       "label": "Andalusian Rub el Hizb with default text",
@@ -170,6 +170,18 @@
     "mihrab_rectangular_fallback": {
       "label": "Mihrab selection uses rectangular border outside Full",
       "description": "Verifies that selecting Mihrab automatically falls back to the matching rectangular girih border on Half Horizontal, Half Vertical, and Quadrant."
+    },
+    "thuluth_mihrab": {
+      "label": "Thuluth calligraphy in Arabesque Mihrab Full",
+      "description": "Pre-constructed CC0 Thuluth calligraphy (#1 Ar-Rahman) framed inside the Arabesque stepped Mihrab arch on OG monochrome and TRMNL X."
+    },
+    "thuluth_medallion": {
+      "label": "Thuluth calligraphy in Quranic shamsa medallion",
+      "description": "Pre-constructed CC0 Thuluth calligraphy (#80 At-Tawwaab) centered inside the 16-lobed Quranic shamsa medallion across Full and Quadrant on OG monochrome."
+    },
+    "thuluth_dark": {
+      "label": "Thuluth calligraphy in Celestial Mihrab dark mode",
+      "description": "Pre-constructed CC0 Thuluth calligraphy (#85 Dhul-Jalaali wal-Ikraam) inside the Celestial curved Mihrab arch in dark mode on OG monochrome."
     }
   },
   "findings": {
@@ -4454,6 +4466,116 @@
       "status": "pass",
       "issue_ids": [],
       "assessment": "Minimalist chamfered corner arch with crisp diagonal-and-star lattice frames the portrait Full composition cleanly with open-top clearance and no clipping."
+    },
+    {
+      "id": "thuluth_dark-og_png-landscape-full",
+      "variation": "thuluth_dark",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/thuluth_dark-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Wide Thuluth calligraphy for Dhul-Jalaali wal-Ikraam inverts cleanly to crisp white-on-black contrast inside the landscape Celestial Mihrab arch."
+    },
+    {
+      "id": "thuluth_dark-og_png-portrait-full",
+      "variation": "thuluth_dark",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/thuluth_dark-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Wide Thuluth calligraphy for Dhul-Jalaali wal-Ikraam inverts cleanly to crisp white-on-black contrast inside the portrait Celestial Mihrab arch."
+    },
+    {
+      "id": "thuluth_medallion-og_png-landscape-full",
+      "variation": "thuluth_medallion",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/thuluth_medallion-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for At-Tawwaab fits cleanly inside the landscape Quranic shamsa sanctuary with legible joins on full."
+    },
+    {
+      "id": "thuluth_medallion-og_png-landscape-quadrant",
+      "variation": "thuluth_medallion",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/thuluth_medallion-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for At-Tawwaab fits cleanly inside the landscape Quranic shamsa sanctuary with legible joins on quadrant."
+    },
+    {
+      "id": "thuluth_medallion-og_png-portrait-full",
+      "variation": "thuluth_medallion",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/thuluth_medallion-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for At-Tawwaab fits cleanly inside the portrait Quranic shamsa sanctuary with legible joins on full."
+    },
+    {
+      "id": "thuluth_medallion-og_png-portrait-quadrant",
+      "variation": "thuluth_medallion",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/thuluth_medallion-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for At-Tawwaab fits cleanly inside the portrait Quranic shamsa sanctuary with legible joins on quadrant."
+    },
+    {
+      "id": "thuluth_mihrab-og_png-landscape-full",
+      "variation": "thuluth_mihrab",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/thuluth_mihrab-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for Ar-Rahman renders with crisp strokes and diacritics inside the landscape Arabesque Mihrab arch."
+    },
+    {
+      "id": "thuluth_mihrab-og_png-portrait-full",
+      "variation": "thuluth_mihrab",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/thuluth_mihrab-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for Ar-Rahman renders with crisp strokes and diacritics inside the portrait Arabesque Mihrab arch."
+    },
+    {
+      "id": "thuluth_mihrab-v2-landscape-full",
+      "variation": "thuluth_mihrab",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/thuluth_mihrab-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for Ar-Rahman renders with crisp strokes and diacritics inside the landscape Arabesque Mihrab arch."
+    },
+    {
+      "id": "thuluth_mihrab-v2-portrait-full",
+      "variation": "thuluth_mihrab",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/thuluth_mihrab-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Thuluth calligraphy for Ar-Rahman renders with crisp strokes and diacritics inside the portrait Arabesque Mihrab arch."
     }
   ]
 }
