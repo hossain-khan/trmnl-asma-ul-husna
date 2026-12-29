@@ -1,0 +1,66 @@
+{
+  "name": "trmnl-3p-plugin-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A production-ready template for building TRMNL Third Party (OAuth2) plugins on Cloudflare Workers with Hono, TypeScript, TRMNL Framework 3.4, and trmnlp visual testing",
+  "keywords": [
+    "trmnl",
+    "trmnlp",
+    "plugin",
+    "third-party",
+    "oauth2",
+    "cloudflare-workers",
+    "hono",
+    "typescript",
+    "e-ink",
+    "epaper",
+    "template",
+    "liquid"
+  ],
+  "author": "Hossain Khan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hossain-khan/trmnl-3p-plugin-template.git"
+  },
+  "homepage": "https://github.com/hossain-khan/trmnl-3p-plugin-template",
+  "bugs": {
+    "url": "https://github.com/hossain-khan/trmnl-3p-plugin-template/issues"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test:server": "vitest run",
+    "test:server:watch": "vitest",
+    "check:markup": "tsx scripts/check-markup.ts",
+    "register:print": "tsx scripts/register-print.ts",
+    "simulate": "tsx scripts/simulate-trmnl.ts",
+    "build": "tsc --noEmit",
+    "serve": "./bin/trmnlp serve",
+    "preview:build": "./bin/trmnlp build --png",
+    "preview:color": "./bin/trmnlp build --png --palette color-4bwry",
+    "preview:frame": "./bin/trmnlp build --png --width 2560 --height 1440 --palette color-6a",
+    "test:visual": "./bin/trmnlp test --report report",
+    "layout:report": "node scripts/generate-layout-tests-md.cjs",
+    "layout:sheets": "python3 scripts/generate-contact-sheets.py",
+    "layout:audit": "python3 scripts/generate-layout-audit-report.py",
+    "validate": "npm run typecheck && npm run check:markup && npm run test:server"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0",
+    "wrangler": "^4.10.0"
+  }
+}
