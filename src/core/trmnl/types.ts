@@ -1,43 +1,36 @@
+import type { Pattern } from "../data.js";
+
+export type NameOrder = "shuffle" | "canonical";
+
+export interface NameSchedule {
+  startDay: number;
+  seed: string;
+  baseOrder: NameOrder;
+  changes: { day: number; order: NameOrder }[];
+}
+
 export interface UserPreferences {
-  /** Custom title bar label (overrides TRMNL instance_name when non-empty) */
-  customTitle: string;
-  /** Show trend chart and 3 secondary metrics on full/half views */
-  showDetails: boolean;
-  /** 3P-unique: personalize the screen with the user's first_name from TRMNL */
-  showGreeting: boolean;
-  /** 3P-unique: user-authored status/focus note shown beneath the hero metric */
-  statusNote: string;
-  /** Unit suffix appended to hero value (e.g. "", "%", "ms", "req/m") */
-  metricUnit: string;
-  /** 3P-unique: server-side data cache TTL in minutes (0 = no cache) */
-  cacheTtlMinutes: number;
+  pattern: Pattern | "rotate";
+  showTransliteration: boolean;
+  showEnglish: boolean;
+  showExplanation: boolean;
 }
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
-  customTitle: "",
-  showDetails: true,
-  showGreeting: false,
-  statusNote: "",
-  metricUnit: "",
-  cacheTtlMinutes: 5,
+  pattern: "rotate",
+  showTransliteration: true,
+  showEnglish: true,
+  showExplanation: false,
 };
 
 export interface PluginInstallation {
   accessToken: string;
   userUuid: string | null;
   pluginSettingId: number | null;
-  trmnlUserId: number | null;
-  fullName: string | null;
-  /** Stored only for optional greeting; email is intentionally not persisted by default */
-  firstName: string | null;
-  lastName: string | null;
-  /** Indicates TRMNL included an email in the install webhook (value is not stored) */
-  emailReceived: boolean;
-  locale: string;
-  timeZoneLabel: string | null;
   timeZoneIana: string;
   utcOffset: number;
   preferences: UserPreferences;
+  schedule?: NameSchedule;
   installedAt: string;
   updatedAt: string;
   lastSeenAt: string;
@@ -122,24 +115,6 @@ export interface TrmnlMarkupResponse {
   markup_half_vertical: string;
   markup_quadrant: string;
   merge_variables: Record<string, unknown>;
-}
-
-export interface MetricSnapshot {
-  has_data: boolean;
-  title: string;
-  value: string | number;
-  status: "success" | "warning" | "error" | "info";
-  status_label: string;
-  status_description: string;
-  metadata?: string;
-  detail_1: string;
-  detail_2: string;
-  detail_3: string;
-}
-
-export interface CachedMetricSnapshot {
-  fetchedAt: number;
-  snapshot: MetricSnapshot;
 }
 
 export interface AppConfig {

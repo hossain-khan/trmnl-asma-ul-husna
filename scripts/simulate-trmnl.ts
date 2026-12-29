@@ -24,7 +24,6 @@ async function main() {
 
   const formBody = new URLSearchParams({
     user_uuid: "00000000-0000-4000-8000-000000000000",
-    "trmnl[user][first_name]": "Developer",
     "trmnl[user][utc_offset]": "-18000",
     "trmnl[device][width]": "800",
     "trmnl[device][height]": "480",
@@ -64,7 +63,16 @@ async function main() {
 
   console.log(`POST /markup -> ${markupRes.status} in ${elapsedMs}ms (TRMNL budget: 10,000ms)`);
   console.log("Returned layouts:", requiredKeys.slice(0, 4).join(", "));
-  console.log("merge_variables:", JSON.stringify(json.merge_variables, null, 2));
+  const variables = json.merge_variables as Record<string, unknown>;
+  for (const key of ["art_regular", "art_compact"]) {
+    const url = variables[key];
+    if (typeof url !== "string") throw new Error(`Missing ${key}`);
+    const image = await fetch(url);
+    if (!image.ok || !image.headers.get("content-type")?.startsWith("image/png")) {
+      throw new Error(`Artwork unavailable at ${url}`);
+    }
+    console.log(`GET ${new URL(url).pathname} -> ${image.status}`);
+  }
 }
 
 main().catch((err) => {

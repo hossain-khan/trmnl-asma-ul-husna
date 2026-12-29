@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { generateKeyPair, SignJWT } from "jose";
 import { createApp } from "../../src/core/app.js";
 import { MemoryPluginStore } from "../../src/core/store.js";
-import type { AppConfig, MetricSnapshot } from "../../src/core/trmnl/types.js";
+import { DEFAULT_PREFERENCES, type AppConfig } from "../../src/core/trmnl/types.js";
 
 const TEST_CONFIG: AppConfig = {
-  pluginName: "Devel TRMNL 3P",
-  pluginDescription: "Third-party TRMNL metrics plugin",
+  pluginName: "Asma ul Husna",
+  pluginDescription: "The 99 Names of Allah",
   trmnlBaseUrl: "https://trmnl.com",
   clientId: "client_test_123",
   sessionSecret: "super-secret-session-key-at-least-32-chars",
@@ -35,18 +35,6 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
   it("completes install -> installed webhook -> manage -> settings -> markup -> uninstall", async () => {
     const { publicKey, privateKey } = await createTestKeys();
     const store = new MemoryPluginStore();
-    const fetcher = vi.fn(async (inst): Promise<MetricSnapshot> => ({
-      has_data: true,
-      title: "Example Value",
-      value: inst.preferences.metricUnit ? `42${inst.preferences.metricUnit}` : 42,
-      status: "success",
-      status_label: "Online",
-      status_description: inst.preferences.statusNote || "Default status",
-      detail_1: "100",
-      detail_2: "50",
-      detail_3: "75",
-    }));
-
     const mockFetch = vi.fn(async () =>
       new Response(JSON.stringify({ access_token: "tok_permanent_1" }), {
         status: 200,
@@ -57,7 +45,6 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     const app = createApp({
       config: TEST_CONFIG,
       store,
-      fetcher,
       fetchImpl: mockFetch,
       jwks: publicKey,
       nowMs: () => Date.UTC(2026, 11, 20, 14, 30, 0),
@@ -88,8 +75,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
           email: "ronak@trmnl.com",
           first_name: "Ronak",
           last_name: "J",
-          locale: "en",
-          time_zone_iana: "America/Los_Angeles",
+              time_zone_iana: "America/Los_Angeles",
           utc_offset: -28800,
           plugin_setting_id: 1234,
           uuid,
@@ -98,11 +84,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     });
     expect(webhookRes.status).toBe(200);
     const saved = await store.getByUuid(uuid);
-    expect(saved?.firstName).toBe("Ronak");
-    expect(saved?.fullName).toBe("Ronak J");
-    expect(saved?.lastName).toBe("J");
-    expect(saved?.trmnlUserId).toBe(5678);
-    expect(saved?.emailReceived).toBe(true);
+    expect(saved?.schedule?.seed).toBeTruthy();
     expect(saved?.pluginSettingId).toBe(1234);
     expect(JSON.stringify(saved)).not.toContain("ronak@trmnl.com");
 
@@ -128,12 +110,11 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     });
     expect(settingsGetRes.status).toBe(200);
     const settingsHtml = await settingsGetRes.text();
-    expect(settingsHtml).toContain("Ronak");
-    expect(settingsHtml).toContain('id="debug-toggle" aria-expanded="false"');
-    expect(settingsHtml).toContain("TRMNL 3P Flow");
+    expect(settingsHtml).toContain("Display settings");
+    expect(settingsHtml).toContain("Geometric artwork");
+    expect(settingsHtml).toContain("Render diagnostics");
     // Ensure raw access_token is masked and never leaked in the debug inspector
     expect(settingsHtml).not.toContain("tok_permanent_1");
-    expect(settingsHtml).toContain("tok_••••nt_1");
 
     const settingsPostRes = await app.request("/settings", {
       method: "POST",
@@ -143,12 +124,10 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: new URLSearchParams({
-        custom_title: "Edge Status",
-        status_note: "Focusing on Q4 launch",
-        metric_unit: "%",
-        cache_ttl_minutes: "15",
-        show_details: "true",
-        show_greeting: "true",
+        name_order: "canonical",
+        pattern: "girih",
+        show_transliteration: "true",
+        show_explanation: "true",
         return_to_trmnl: "true",
       }).toString(),
     });
@@ -157,8 +136,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       "https://trmnl.com/plugin_settings/1234/edit?force_refresh=true",
     );
 
-    // 5. POST /markup: returns all 4 layouts + personalized merge_variables + caches upstream fetch
-    fetcher.mockClear();
+    // 5. POST /markup: returns all 4 layouts and the selected display preferences
     const markupBody = new URLSearchParams({
       user_uuid: uuid,
       "trmnl[user][first_name]": "Ronak",
@@ -190,18 +168,15 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(markupJson.markup_half_horizontal).toContain('<div class="layout');
     expect(markupJson.markup_half_vertical).toContain('<div class="layout');
     expect(markupJson.markup_quadrant).toContain('<div class="layout');
-    expect(markupJson.merge_variables.resolved_title).toBe("Hi Ronak — Edge Status");
-    expect(markupJson.merge_variables.value).toBe("42%");
-    expect(markupJson.merge_variables.status_description).toBe("Focusing on Q4 launch");
-    expect(markupJson.merge_variables.is_frame).toBe(false);
-    expect(markupJson.merge_variables.device_width).toBe(800);
-    expect(markupJson.merge_variables.device_height).toBe(480);
-    expect(markupJson.merge_variables.device_orientation).toBe("landscape");
-    expect(markupJson.merge_variables.device_bit_depth).toBe(1);
-    expect(markupJson.merge_variables.dev_device_info).toBe("800x480 · landscape · 1-bit");
-    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(markupJson.merge_variables.plugin_title).toBe("Asma ul Husna");
+    expect(markupJson.merge_variables.arabic_name).toEqual(expect.any(String));
+    expect(markupJson.merge_variables.transliteration).not.toBe("");
+    expect(markupJson.merge_variables.english_gloss).toBe("");
+    expect(markupJson.merge_variables.explanation).not.toBe("");
+    expect(markupJson.merge_variables.pattern).toBe("girih");
+    expect(markupJson.merge_variables.art_regular).toContain("/art/girih/");
+    expect((await store.getByUuid(uuid))?.schedule?.changes.at(-1)?.order).toBe("canonical");
 
-    // Second markup call hits server-side cache (still 1 fetcher call)
     const markupRes2 = await app.request("/markup", {
       method: "POST",
       headers: {
@@ -211,15 +186,15 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       body: markupBody,
     });
     expect(markupRes2.status).toBe(200);
-    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(await markupRes2.json()).toEqual(markupJson);
 
     const lastMarkup = await store.getLastMarkup(uuid);
     expect(lastMarkup?.method).toBe("POST");
     expect(lastMarkup?.path).toBe("/markup");
-    expect(lastMarkup?.headers.authorization).toBe("Bearer tok_••••nt_1");
+    expect(lastMarkup?.headers.authorization).toBe("Bearer ••••••••");
     expect(lastMarkup?.rawFormParams["trmnl[device][width]"]).toBe("800");
     expect(lastMarkup?.trmnl.device?.width).toBe("800");
-    expect(lastMarkup?.trmnl.plugin_settings?.instance_name).toBe("My Instance");
+    expect(lastMarkup?.trmnl.user).toBeUndefined();
 
     // 6. POST /webhook/uninstalled: deletes all user data idempotently
     const uninstallRes = await app.request("/webhook/uninstalled", {
@@ -275,7 +250,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     const homeHtml = await homeRes.text();
     expect(homeHtml).toContain("<!doctype html>");
     expect(homeHtml).toContain(TEST_CONFIG.pluginName);
-    expect(homeHtml).toContain("About This TRMNL Plugin");
+    expect(homeHtml).toContain("A daily Name of Allah");
     expect(homeHtml).toContain('href="/docs"');
     expect(homeHtml).toContain('href="/support"');
 
@@ -283,14 +258,14 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(docsRes.status).toBe(200);
     const docsHtml = await docsRes.text();
     expect(docsHtml).toContain("<!doctype html>");
-    expect(docsHtml).toContain("Setup Guide");
+    expect(docsHtml).toContain("How the names change");
 
     const supportRes = await app.request("/support");
     expect(supportRes.status).toBe(200);
     const supportHtml = await supportRes.text();
     expect(supportHtml).toContain("<!doctype html>");
     expect(supportHtml).toContain("Support");
-    expect(supportHtml).toContain("support@example.invalid");
+    expect(supportHtml).toContain("github.com/hossain-khan/trmnl-asma-ul-husna/issues");
   });
 
   it("auto-escapes untrusted strings in hono/jsx pages", async () => {
@@ -358,23 +333,9 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       accessToken: "tok_existing_1",
       userUuid: "uuid-1",
       pluginSettingId: 10,
-      trmnlUserId: 1,
-      fullName: "User One",
-      firstName: "User",
-      lastName: "One",
-      emailReceived: false,
-      locale: "en",
-      timeZoneLabel: "UTC",
       timeZoneIana: "UTC",
       utcOffset: 0,
-      preferences: {
-        customTitle: "",
-        statusNote: "",
-        metricUnit: "",
-        cacheTtlMinutes: 5,
-        showDetails: true,
-        showGreeting: false,
-      },
+      preferences: { ...DEFAULT_PREFERENCES },
       installedAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-01-01T00:00:00.000Z",
       lastSeenAt: "2026-01-01T00:00:00.000Z",
@@ -393,6 +354,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     });
     expect(rebindRes.status).toBe(409);
 
+    const beforeRetry = await store.getByUuid("uuid-1");
     // Idempotent re-delivery for the same uuid succeeds
     const idempotentRes = await app.request("/webhook/installed", {
       method: "POST",
@@ -405,7 +367,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       }),
     });
     expect(idempotentRes.status).toBe(200);
-    expect((await store.getByUuid("uuid-1"))?.firstName).toBe("Updated");
+    expect((await store.getByUuid("uuid-1"))?.installedAt).toBe(beforeRetry?.installedAt);
   });
 
   it("enforces security headers, no-store caching, CSP nonce, and CSRF on /settings", async () => {
@@ -416,23 +378,9 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
       accessToken: "tok_csrf_1",
       userUuid: uuid,
       pluginSettingId: 42,
-      trmnlUserId: 1,
-      fullName: "Test User",
-      firstName: "Test",
-      lastName: "User",
-      emailReceived: false,
-      locale: "en",
-      timeZoneLabel: "UTC",
       timeZoneIana: "UTC",
       utcOffset: 0,
-      preferences: {
-        customTitle: "",
-        statusNote: "",
-        metricUnit: "",
-        cacheTtlMinutes: 5,
-        showDetails: true,
-        showGreeting: false,
-      },
+      preferences: { ...DEFAULT_PREFERENCES },
       installedAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-01-01T00:00:00.000Z",
       lastSeenAt: "2026-01-01T00:00:00.000Z",
@@ -476,7 +424,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         Origin: "https://evil.example.com",
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({ custom_title: "Hacked" }).toString(),
+      body: new URLSearchParams({ name_order: "canonical", pattern: "girih" }).toString(),
     });
     expect(crossOriginPost.status).toBe(403);
 
@@ -487,7 +435,7 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         Cookie: cookiePair,
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({ custom_title: "Hacked" }).toString(),
+      body: new URLSearchParams({ name_order: "canonical", pattern: "girih" }).toString(),
     });
     expect(noOriginPost.status).toBe(403);
 
@@ -499,52 +447,32 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         "Sec-Fetch-Site": "same-origin",
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({ custom_title: "Safe Title", return_to_trmnl: "false" }).toString(),
+      body: new URLSearchParams({ name_order: "canonical", pattern: "rosette" }).toString(),
     });
     expect(sameOriginPost.status).toBe(200);
-    expect((await store.getByUuid(uuid))?.preferences.customTitle).toBe("Safe Title");
+    expect((await store.getByUuid(uuid))?.preferences.pattern).toBe("rosette");
   });
 
-  it("skips debug KV writes on /markup when showDebugInspector is false and degrades gracefully on fetcher errors", async () => {
+  it("skips debug KV writes on /markup when showDebugInspector is false", async () => {
     const store = new MemoryPluginStore();
     const setLastMarkupSpy = vi.spyOn(store, "setLastMarkup");
-    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const uuid = "resilience-uuid";
 
     await store.saveByToken({
       accessToken: "tok_resilient_1",
       userUuid: uuid,
       pluginSettingId: 99,
-      trmnlUserId: 1,
-      fullName: "Resilient User",
-      firstName: "Resilient",
-      lastName: "User",
-      emailReceived: false,
-      locale: "en",
-      timeZoneLabel: "UTC",
       timeZoneIana: "UTC",
       utcOffset: 0,
-      preferences: {
-        customTitle: "",
-        statusNote: "",
-        metricUnit: "",
-        cacheTtlMinutes: 5,
-        showDetails: true,
-        showGreeting: false,
-      },
+      preferences: { ...DEFAULT_PREFERENCES },
       installedAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-01-01T00:00:00.000Z",
       lastSeenAt: "2026-01-01T00:00:00.000Z",
     });
 
-    const failingFetcher = vi.fn(async () => {
-      throw new Error("Upstream API down");
-    });
-
     const app = createApp({
       config: { ...TEST_CONFIG, showDebugInspector: false },
       store,
-      fetcher: failingFetcher,
     });
 
     const res = await app.request("/markup", {
@@ -559,11 +487,8 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(res.status).toBe(200);
     expect(setLastMarkupSpy).not.toHaveBeenCalled();
     expect(await store.getLastMarkup(uuid)).toBeNull();
-    const body = (await res.json()) as { merge_variables: { has_data: boolean; status_label: string } };
-    expect(body.merge_variables.has_data).toBe(false);
-    expect(body.merge_variables.status_label).toBe("Offline");
-
-    errSpy.mockRestore();
+    const body = await res.json() as { merge_variables: { arabic_name: string } };
+    expect(body.merge_variables.arabic_name).not.toBe("");
   });
 
   it("handles 404 and unexpected 500 errors cleanly for browser and API routes", async () => {

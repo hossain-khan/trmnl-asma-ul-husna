@@ -1,6 +1,5 @@
 import type { PluginStore } from "../../core/store.js";
 import type {
-  CachedMetricSnapshot,
   LastMarkupCapture,
   PluginInstallation,
 } from "../../core/trmnl/types.js";
@@ -17,7 +16,6 @@ const LAST_MARKUP_TTL_SECONDS = 24 * 60 * 60; // 24 hours
  * Keys:
  * - `install:token:<accessToken>` -> JSON(PluginInstallation)
  * - `install:uuid:<userUuid>`     -> `<accessToken>` (secondary lookup index)
- * - `cache:data:<userUuid>`       -> JSON(CachedMetricSnapshot) with KV expirationTtl
  */
 export class CloudflareKvStore implements PluginStore {
   constructor(private readonly kv: KVNamespace) {}
@@ -80,27 +78,6 @@ export class CloudflareKvStore implements PluginStore {
       );
     }
     await Promise.all(ops);
-  }
-
-  async getCachedData(userUuid: string): Promise<CachedMetricSnapshot | null> {
-    return this.kv.get<CachedMetricSnapshot>(`${CACHE_PREFIX}${userUuid}`, "json");
-  }
-
-  async setCachedData(
-    userUuid: string,
-    cached: CachedMetricSnapshot,
-    ttlSeconds: number,
-  ): Promise<void> {
-    if (ttlSeconds <= 0) return;
-    // Workers KV requires expirationTtl >= 60 seconds
-    const kvTtl = Math.max(60, Math.floor(ttlSeconds));
-    await this.kv.put(`${CACHE_PREFIX}${userUuid}`, JSON.stringify(cached), {
-      expirationTtl: kvTtl,
-    });
-  }
-
-  async deleteCachedData(userUuid: string): Promise<void> {
-    await this.kv.delete(`${CACHE_PREFIX}${userUuid}`);
   }
 
   async getLastMarkup(userUuid: string): Promise<LastMarkupCapture | null> {

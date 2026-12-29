@@ -3,7 +3,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { NONCE, secureHeaders } from "hono/secure-headers";
-import { defaultMetricFetcher, loadMetricsWithCache, type MetricFetcher } from "./data.js";
+import { dailyName, localDay, PATTERNS, scheduleFor, scheduleOrder } from "./data.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
 import { parseMarkupRequest } from "./trmnl/form.js";
@@ -38,14 +38,10 @@ import {
 export interface AppDependencies {
   config: AppConfig;
   store: PluginStore;
-  fetcher?: MetricFetcher;
   fetchImpl?: typeof fetch;
   jwks?: JwksResolver;
   nowMs?: () => number;
 }
-
-const ALLOWED_TTL_MINUTES = new Set([0, 5, 15, 60]);
-const ALLOWED_UNITS = new Set(["", "%", "ms", "req/m", "pts"]);
 
 function extractBearerToken(authHeader: string | undefined): string | null {
   if (!authHeader) return null;
@@ -75,7 +71,7 @@ function maskBearerHeader(header: string): string {
   if (!match?.[1]) return "••••";
   const tok = match[1].trim();
   if (tok.length <= 10) return "Bearer ••••••••";
-  return `Bearer ${tok.slice(0, 4)}••••${tok.slice(-4)}`;
+  return "Bearer ••••••••";
 }
 
 const CAPTURED_HEADER_ALLOWLIST = new Set([
@@ -100,7 +96,7 @@ function captureSafeHeaders(req: Request): Record<string, string> {
 function captureRawFormParams(rawBody: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of new URLSearchParams(rawBody).entries()) {
-    out[k] = v;
+    if (/^trmnl\[device\]\[(width|height|orientation|bit_depth|model)\]$/.test(k)) out[k] = v;
   }
   return out;
 }
@@ -110,13 +106,6 @@ function buildDevInstallation(token: string, nowIso: string): PluginInstallation
     accessToken: token,
     userUuid: "00000000-0000-4000-8000-000000000000",
     pluginSettingId: 0,
-    trmnlUserId: 0,
-    fullName: "Local Developer",
-    firstName: "Developer",
-    lastName: null,
-    emailReceived: false,
-    locale: "en",
-    timeZoneLabel: "UTC",
     timeZoneIana: "UTC",
     utcOffset: 0,
     preferences: { ...DEFAULT_PREFERENCES },
@@ -130,7 +119,6 @@ export function createApp(deps: AppDependencies): Hono {
   const {
     config,
     store,
-    fetcher = defaultMetricFetcher,
     fetchImpl = fetch,
     jwks,
     nowMs = () => Date.now(),
@@ -260,13 +248,6 @@ export function createApp(deps: AppDependencies): Hono {
         accessToken,
         userUuid: null,
         pluginSettingId: null,
-        trmnlUserId: null,
-        fullName: null,
-        firstName: null,
-        lastName: null,
-        emailReceived: false,
-        locale: "en",
-        timeZoneLabel: null,
         timeZoneIana: "UTC",
         utcOffset: 0,
         preferences: { ...DEFAULT_PREFERENCES },
@@ -317,25 +298,25 @@ export function createApp(deps: AppDependencies): Hono {
       userUuid: user.uuid,
       pluginSettingId:
         typeof user.plugin_setting_id === "number" ? user.plugin_setting_id : null,
-      trmnlUserId: typeof user.id === "number" ? user.id : null,
-      fullName: typeof user.name === "string" ? user.name.trim() || null : null,
-      // Data minimization: email is intentionally not stored (only tracked as a boolean)
-      firstName: typeof user.first_name === "string" ? user.first_name.trim() || null : null,
-      lastName: typeof user.last_name === "string" ? user.last_name.trim() || null : null,
-      emailReceived: typeof user.email === "string" && user.email.trim().length > 0,
-      locale: typeof user.locale === "string" && user.locale ? user.locale : "en",
-      timeZoneLabel: typeof user.time_zone === "string" ? user.time_zone.trim() || null : null,
-      timeZoneIana:
-        typeof user.time_zone_iana === "string" && user.time_zone_iana
-          ? user.time_zone_iana
-          : "UTC",
+      timeZoneIana: typeof user.time_zone_iana === "string" ? user.time_zone_iana : "",
       utcOffset: typeof user.utc_offset === "number" ? user.utc_offset : 0,
       preferences: existing?.preferences ?? { ...DEFAULT_PREFERENCES },
-      installedAt: existing?.installedAt ?? nowIso,
+      installedAt: existing.userUuid ? existing.installedAt : nowIso,
       updatedAt: nowIso,
       lastSeenAt: nowIso,
     };
 
+    // Keep the timezone and cycle agreed at the first successful installation.
+    if (existing.userUuid) {
+      record.timeZoneIana = existing.timeZoneIana;
+      record.utcOffset = existing.utcOffset;
+    }
+    record.schedule = existing.schedule ?? (existing.userUuid ? scheduleFor(record) : {
+      startDay: localDay(Date.parse(nowIso), record.timeZoneIana, record.utcOffset),
+      seed: crypto.randomUUID(),
+      baseOrder: "shuffle",
+      changes: [],
+    });
     await store.saveByToken(record);
     return c.json({ ok: true });
   });
@@ -452,35 +433,19 @@ export function createApp(deps: AppDependencies): Hono {
       );
     }
 
-    let debug;
-    if (config.showDebugInspector) {
-      const now = nowMs();
-      const lookupKey = installation.userUuid ?? installation.accessToken;
-      const [cachedData, lastMarkup] = await Promise.all([
-        store.getCachedData(lookupKey),
-        store.getLastMarkup(lookupKey),
-      ]);
-      const previewSnapshot = cachedData?.snapshot ?? (await fetcher(installation));
-      const previewMarkup = buildMarkupResponse({
-        pluginName: config.pluginName,
-        installation,
-        snapshot: previewSnapshot,
-        metadata: lastMarkup?.trmnl,
-        nowMs: now,
-      });
-      debug = {
-        origin: new URL(c.req.url).origin,
-        cachedData,
-        lastMarkup,
-        mergeVariablesPreview: previewMarkup.merge_variables,
-      };
-    }
+    const now = nowMs();
+    const origin = new URL(c.req.url).origin;
+    const debug = config.showDebugInspector ? {
+      lastMarkup: await store.getLastMarkup(installation.userUuid ?? installation.accessToken),
+      mergeVariablesPreview: buildMarkupResponse({ pluginName: config.pluginName, installation, origin, nowMs: now }).merge_variables,
+    } : undefined;
 
     return c.html(
       renderSettingsPage({
         pluginName: config.pluginName,
         trmnlBaseUrl: config.trmnlBaseUrl,
-        installation,
+        today: dailyName(installation, now),
+        pluginSettingId: installation.pluginSettingId,
         debug,
         nonce: c.get("secureHeadersNonce"),
       }),
@@ -521,30 +486,38 @@ export function createApp(deps: AppDependencies): Hono {
     }
 
     const form = await c.req.parseBody();
-    const rawTitle = typeof form.custom_title === "string" ? form.custom_title.trim().slice(0, 40) : "";
-    const rawNote = typeof form.status_note === "string" ? form.status_note.trim().slice(0, 160) : "";
-    const rawUnit = typeof form.metric_unit === "string" ? form.metric_unit : "";
-    const rawTtl = Number(typeof form.cache_ttl_minutes === "string" ? form.cache_ttl_minutes : 5);
+    const order = form.name_order;
+    const pattern = form.pattern;
+    if (
+      (order !== "shuffle" && order !== "canonical") ||
+      (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern))
+    ) {
+      return c.html(renderErrorPage({
+        pluginName: config.pluginName,
+        title: "Invalid preferences",
+        message: "Open your settings and choose a listed pattern and order.",
+        trmnlBaseUrl: config.trmnlBaseUrl,
+      }), 400);
+    }
 
+    const selectedPattern = PATTERNS.find(({ id }) => id === pattern);
     const updatedPrefs: UserPreferences = {
-      customTitle: rawTitle,
-      statusNote: rawNote,
-      metricUnit: ALLOWED_UNITS.has(rawUnit) ? rawUnit : "",
-      cacheTtlMinutes: ALLOWED_TTL_MINUTES.has(rawTtl) ? rawTtl : 5,
-      showDetails: form.show_details === "true",
-      showGreeting: form.show_greeting === "true",
+      pattern: selectedPattern?.id ?? "rotate",
+      showTransliteration: form.show_transliteration === "true",
+      showEnglish: form.show_english === "true",
+      showExplanation: form.show_explanation === "true",
     };
-
-    const nowIso = new Date(nowMs()).toISOString();
+    const now = nowMs();
+    const nowIso = new Date(now).toISOString();
     const updated: PluginInstallation = {
       ...installation,
       preferences: updatedPrefs,
+      schedule: scheduleOrder(installation, order, now),
       updatedAt: nowIso,
       lastSeenAt: nowIso,
     };
 
     await store.saveByToken(updated);
-    await store.deleteCachedData(updated.userUuid ?? updated.accessToken);
 
     const shouldReturn = form.return_to_trmnl === "true";
     if (shouldReturn && updated.pluginSettingId) {
@@ -553,33 +526,20 @@ export function createApp(deps: AppDependencies): Hono {
       return c.redirect(returnUrl, 302);
     }
 
-    let debug;
-    if (config.showDebugInspector) {
-      const lookupKey = updated.userUuid ?? updated.accessToken;
-      const [previewSnapshot, lastMarkup] = await Promise.all([
-        fetcher(updated),
-        store.getLastMarkup(lookupKey),
-      ]);
-      const previewMarkup = buildMarkupResponse({
-        pluginName: config.pluginName,
-        installation: updated,
-        snapshot: previewSnapshot,
-        metadata: lastMarkup?.trmnl,
-        nowMs: nowMs(),
-      });
-      debug = {
-        origin: new URL(c.req.url).origin,
-        cachedData: null,
-        lastMarkup,
-        mergeVariablesPreview: previewMarkup.merge_variables,
-      };
-    }
+    const origin = new URL(c.req.url).origin;
+    const debug = config.showDebugInspector ? {
+      lastMarkup: await store.getLastMarkup(updated.userUuid ?? updated.accessToken),
+      mergeVariablesPreview: buildMarkupResponse({
+        pluginName: config.pluginName, installation: updated, origin, nowMs: now,
+      }).merge_variables,
+    } : undefined;
 
     return c.html(
       renderSettingsPage({
         pluginName: config.pluginName,
         trmnlBaseUrl: config.trmnlBaseUrl,
-        installation: updated,
+        today: dailyName(updated, now),
+        pluginSettingId: updated.pluginSettingId,
         saved: true,
         debug,
         nonce: c.get("secureHeadersNonce"),
@@ -610,37 +570,27 @@ export function createApp(deps: AppDependencies): Hono {
       return c.json({ error: token ? "Unknown installation token" : "Missing Bearer token" }, token ? 404 : 401);
     }
 
+    const origin = new URL(c.req.url).origin;
     const rawBody = await c.req.text();
-    const parsed = parseMarkupRequest(rawBody);
-
-    const lookupKey = installation.userUuid ?? installation.accessToken;
-    const metricsPromise = loadMetricsWithCache({
-      installation,
-      store,
-      fetcher,
-      nowMs: now,
-    });
-
-    const [{ snapshot }] = await Promise.all([
-      metricsPromise,
-      config.showDebugInspector
-        ? store.setLastMarkup(lookupKey, {
-            receivedAt: nowIso,
-            method: c.req.method,
-            path: new URL(c.req.url).pathname,
-            headers: captureSafeHeaders(c.req.raw),
-            rawFormParams: captureRawFormParams(rawBody),
-            userUuid: parsed.user_uuid,
-            trmnl: parsed.trmnl ?? {},
-          })
-        : Promise.resolve(),
-    ]);
+    const metadata = parseMarkupRequest(rawBody).trmnl;
+    if (config.showDebugInspector) {
+      const rawFormParams = captureRawFormParams(rawBody);
+      const parsed = parseMarkupRequest(new URLSearchParams(rawFormParams).toString());
+      await store.setLastMarkup(installation.userUuid ?? installation.accessToken, {
+        receivedAt: nowIso,
+        method: c.req.method,
+        path: "/markup",
+        headers: captureSafeHeaders(c.req.raw),
+        rawFormParams,
+        trmnl: parsed.trmnl ?? {},
+      });
+    }
 
     const response = buildMarkupResponse({
       pluginName: config.pluginName,
       installation,
-      snapshot,
-      metadata: parsed.trmnl,
+      origin,
+      device: metadata?.device,
       nowMs: now,
     });
 
@@ -651,7 +601,7 @@ export function createApp(deps: AppDependencies): Hono {
    * 5. Uninstallation Webhook (POST /webhook/uninstalled)
    *
    * Sent once by TRMNL (10s timeout, no retries) when a user deletes the instance.
-   * Performs idempotent teardown of all user data & cache entries.
+   * Performs idempotent teardown of installation and diagnostic data.
    */
   app.post("/webhook/uninstalled", async (c) => {
     const token = extractBearerToken(c.req.header("Authorization"));

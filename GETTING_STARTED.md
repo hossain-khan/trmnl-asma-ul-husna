@@ -1,45 +1,18 @@
-# Getting Started — Customizing Your Third Party Plugin
+# Getting started
 
-## 1. Replace the Demo Data Source
+## Preview locally
 
-Open [`src/core/data.ts`](src/core/data.ts) and replace `defaultMetricFetcher` with your own upstream API call or database query.
+1. Install Node.js 22+, then run `npm ci`.
+2. Copy `.dev.vars.example` to `.dev.vars` and run `npm run dev`.
+3. Run `npm run simulate` to check the HTTP endpoints and fetch both dimensions of the featured artwork.
+4. Run `npm run serve` to preview all four layouts. For Docker-based preview, set the markup endpoint in `.trmnlp.yml` to `http://host.docker.internal:8787/markup`. The headless visual suite uses in-process mocks and needs no running Worker.
 
-- `loadMetricsWithCache` automatically caches the returned `MetricSnapshot` in Cloudflare Workers KV according to the user's `cacheTtlMinutes` preference, enforces a **7-second** upstream fetch timeout, and falls back to stale cached data (or a clean `has_data: false` error state) on failures so `/markup` stays well inside TRMNL's **10-second** timeout.
+## Regenerate the artwork
 
-## 2. Add or Modify User Preferences
+Install Python 3 with Pillow and HarfBuzz with the `hb-shape` and `hb-view` utilities. Run `npm run art:generate` after an approved Arabic correction or a pattern change. The generator uses bundled Amiri Bold, shapes each entry right-to-left, and produces 4-bit indexed PNGs with transparency. It also refreshes the marketplace icon and the artwork revision. Commit the regenerated assets and use `npm run test:visual` to check them. The exact Amiri Bold file is pinned in the repository with SHA-256 `cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827`; its [OFL notice](assets/fonts/OFL-Amiri.txt) is bundled.
 
-1. Update `UserPreferences` and `DEFAULT_PREFERENCES` in [`src/core/trmnl/types.ts`](src/core/trmnl/types.ts).
-2. Add form inputs in `SettingsPage` in [`src/ui/pages.tsx`](src/ui/pages.tsx) (or add new `hono/jsx` pages alongside `DocsPage` and `SupportPage`).
-3. Parse and validate the new form fields in `POST /settings` inside [`src/core/app.ts`](src/core/app.ts).
-4. Map the new preferences into `merge_variables` in [`src/core/render.ts`](src/core/render.ts).
+The patterns are original compositions with references from the Metropolitan Museum of Art’s [Islamic geometric design resource](https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/islamic_art_and_geometric_design.pdf) and [Andalusian and Moroccan tilework guide](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/featured-works-of-art/image-12).
 
-## 3. Customize the 4 Liquid Views
+## Deploy
 
-Edit the TRMNL Framework 3.4 templates in [`src/views/`](src/views/):
-- `shared.liquid` — Shared partials (`error_state`, `metric_item`, `status_badge`, `dev_device_badge`, `progress_bar`, `title_bar`, `smart_list`, `dithered_image`) and inline SVG icon. Remove the development-only `dev_device_badge` partial (and `buildDevDeviceInfo` in `src/core/render.ts`) before publishing your production plugin.
-- `full.liquid` (800×480 OG / 1040×780 X)
-- `half_horizontal.liquid` (800×240)
-- `half_vertical.liquid` (400×480)
-- `quadrant.liquid` (400×240)
-
-**Critical 3P Liquid rule:** In Third Party plugins, TRMNL's Liquid engine ONLY exposes `merge_variables` (NOT `trmnl.*` globals). Compute any user/device/preference values in `src/core/render.ts` and pass them in `merge_variables`.
-
-Run `npm run check:markup` after editing views to enforce Framework 3.4 and 3P constraints.
-
-## 4. Preview & Test Visually
-
-```bash
-# Run unit & full OAuth/webhook lifecycle tests
-npm run validate
-
-# Run headless Firefox visual tests across OG, BWRY, TRMNL X, and Frame
-npm run test:visual
-npm run layout:report
-```
-
-## 5. Adding Another Deployment Target (e.g. Vercel)
-
-Because `src/core/` uses only Web Standard APIs (`fetch`, `crypto.subtle`, `URLSearchParams`) and Hono:
-1. Create `src/adapters/vercel/redis-store.ts` implementing `PluginStore` from `src/core/store.ts` (e.g. using Upstash Redis).
-2. Create `api/[[...route]].ts` calling `handle(createApp({ config, store }))` from `hono/vercel`.
-3. Reuse the exact same unit, lifecycle, and visual test suites.
+Follow [the marketplace release checklist](docs/GOING_LIVE.md) to wire up a production Cloudflare KV namespace and register a development instance with TRMNL.

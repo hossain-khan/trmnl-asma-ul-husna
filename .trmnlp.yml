@@ -4,6 +4,8 @@
 watch:
   - .trmnlp.yml
   - src/views
+  - resources/names-data/ummah-99-names.json
+  - resources/names-data/reviewed-corrections.json
 
 # Points `trmnlp serve`, `build`, and `test` at your Third Party plugin's /markup endpoint.
 #

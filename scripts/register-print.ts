@@ -6,7 +6,7 @@
  */
 export {};
 
-const baseArg = process.argv[2] || "https://trmnl-3p-plugin-template.YOUR_SUBDOMAIN.workers.dev";
+const baseArg = process.argv[2] || "https://trmnl-asma-ul-husna.YOUR_SUBDOMAIN.workers.dev";
 const base = baseArg.replace(/\/+$/, "");
 
 console.log(`
@@ -23,7 +23,7 @@ Knowledge Base URL:               ${base}/docs
 
 Reminders:
 - Description must be <= 35 characters.
-- Icon: upload assets/icon.png or assets/icon.svg (512x512 recommended).
+- Icon: upload assets/icon.png (512x512 recommended).
 - Categories: pick up to 3 from https://trmnl.com/api/categories.
 - Plugin Management URL must NOT include a query string of its own.
 - After saving, copy Client ID & Client Secret from https://trmnl.com/plugins/my

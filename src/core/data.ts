@@ -1,129 +1,132 @@
-import type { PluginStore } from "./store.js";
-import type { MetricSnapshot, PluginInstallation } from "./trmnl/types.js";
+import ummah from "../../resources/names-data/ummah-99-names.json";
+import corrections from "../../resources/names-data/reviewed-corrections.json";
+import { revision } from "../../assets/generated/manifest.json";
+import type { NameOrder, NameSchedule, PluginInstallation, UserPreferences } from "./trmnl/types.js";
+import { DEFAULT_PREFERENCES } from "./trmnl/types.js";
 
-export type MetricFetcher = (
-  installation: PluginInstallation,
-) => Promise<MetricSnapshot>;
+export const NAMES = ummah.data.names.map((entry) => ({
+  ...entry,
+  ...(corrections as Record<string, Partial<Omit<typeof entry, "number">>>)[entry.number],
+}));
 
-/**
- * Default demo metric provider.
- *
- * Replace this function with your own upstream API call or database query.
- * Keep total latency well below TRMNL's 10-second markup timeout!
- */
-export const defaultMetricFetcher: MetricFetcher = async (installation) => {
-  const unit = installation.preferences.metricUnit;
-  const rawValue = 42;
-  const displayValue = unit ? `${rawValue}${unit}` : rawValue;
+export const PATTERNS = [
+  { id: "zellij", label: "Andalusian zellij" },
+  { id: "girih", label: "Persian and Central Asian girih" },
+  { id: "rosette", label: "Mamluk rosettes" },
+] as const;
+export type Pattern = (typeof PATTERNS)[number]["id"];
 
-  const customNote = installation.preferences.statusNote.trim();
-  const statusDescription =
-    customNote || "All systems operational and reporting on schedule.";
+const MS_PER_DAY = 86_400_000;
 
-  return {
-    has_data: true,
-    title: "Example Value",
-    value: displayValue,
-    status: "success",
-    status_label: "Online",
-    status_description: statusDescription,
-    detail_1: "100",
-    detail_2: "50",
-    detail_3: "75",
-  };
-};
-
-const DEFAULT_FETCH_TIMEOUT_MS = 7000;
-
-function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-  if (timeoutMs <= 0) return promise;
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(new Error(`Upstream metric fetch timed out after ${timeoutMs}ms`));
-    }, timeoutMs);
-    promise.then(
-      (value) => {
-        clearTimeout(timer);
-        resolve(value);
-      },
-      (err) => {
-        clearTimeout(timer);
-        reject(err);
-      },
-    );
-  });
-}
-
-function buildFallbackSnapshot(): MetricSnapshot {
-  return {
-    has_data: false,
-    title: "Service Unavailable",
-    value: "—",
-    status: "warning",
-    status_label: "Offline",
-    status_description: "Unable to load live data right now. Will retry on next refresh.",
-    detail_1: "—",
-    detail_2: "—",
-    detail_3: "—",
-  };
-}
-
-/**
- * Resolve metrics for an installation, honoring the user's server-side cache TTL.
- *
- * Keeps `/markup` resilient under TRMNL's 10-second budget: if the upstream fetcher
- * throws or times out, serves stale cached data when available or a clean
- * `has_data: false` fallback snapshot.
- */
-export async function loadMetricsWithCache(params: {
-  installation: PluginInstallation;
-  store: PluginStore;
-  fetcher?: MetricFetcher;
-  nowMs?: number;
-  timeoutMs?: number;
-}): Promise<{ snapshot: MetricSnapshot; fromCache: boolean }> {
-  const {
-    installation,
-    store,
-    fetcher = defaultMetricFetcher,
-    nowMs = Date.now(),
-    timeoutMs = DEFAULT_FETCH_TIMEOUT_MS,
-  } = params;
-
-  const ttlSeconds = Math.max(0, Math.floor(installation.preferences.cacheTtlMinutes * 60));
-  const cacheKey = installation.userUuid ?? installation.accessToken;
-  const cached = ttlSeconds > 0 ? await store.getCachedData(cacheKey) : null;
-
-  if (cached && nowMs - cached.fetchedAt < ttlSeconds * 1000) {
-    return { snapshot: cached.snapshot, fromCache: true };
-  }
-
-  let snapshot: MetricSnapshot;
-  try {
-    snapshot = await withTimeout(fetcher(installation), timeoutMs);
-  } catch (err) {
-    console.error(
-      JSON.stringify({
-        level: "error",
-        component: "loadMetricsWithCache",
-        error: err instanceof Error ? err.name : "Error",
-        message: err instanceof Error ? err.message : "Metric fetch failed",
-        usedStaleCache: Boolean(cached),
-      }),
-    );
-    if (cached) {
-      return { snapshot: cached.snapshot, fromCache: true };
+export function localDay(now: number, zone: string, utcOffset: number): number {
+  if (zone) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: zone, year: "numeric", month: "numeric", day: "numeric",
+      }).formatToParts(now);
+      const get = (type: Intl.DateTimeFormatPartTypes) =>
+        Number(parts.find((part) => part.type === type)?.value);
+      return Date.UTC(get("year"), get("month") - 1, get("day")) / MS_PER_DAY;
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
     }
-    return { snapshot: buildFallbackSnapshot(), fromCache: false };
   }
+  const seconds = Number.isFinite(utcOffset) && Math.abs(utcOffset) <= 86_400 ? utcOffset : 0;
+  return Math.floor((now + seconds * 1000) / MS_PER_DAY);
+}
 
-  if (ttlSeconds > 0) {
-    await store.setCachedData(
-      cacheKey,
-      { fetchedAt: nowMs, snapshot },
-      ttlSeconds,
+export function preferencesFor(installation: PluginInstallation): UserPreferences {
+  const saved = installation.preferences;
+  return {
+    pattern: PATTERNS.some(({ id }) => id === saved?.pattern) ? saved.pattern : "rotate",
+    showTransliteration: saved?.showTransliteration ?? DEFAULT_PREFERENCES.showTransliteration,
+    showEnglish: saved?.showEnglish ?? DEFAULT_PREFERENCES.showEnglish,
+    showExplanation: saved?.showExplanation ?? DEFAULT_PREFERENCES.showExplanation,
+  };
+}
+
+export function scheduleFor(installation: PluginInstallation): NameSchedule {
+  return installation.schedule ?? {
+    startDay: localDay(Date.parse(installation.installedAt), installation.timeZoneIana, installation.utcOffset),
+    seed: installation.userUuid ?? "preview",
+    baseOrder: "shuffle",
+    changes: [],
+  };
+}
+
+function shuffled(names: number[], seed: string): number[] {
+  // FNV-1a seeds Mulberry32. The shuffle is reproducible and has no security role.
+  let state = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    state = Math.imul(state ^ seed.charCodeAt(i), 16777619);
+  }
+  for (let i = names.length - 1; i > 0; i--) {
+    state = (state + 0x6D2B79F5) | 0;
+    let value = Math.imul(state ^ (state >>> 15), state | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    const index = Math.floor(((value ^ (value >>> 14)) >>> 0) / 2 ** 32 * (i + 1));
+    [names[i], names[index]] = [names[index]!, names[i]!];
+  }
+  return names;
+}
+
+function orderNames(order: NameOrder, numbers: number[], seed: string): number[] {
+  return order === "canonical" ? numbers.sort((a, b) => a - b) : shuffled(numbers, seed);
+}
+
+function buildCycle(schedule: NameSchedule, cycle: number, offset: number, previousLast?: number) {
+  const firstDay = cycle * NAMES.length;
+  let order = schedule.changes.findLast((change) => change.day <= firstDay)?.order ?? schedule.baseOrder;
+  let numbers = orderNames(order, NAMES.map(({ number }) => number), `${schedule.seed}:${cycle}:0`);
+  if (order === "shuffle" && numbers[0] === previousLast) {
+    [numbers[0], numbers[1]] = [numbers[1]!, numbers[0]!];
+  }
+  for (const change of schedule.changes) {
+    if (change.day <= firstDay || change.day > firstDay + offset || change.order === order) continue;
+    order = change.order;
+    const split = change.day - firstDay;
+    numbers = numbers.slice(0, split).concat(
+      orderNames(order, numbers.slice(split), `${schedule.seed}:${cycle}:${split}`),
     );
   }
+  return numbers;
+}
 
-  return { snapshot, fromCache: false };
+export function scheduleOrder(installation: PluginInstallation, order: NameOrder, now: number): NameSchedule {
+  const schedule = scheduleFor(installation);
+  const day = Math.max(0, localDay(now, installation.timeZoneIana, installation.utcOffset) - schedule.startDay);
+  const effectiveDay = day + 1;
+  const changes = schedule.changes.filter((change) => change.day < effectiveDay);
+  if ((changes.at(-1)?.order ?? schedule.baseOrder) !== order) changes.push({ day: effectiveDay, order });
+  return { ...schedule, changes };
+}
+
+export function dailyName(installation: PluginInstallation, now: number) {
+  const schedule = scheduleFor(installation);
+  const day = Math.max(0, localDay(now, installation.timeZoneIana, installation.utcOffset) - schedule.startDay);
+  const cycle = Math.floor(day / NAMES.length);
+  const offset = day % NAMES.length;
+  // A boundary swap can only affect the first two positions. An order change at
+  // slot 1 needs the real prefix, so replay affected cycles in calendar order.
+  let last: number | undefined;
+  for (let index = 0; index < cycle; index++) {
+    last = buildCycle(schedule, index, NAMES.length - 1, last).at(-1);
+  }
+  const number = buildCycle(schedule, cycle, offset, last)[offset]!;
+  const preferences = preferencesFor(installation);
+  const rotatingPattern = PATTERNS[(day + cycle) % PATTERNS.length]!.id;
+  return {
+    entry: NAMES[number - 1]!,
+    rotatingPattern,
+    pattern: preferences.pattern === "rotate"
+      ? rotatingPattern
+      : preferences.pattern,
+    preferences,
+    requestedOrder: schedule.changes.at(-1)?.order ?? schedule.baseOrder,
+    pendingOrder: schedule.changes.find((change) => change.day === day + 1)?.order,
+  };
+}
+
+export function artworkPath(number: number, pattern: Pattern, size: "regular" | "compact"): string {
+  return `/art/${pattern}/${number}-${size}.png?v=${revision}`;
 }

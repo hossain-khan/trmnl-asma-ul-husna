@@ -1,9 +1,9 @@
 {
-  "name": "trmnl-3p-plugin-template",
+  "name": "trmnl-asma-ul-husna",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A production-ready template for building TRMNL Third Party (OAuth2) plugins on Cloudflare Workers with Hono, TypeScript, TRMNL Framework 3.4, and trmnlp visual testing",
+  "description": "A daily Name of Allah in geometric artwork for TRMNL",
   "keywords": [
     "trmnl",
     "trmnlp",
@@ -22,11 +22,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hossain-khan/trmnl-3p-plugin-template.git"
+    "url": "https://github.com/hossain-khan/trmnl-asma-ul-husna.git"
   },
-  "homepage": "https://github.com/hossain-khan/trmnl-3p-plugin-template",
+  "homepage": "https://github.com/hossain-khan/trmnl-asma-ul-husna",
   "bugs": {
-    "url": "https://github.com/hossain-khan/trmnl-3p-plugin-template/issues"
+    "url": "https://github.com/hossain-khan/trmnl-asma-ul-husna/issues"
   },
   "scripts": {
     "dev": "wrangler dev --port 8787",
@@ -46,7 +46,9 @@
     "layout:report": "node scripts/generate-layout-tests-md.cjs",
     "layout:sheets": "python3 scripts/generate-contact-sheets.py",
     "layout:audit": "python3 scripts/generate-layout-audit-report.py",
-    "validate": "npm run typecheck && npm run check:markup && npm run test:server"
+    "validate": "npm run typecheck && npm run check:markup && npm run test:server",
+    "names:compare": "python3 scripts/compare-name-sources.py",
+    "art:generate": "python3 scripts/generate-name-art.py"
   },
   "engines": {
     "node": ">=20.0.0"

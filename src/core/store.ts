@@ -1,5 +1,4 @@
 import type {
-  CachedMetricSnapshot,
   LastMarkupCapture,
   PluginInstallation,
 } from "./trmnl/types.js";
@@ -16,13 +15,6 @@ export interface PluginStore {
   getByUuid(userUuid: string): Promise<PluginInstallation | null>;
   deleteByToken(accessToken: string): Promise<void>;
   deleteByUuid(userUuid: string): Promise<void>;
-  getCachedData(userUuid: string): Promise<CachedMetricSnapshot | null>;
-  setCachedData(
-    userUuid: string,
-    cached: CachedMetricSnapshot,
-    ttlSeconds: number,
-  ): Promise<void>;
-  deleteCachedData(userUuid: string): Promise<void>;
   getLastMarkup(userUuid: string): Promise<LastMarkupCapture | null>;
   setLastMarkup(userUuid: string, capture: LastMarkupCapture): Promise<void>;
 }
@@ -33,7 +25,6 @@ export interface PluginStore {
 export class MemoryPluginStore implements PluginStore {
   private readonly byToken = new Map<string, PluginInstallation>();
   private readonly tokenByUuid = new Map<string, string>();
-  private readonly cache = new Map<string, { value: CachedMetricSnapshot; expiresAt: number }>();
   private readonly lastMarkup = new Map<string, LastMarkupCapture>();
 
   async saveByToken(installation: PluginInstallation): Promise<void> {
@@ -59,7 +50,6 @@ export class MemoryPluginStore implements PluginStore {
     const existing = this.byToken.get(accessToken);
     if (existing?.userUuid) {
       this.tokenByUuid.delete(existing.userUuid);
-      this.cache.delete(existing.userUuid);
       this.lastMarkup.delete(existing.userUuid);
     }
     this.lastMarkup.delete(accessToken);
@@ -69,38 +59,11 @@ export class MemoryPluginStore implements PluginStore {
   async deleteByUuid(userUuid: string): Promise<void> {
     const token = this.tokenByUuid.get(userUuid);
     this.tokenByUuid.delete(userUuid);
-    this.cache.delete(userUuid);
     this.lastMarkup.delete(userUuid);
     if (token) {
       this.lastMarkup.delete(token);
       this.byToken.delete(token);
     }
-  }
-
-  async getCachedData(userUuid: string): Promise<CachedMetricSnapshot | null> {
-    const entry = this.cache.get(userUuid);
-    if (!entry) return null;
-    if (Date.now() >= entry.expiresAt) {
-      this.cache.delete(userUuid);
-      return null;
-    }
-    return structuredClone(entry.value);
-  }
-
-  async setCachedData(
-    userUuid: string,
-    cached: CachedMetricSnapshot,
-    ttlSeconds: number,
-  ): Promise<void> {
-    if (ttlSeconds <= 0) return;
-    this.cache.set(userUuid, {
-      value: structuredClone(cached),
-      expiresAt: Date.now() + ttlSeconds * 1000,
-    });
-  }
-
-  async deleteCachedData(userUuid: string): Promise<void> {
-    this.cache.delete(userUuid);
   }
 
   async getLastMarkup(userUuid: string): Promise<LastMarkupCapture | null> {

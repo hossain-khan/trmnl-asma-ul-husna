@@ -1163,6 +1163,7 @@ def main() -> int:
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     html_content = render_html(data, output_path)
+    html_content = "\n".join(line.rstrip() for line in html_content.splitlines()) + "\n"
     output_path.write_text(html_content, encoding="utf-8")
 
     counts = Counter(r["status"] for r in data["renderings"])
