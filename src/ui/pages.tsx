@@ -307,7 +307,7 @@ export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: 
           <p>A daily Name of Allah on your TRMNL, framed in geometric art.</p>
           <div class="actions"><a class="btn btn-primary" href="/docs">Set up on TRMNL</a><a class="btn btn-secondary" href={`${trmnlBaseUrl}/plugins`}>Marketplace</a></div>
         </div>
-        <img src={artworkPath(entry.number, "zellij", "regular")} alt={entry.arabic} lang="ar" />
+        <img src={artworkPath(entry.number, "rosette", "regular", "thuluth")} alt={entry.arabic} lang="ar" />
       </div>
     </Layout>
   );

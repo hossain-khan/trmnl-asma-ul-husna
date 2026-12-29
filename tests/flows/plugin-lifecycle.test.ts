@@ -6,7 +6,7 @@ import { DEFAULT_PREFERENCES, type AppConfig } from "../../src/core/trmnl/types.
 
 const TEST_CONFIG: AppConfig = {
   pluginName: "Asma ul Husna",
-  pluginDescription: "The 99 Names of Allah",
+  pluginDescription: "The 99 Beautiful Names of Allah",
   trmnlBaseUrl: "https://trmnl.com",
   clientId: "client_test_123",
   sessionSecret: "super-secret-session-key-at-least-32-chars",

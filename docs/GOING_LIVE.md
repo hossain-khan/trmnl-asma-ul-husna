@@ -4,7 +4,7 @@
 
 - Record editorial sign-off on the [bundled names and rendered Arabic](../resources/names-data/README.md), including the source and terms for the snapshot wording.
 - The production Worker serves [asma-ul-husna.trmnl.us](https://asma-ul-husna.trmnl.us) and uses the `TRMNL_ASMA_UL_HUSNA` namespace configured in [wrangler.toml](../wrangler.toml). For a separate deployment, use a dedicated KV namespace. Keep `ALLOW_DEV_PREVIEW` and `SHOW_DEBUG_INSPECTOR` disabled in production.
-- In the [TRMNL developer portal](https://trmnl.com/plugins/my/new), create a development instance. Use **Asma ul-Husna** as the name, **The 99 Names of Allah** as the description, [the marketplace PNG](../assets/icon.png) as the icon, and leave screen padding enabled. Use a supported refresh interval of 15 minutes so viewers can refresh near local midnight. Run `npm run register:print` to print the six endpoint URLs for the production domain.
+- In the [TRMNL developer portal](https://trmnl.com/plugins/my/new), create a development instance. Use **Asma ul-Husna** as the name, **The 99 Beautiful Names of Allah** as the description, [the marketplace PNG](../assets/icon.png) as the icon, and leave screen padding enabled. Use a supported refresh interval of 15 minutes so viewers can refresh near local midnight. Run `npm run register:print` to print the six endpoint URLs for the production domain.
 - Store the TRMNL Client ID as `TRMNL_CLIENT_ID` and a random `SESSION_SECRET` in the Worker's runtime secrets. Generate a new session secret with `openssl rand -hex 32` for initial setup. Verify the public health, setup, and support URLs.
 
 ## Development instance and hardware checklist

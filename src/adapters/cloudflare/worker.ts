@@ -22,7 +22,7 @@ export interface CloudflareEnv {
 function buildConfig(env: CloudflareEnv): AppConfig {
   return {
     pluginName: env.PLUGIN_NAME || "Asma ul Husna",
-    pluginDescription: env.PLUGIN_DESCRIPTION || "The 99 Names of Allah",
+    pluginDescription: env.PLUGIN_DESCRIPTION || "The 99 Beautiful Names of Allah",
     trmnlBaseUrl: env.TRMNL_BASE_URL || "https://trmnl.com",
     clientId: env.TRMNL_CLIENT_ID || "",
     sessionSecret: env.SESSION_SECRET || "",
