@@ -3,7 +3,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { NONCE, secureHeaders } from "hono/secure-headers";
-import { dailyName, localDay, PATTERNS, preferencesFor, scheduleFor, scheduleOrder } from "./data.js";
+import { dailyName, isFrameShape, localDay, PATTERNS, preferencesFor, scheduleFor, scheduleOrder } from "./data.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
 import { parseMarkupRequest } from "./trmnl/form.js";
@@ -492,7 +492,7 @@ export function createApp(deps: AppDependencies): Hono {
     if (
       (order !== "shuffle" && order !== "canonical") ||
       (pattern !== "rotate" && !PATTERNS.some(({ id }) => id === pattern)) ||
-      (shape !== "medallion" && shape !== "rectangular")
+      !isFrameShape(shape)
     ) {
       return c.html(renderErrorPage({
         pluginName: config.pluginName,

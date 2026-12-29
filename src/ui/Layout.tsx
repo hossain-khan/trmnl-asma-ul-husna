@@ -46,29 +46,29 @@ const BASE_STYLES = `
   .preview:not(:has(p:not([hidden]))) .preview-arabic { grid-column: 1 / -1; max-height: 19rem; }
   .preview:not(:has(p:not([hidden]))) .preview-text { display: none; }
   .preview-border, .preview .preview-lettering, .pattern-rectangle { display: none; }
-  .preview[data-shape="rectangular"] {
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) {
     position: relative;
     grid-template-columns: 1fr;
     gap: .75rem;
     min-height: 18rem;
     padding: 2.5rem clamp(2rem, 6vw, 5rem);
   }
-  .preview[data-shape="rectangular"] .preview-medallion,
-  form[data-shape="rectangular"] .pattern-option .pattern-medallion { display: none; }
-  .preview[data-shape="rectangular"] .preview-border {
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-medallion,
+  form:is([data-shape="rectangular"], [data-shape="mihrab"]) .pattern-option .pattern-medallion { display: none; }
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-border {
     display: block;
     position: absolute;
     inset: .35rem;
     pointer-events: none;
   }
   .preview .preview-border img { height: 100%; object-fit: fill; }
-  .preview[data-shape="rectangular"] .preview-lettering {
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-lettering {
     display: block;
     width: min(75%, 23rem);
     height: clamp(4.5rem, 14vw, 8rem);
   }
-  .preview[data-shape="rectangular"] .preview-text { max-width: 35rem; }
-  .preview[data-shape="rectangular"] .preview-text, .preview[data-shape="rectangular"] .preview-lettering { z-index: 1; }
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-text { max-width: 35rem; }
+  .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-text, .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) .preview-lettering { z-index: 1; }
   .preview-name { font-size: clamp(1.65rem, 4vw, 2.9rem); line-height: 1.12; }
   .preview p { margin: .4rem 0; }
   .preview-gloss { font-weight: 600; }
@@ -80,7 +80,13 @@ const BASE_STYLES = `
   .artwork-option:has(> input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface); }
   .artwork-option:has(> input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .pattern-option img { max-height: 8.75rem; }
-  .frame-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .frame-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .frame-scope { display: block; color: var(--muted); font-size: .8rem; }
+  .preview[data-shape="mihrab"] { padding-top: clamp(3rem, 8vw, 5rem); }
+  .preview[data-shape="mihrab"] [data-name-text="meaning"]:not([hidden]) {
+    border-top: 1px solid var(--line);
+    padding-top: .5rem;
+  }
   .frame-option { padding: .65rem; }
   .frame-thumbnail {
     display: grid;
@@ -91,7 +97,7 @@ const BASE_STYLES = `
   }
   .frame-thumbnail img { grid-area: 1 / 1; height: 100%; min-height: 0; }
   .frame-thumbnail .frame-lettering { width: 48%; height: 54%; }
-  form[data-shape="rectangular"] .pattern-rectangle {
+  form:is([data-shape="rectangular"], [data-shape="mihrab"]) .pattern-rectangle {
     display: grid;
     align-items: center;
     justify-items: center;
@@ -113,10 +119,11 @@ const BASE_STYLES = `
   pre.debug-pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   @media (max-width: 38rem) {
     .home-hero, .preview, .settings-options { grid-template-columns: 1fr; gap: .75rem; }
-    .pattern-options { grid-template-columns: repeat(2, 1fr); }
+    .pattern-options, .frame-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .preview { padding: .75rem 1rem; }
     .home-hero img, .preview img { max-height: 13rem; }
-    .preview[data-shape="rectangular"] { padding: 2rem 1.5rem; }
+    .preview:is([data-shape="rectangular"], [data-shape="mihrab"]) { padding: 2rem 1.5rem; }
+    .preview[data-shape="mihrab"] { padding-top: clamp(3rem, 11vw, 4.5rem); }
     .preview .preview-border img { max-height: none; }
   }
   @media (prefers-color-scheme: dark) {

@@ -17,6 +17,8 @@ async function main() {
   for (const { id } of PATTERNS) {
     for (const profile of Object.keys(BORDER_SIZES) as (keyof typeof BORDER_SIZES)[]) {
       for (const orientation of ["landscape", "portrait"] as const) {
+        artwork[`borders/${id}/mihrab-${profile}-${orientation}-full`] =
+          Buffer.from(displayBorder(id, profile, orientation, "full", "mihrab")).toString("base64");
         for (const view of FRAME_VIEWS) {
           artwork[`borders/${id}/${profile}-${orientation}-${view}`] =
             Buffer.from(displayBorder(id, profile, orientation, view)).toString("base64");

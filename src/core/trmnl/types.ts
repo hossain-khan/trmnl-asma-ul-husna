@@ -1,7 +1,7 @@
 import type { Pattern } from "../data.js";
 
 export type NameOrder = "shuffle" | "canonical";
-export type FrameShape = "medallion" | "rectangular";
+export type FrameShape = "medallion" | "rectangular" | "mihrab";
 
 export interface NameSchedule {
   startDay: number;

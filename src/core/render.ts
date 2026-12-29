@@ -43,11 +43,11 @@ export function buildMarkupResponse(params: {
       frame_shape: preferences.frameShape,
       art_regular: url(artworkPath(entry.number, pattern, "regular")),
       art_compact: url(artworkPath(entry.number, pattern, "compact")),
-      ...(preferences.frameShape === "rectangular" && {
+      ...(preferences.frameShape !== "medallion" && {
         lettering_regular: url(letteringPath(entry.number, "regular")),
         lettering_compact: url(letteringPath(entry.number, "compact")),
         borders: Object.fromEntries(FRAME_VIEWS.map((view) =>
-          [view, url(borderPath(pattern, profile, orientation, view))])),
+          [view, url(borderPath(pattern, profile, orientation, view, preferences.frameShape === "mihrab" ? "mihrab" : "rectangular"))])),
       }),
     },
   };
