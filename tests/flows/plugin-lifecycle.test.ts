@@ -358,6 +358,13 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
 
     const docsRes = await app.request("/docs");
     expect(docsRes.status).toBe(200);
+
+    const apiDocsRes = await app.request("/api-docs");
+    expect(apiDocsRes.status).toBe(200);
+    const apiDocsHtml = await apiDocsRes.text();
+    expect(apiDocsHtml).toContain("Artwork API");
+    expect(apiDocsHtml).toContain("/art/thuluth/lettering/");
+    expect(homeHtml).not.toContain('href="/api-docs"');
     const docsHtml = await docsRes.text();
     expect(docsHtml).toContain("<!doctype html>");
     expect(docsHtml).toContain("How the names change");

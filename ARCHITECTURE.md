@@ -38,7 +38,7 @@ The Hono app depends on the [`PluginStore` interface](src/core/store.ts). Local 
 | `POST /markup` | Looks up the installation by bearer token and parses form-encoded `trmnl[device][…]` fields. Returns the Liquid and merge variables for the current day. |
 | `POST /webhook/uninstalled` | Requires a bearer token and deletes installation records and related diagnostics. Repeated deletion is safe. |
 
-The browser routes use a content security policy, a nonce for the inline settings script, and CSRF middleware for settings submissions. Management and settings responses use `Cache-Control: no-store`. The cookie is Secure on HTTPS. Public pages are `/`, `/docs`, and `/support`. The health endpoint is `GET /health`.
+The browser routes use a content security policy, a nonce for the inline settings script, and CSRF middleware for settings submissions. Management and settings responses use `Cache-Control: no-store`. The cookie is Secure on HTTPS. Public pages are `/`, `/docs`, `/support`, and the unlisted developer SVG reference at `/api-docs`. The health endpoint is `GET /health`.
 
 ## Catalog and daily schedule
 

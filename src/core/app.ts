@@ -28,6 +28,7 @@ import {
   type UserPreferences,
 } from "./trmnl/types.js";
 import {
+  renderApiDocsPage,
   renderDocsPage,
   renderErrorPage,
   renderHomePage,
@@ -183,6 +184,15 @@ export function createApp(deps: AppDependencies): Hono {
   app.get("/docs", (c) =>
     c.html(
       renderDocsPage({
+        pluginName: config.pluginName,
+        pluginDescription: config.pluginDescription,
+      }),
+    ),
+  );
+
+  app.get("/api-docs", (c) =>
+    c.html(
+      renderApiDocsPage({
         pluginName: config.pluginName,
         pluginDescription: config.pluginDescription,
       }),

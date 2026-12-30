@@ -367,6 +367,77 @@ export function renderDocsPage({ pluginName }: PublicPageProps) {
   );
 }
 
+export function renderApiDocsPage({ pluginName }: PublicPageProps) {
+  return (
+    <Layout title={`${pluginName} — Artwork API`} patterned>
+      <h1>Artwork API</h1>
+      <p class="hint">Public, unauthenticated SVG endpoints for the 99 Beautiful Names of Allah, Quranic medallions, Mihrab corner arches, and geometric borders.</p>
+      <section class="card api-section">
+        <h2>Arabic Calligraphy &amp; Lettering</h2>
+        <p>Returns a standalone transparent SVG sized to the glyph bounds for any catalog number <code>1</code>–<code>99</code>.</p>
+        <pre class="api-code">{`GET /art/thuluth/lettering/{1..99}-regular.svg   # Classical Thuluth calligraphy
+GET /art/lettering/{1..99}-regular.svg           # HarfBuzz Naskh (Amiri Bold)
+GET /art/lettering/{1..99}-compact.svg           # Compact Naskh (stacks wide 2-word names)`}</pre>
+        <div class="api-samples">
+          <figure>
+            <img src={letteringPath(1, "regular", "thuluth")} alt="Ar-Rahman in Thuluth calligraphy" lang="ar" />
+            <figcaption><code>/art/thuluth/lettering/1-regular.svg</code></figcaption>
+          </figure>
+          <figure>
+            <img src={letteringPath(1, "regular", "naskh")} alt="Ar-Rahman in Naskh lettering" lang="ar" />
+            <figcaption><code>/art/lettering/1-regular.svg</code></figcaption>
+          </figure>
+        </div>
+        <p class="hint">Catalog #96 (<em>Al-Baaqi</em>) is omitted from the upstream CC0 Thuluth sheet and transparently falls back to HarfBuzz Naskh.</p>
+      </section>
+      <section class="card api-section">
+        <h2>Quranic Medallions</h2>
+        <p>Returns a <code>960×960</code> SVG combining a Quranic-illumination medallion with centered Arabic calligraphy (prefix <code>thuluth/</code>) or Naskh lettering.</p>
+        <pre class="api-code">{`GET /art/thuluth/{pattern}/{1..99}-{regular|compact}.svg
+GET /art/{pattern}/{1..99}-{regular|compact}.svg
+
+# pattern: zellij | girih | rosette | strapwork`}</pre>
+        <div class="api-samples api-samples--four">
+          {PATTERNS.map(({ id, label }) => (
+            <figure>
+              <img src={artworkPath(1, id, "regular", "thuluth")} alt={`${label} medallion`} />
+              <figcaption><code>{id}</code> · {label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section class="card api-section">
+        <h2>Mihrab Corner Arches &amp; Rectangular Borders</h2>
+        <p>Dimension-aware, single-color transparent SVG frames for TRMNL device profiles (<code>og</code>, <code>x</code>, <code>frame</code>) or bounded custom preview dimensions (<code>64</code>–<code>1024</code> in 16px steps).</p>
+        <pre class="api-code">{`# Mihrab corner arches (Full layout)
+GET /art/borders/mihrab/{style}-{og|x|frame}-{landscape|portrait}-full.svg
+GET /art/borders/mihrab/{style}-preview-{width}x{height}.svg
+# style: arabesque | minimalist | celestial | zellige
+
+# Rectangular borders
+GET /art/borders/{pattern}/{og|x|frame}-{landscape|portrait}-{full|half_horizontal|half_vertical|quadrant}.svg
+GET /art/borders/{pattern}/preview-{width}x{height}.svg`}</pre>
+        <div class="api-samples api-samples--four">
+          {MIHRAB_STYLES.map(({ id, label }) => (
+            <figure>
+              <img src={mihrabPath(id, "og", "landscape")} alt={`${label} Mihrab arch`} />
+              <figcaption><code>{id}</code> · {label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section class="card api-section">
+        <h2>CORS, Caching &amp; Licensing</h2>
+        <ul>
+          <li><strong>CORS</strong>: All <code>/art/*.svg</code> routes return <code>Access-Control-Allow-Origin: *</code> and <code>Content-Type: image/svg+xml; charset=utf-8</code>.</li>
+          <li><strong>Cloudflare Edge Cache</strong>: Requests bypass Workers KV and are cached at Cloudflare’s edge. Unversioned URLs return <code>Cache-Control: public, max-age=300</code>; versioned URLs (<code>?v=...</code>) return <code>public, max-age=2592000, immutable</code>.</li>
+          <li><strong>Licensing &amp; Self-Hosting</strong>: Thuluth calligraphy is derived from Wikimedia Commons <a href="https://commons.wikimedia.org/wiki/File:Allah_names_1.svg">File:Allah_names_1.svg</a> (CC0 1.0 Public Domain by Aklar1). Medallions, borders, and code are MIT-licensed. High-traffic apps can vendor <code>assets/generated/calligraphy.json</code> directly from <a href="https://github.com/hossain-khan/trmnl-asma-ul-husna">GitHub</a>.</li>
+        </ul>
+      </section>
+    </Layout>
+  );
+}
+
 export function renderSupportPage({ pluginName }: PublicPageProps) {
   return (
     <Layout title={`${pluginName} — Support`} patterned>

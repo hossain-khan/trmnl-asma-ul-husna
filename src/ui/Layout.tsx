@@ -74,6 +74,15 @@ const BASE_STYLES = `
   .preview p { margin: .4rem 0; }
   .preview-gloss { font-weight: 600; }
   .card { max-width: 44rem; border-top: 1px solid var(--line); margin: 1.5rem 0; padding-top: .5rem; }
+  .api-section { max-width: 56rem; }
+  .api-code { background: var(--surface); border: 1px solid var(--line); padding: .75rem 1rem; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+  .api-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+  .api-samples--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .api-samples figure { margin: 0; padding: .75rem; background: var(--surface); border: 1px solid var(--line); display: grid; justify-items: center; gap: .5rem; text-align: center; }
+  .api-samples img { max-height: 6.5rem; width: auto; max-width: 100%; }
+  .api-samples figcaption { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) { .api-samples img { filter: invert(1); } }
+  @media (max-width: 38rem) { .api-samples--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   fieldset { border: 0; border-top: 1px solid var(--line); padding: .9rem 0 0; margin: 1.75rem 0 0; min-width: 0; }
   legend { font-size: 1.35rem; padding: 0 .5rem 0 0; }
   .pattern-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
