@@ -197,10 +197,16 @@ const BASE_STYLES = `
 
 export interface LayoutProps {
   title: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImageUrl?: string;
+  noIndex?: boolean;
   patterned?: boolean;
 }
 
-export function Layout({ title, children, patterned }: PropsWithChildren<LayoutProps>) {
+const DEFAULT_DESCRIPTION = "A daily Name of Allah in classical Thuluth calligraphy and geometric Islamic artwork for TRMNL e-paper displays.";
+
+export function Layout({ title, description = DEFAULT_DESCRIPTION, canonicalUrl, ogImageUrl, noIndex, children, patterned }: PropsWithChildren<LayoutProps>) {
   return (
     <>
       {raw("<!doctype html>\n")}
@@ -209,6 +215,28 @@ export function Layout({ title, children, patterned }: PropsWithChildren<LayoutP
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>{title}</title>
+          <meta name="description" content={description} />
+          <meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)" />
+          <meta name="theme-color" content="#14231f" media="(prefers-color-scheme: dark)" />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+          {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+          {noIndex && <meta name="robots" content="noindex, nofollow" />}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Asma ul Husna" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+          {ogImageUrl && <>
+            <meta property="og:image" content={ogImageUrl} />
+            <meta property="og:image:width" content="1280" />
+            <meta property="og:image:height" content="640" />
+            <meta property="og:image:alt" content="Asma ul Husna displayed on a TRMNL OG e-paper screen" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:image" content={ogImageUrl} />
+          </>}
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
           <style>{raw(BASE_STYLES)}</style>
         </head>
         <body class={patterned ? "patterned-page" : undefined}>

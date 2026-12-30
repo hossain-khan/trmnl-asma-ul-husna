@@ -355,6 +355,10 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
     expect(homeHtml).toContain("A daily Name of Allah");
     expect(homeHtml).toContain('href="/docs"');
     expect(homeHtml).toContain('href="/support"');
+    expect(homeHtml).toContain('rel="icon" type="image/svg+xml" href="/favicon.svg"');
+    expect(homeHtml).toContain('property="og:image" content="http://localhost/og-image.png"');
+    expect(homeHtml).toContain('name="twitter:card" content="summary_large_image"');
+    expect(homeHtml).toContain('rel="canonical" href="http://localhost/"');
 
     const docsRes = await app.request("/docs");
     expect(docsRes.status).toBe(200);

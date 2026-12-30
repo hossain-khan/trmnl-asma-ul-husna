@@ -5,7 +5,7 @@
  * with Classical Thuluth calligraphy and all supporting text enabled.
  */
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { displayMihrab } from "../src/core/border-art.js";
 import { NAMES } from "../src/core/data.js";
@@ -270,7 +270,8 @@ async function main() {
     "--screenshot=assets/banner/social-preview.png",
     `file://${process.cwd()}/${htmlPath}`,
   ], { timeout: 20000 });
-  console.log("Generated assets/banner/social-preview.png (1280x640)");
+  copyFileSync("assets/banner/social-preview.png", "assets/public/og-image.png");
+  console.log("Generated assets/banner/social-preview.png and assets/public/og-image.png (1280x640)");
 }
 
 void main();

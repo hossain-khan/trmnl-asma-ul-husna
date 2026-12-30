@@ -127,7 +127,7 @@ export function renderSettingsPage({
   const selectedMihrabPref = preferences.mihrabStyle ?? "rotate";
 
   return (
-    <Layout title={`${pluginName} — Settings`} patterned>
+    <Layout title={`${pluginName} — Settings`} noIndex patterned>
       <a class="back-link" href={backUrl}>Back to TRMNL</a>
       <h1>Display settings</h1>
       {saved && <p role="status" class="banner banner-success">Preferences saved.</p>}
@@ -327,12 +327,19 @@ interface PublicPageProps {
   pluginName: string;
   pluginDescription: string;
   trmnlBaseUrl?: string;
+  origin?: string;
 }
 
-export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: PublicPageProps) {
+export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl, origin }: PublicPageProps) {
   const entry = NAMES[0]!;
   return (
-    <Layout title={pluginName} patterned>
+    <Layout
+      title={`${pluginName} — ${pluginDescription}`}
+      description="A daily Name of Allah in classical Thuluth calligraphy and original Islamic geometric frames for TRMNL e-paper displays."
+      canonicalUrl={origin ? `${origin}/` : undefined}
+      ogImageUrl={origin ? `${origin}/og-image.png` : undefined}
+      patterned
+    >
       <div class="home-hero">
         <div>
           <h1>{pluginName}</h1>
@@ -346,9 +353,15 @@ export function renderHomePage({ pluginName, pluginDescription, trmnlBaseUrl }: 
   );
 }
 
-export function renderDocsPage({ pluginName }: PublicPageProps) {
+export function renderDocsPage({ pluginName, origin }: PublicPageProps) {
   return (
-    <Layout title={`${pluginName} — Setup`} patterned>
+    <Layout
+      title={`${pluginName} — Setup`}
+      description="Set up Asma ul Husna on TRMNL, choose Mihrab arches, Quranic medallions, or rectangular borders, and customize Arabic calligraphy and supporting text."
+      canonicalUrl={origin ? `${origin}/docs` : undefined}
+      ogImageUrl={origin ? `${origin}/og-image.png` : undefined}
+      patterned
+    >
       <h1>Set up {pluginName}</h1>
       <section class="card">
         <h2>Add it to your playlist</h2>
@@ -369,7 +382,7 @@ export function renderDocsPage({ pluginName }: PublicPageProps) {
 
 export function renderApiDocsPage({ pluginName }: PublicPageProps) {
   return (
-    <Layout title={`${pluginName} — Artwork API`} patterned>
+    <Layout title={`${pluginName} — Artwork API`} noIndex patterned>
       <h1>Artwork API</h1>
       <p class="hint">Public, unauthenticated SVG endpoints for the 99 Beautiful Names of Allah, Quranic medallions, Mihrab corner arches, and geometric borders.</p>
       <section class="card api-section">
@@ -438,9 +451,15 @@ GET /art/borders/{pattern}/preview-{width}x{height}.svg`}</pre>
   );
 }
 
-export function renderSupportPage({ pluginName }: PublicPageProps) {
+export function renderSupportPage({ pluginName, origin }: PublicPageProps) {
   return (
-    <Layout title={`${pluginName} — Support`} patterned>
+    <Layout
+      title={`${pluginName} — Support`}
+      description="Troubleshooting and support for the Asma ul Husna TRMNL plugin."
+      canonicalUrl={origin ? `${origin}/support` : undefined}
+      ogImageUrl={origin ? `${origin}/og-image.png` : undefined}
+      patterned
+    >
       <h1>Support</h1>
       <section class="card">
         <h2>The screen hasn’t refreshed</h2>
@@ -462,7 +481,7 @@ interface ErrorPageProps {
 
 export function renderErrorPage({ pluginName, title, message, trmnlBaseUrl }: ErrorPageProps) {
   return (
-    <Layout title={`${pluginName} — ${title}`}>
+    <Layout title={`${pluginName} — ${title}`} noIndex>
       <h1>{title}</h1>
       <p>{message}</p>
       <a href={`${trmnlBaseUrl.replace(/\/+$/, "")}/plugins`}>Return to TRMNL</a>
