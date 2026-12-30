@@ -69,7 +69,7 @@ const settingsScript = `
     nameIndex = index;
     const name = catalog[index];
     preview.dataset.nameNumber = String(index + 1);
-    for (const item of preview.querySelectorAll("[data-name-text]")) {
+    for (const item of document.querySelectorAll("[data-name-text]")) {
       item.textContent = name[item.dataset.nameText];
     }
     updatePreview();
@@ -266,15 +266,48 @@ export function renderSettingsPage({
         <div class="settings-options">
           <fieldset>
             <legend>Supporting text</legend>
-            <label class="checkbox-row"><input type="checkbox" name="show_transliteration" value="true" checked={preferences.showTransliteration} />Transliteration</label>
-            <label class="checkbox-row"><input type="checkbox" name="show_english" value="true" checked={preferences.showEnglish} />English meaning</label>
-            <label class="checkbox-row"><input type="checkbox" name="show_explanation" value="true" checked={preferences.showExplanation} />Longer explanation</label>
-            <p class="hint">The explanation appears on Full and Half Vertical when space allows.</p>
+            <div class="choice-stack">
+              <label class="choice-card">
+                <input type="checkbox" name="show_transliteration" value="true" checked={preferences.showTransliteration} />
+                <span>
+                  <span class="choice-title">Transliteration</span>
+                  <span class="choice-desc" data-name-text="transliteration">{entry.transliteration}</span>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="show_english" value="true" checked={preferences.showEnglish} />
+                <span>
+                  <span class="choice-title">English meaning</span>
+                  <span class="choice-desc" data-name-text="english">{entry.english}</span>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="show_explanation" value="true" checked={preferences.showExplanation} />
+                <span>
+                  <span class="choice-title">Longer explanation</span>
+                  <span class="choice-desc">Shown on Full and Half Vertical layouts when space allows.</span>
+                </span>
+              </label>
+            </div>
           </fieldset>
           <fieldset>
             <legend>Name order</legend>
-            <label class="checkbox-row"><input type="radio" name="name_order" value="shuffle" checked={requestedOrder === "shuffle"} />Shuffled</label>
-            <label class="checkbox-row"><input type="radio" name="name_order" value="canonical" checked={requestedOrder === "canonical"} />Canonical (1–99)</label>
+            <div class="choice-stack">
+              <label class="choice-card">
+                <input type="radio" name="name_order" value="shuffle" checked={requestedOrder === "shuffle"} />
+                <span>
+                  <span class="choice-title">Shuffled</span>
+                  <span class="choice-desc">A fresh order each 99-day cycle; every name appears once.</span>
+                </span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="name_order" value="canonical" checked={requestedOrder === "canonical"} />
+                <span>
+                  <span class="choice-title">Canonical (1–99)</span>
+                  <span class="choice-desc">Traditional sequence from Ar-Rahman (#1) to As-Saboor (#99).</span>
+                </span>
+              </label>
+            </div>
             <p class="hint">Order changes take effect tomorrow for the names remaining in the current cycle.</p>
             {pendingOrder && <p role="status">Scheduled for tomorrow.</p>}
           </fieldset>
