@@ -50,7 +50,8 @@
     "layout:audit": "python3 scripts/generate-layout-audit-report.py",
     "validate": "npm run typecheck && npm run check:markup && npm run test:server",
     "names:compare": "python3 scripts/compare-name-sources.py",
-    "art:generate": "python3 scripts/generate-name-art.py"
+    "art:generate": "python3 scripts/generate-name-art.py",
+    "banner:generate": "tsx scripts/generate-social-preview.ts"
   },
   "engines": {
     "node": ">=20.0.0"
