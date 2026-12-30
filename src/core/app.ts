@@ -172,6 +172,7 @@ export function createApp(deps: AppDependencies): Hono {
         pluginName: config.pluginName,
         pluginDescription: config.pluginDescription,
         trmnlBaseUrl: config.trmnlBaseUrl,
+        origin: new URL(c.req.url).origin,
       }),
     ),
   );
@@ -186,6 +187,7 @@ export function createApp(deps: AppDependencies): Hono {
       renderDocsPage({
         pluginName: config.pluginName,
         pluginDescription: config.pluginDescription,
+        origin: new URL(c.req.url).origin,
       }),
     ),
   );
@@ -208,6 +210,7 @@ export function createApp(deps: AppDependencies): Hono {
         pluginName: config.pluginName,
         pluginDescription: config.pluginDescription,
         trmnlBaseUrl: config.trmnlBaseUrl,
+        origin: new URL(c.req.url).origin,
       }),
     ),
   );

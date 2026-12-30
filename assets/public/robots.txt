@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /install
+Disallow: /manage
+Disallow: /settings
+Disallow: /api-docs

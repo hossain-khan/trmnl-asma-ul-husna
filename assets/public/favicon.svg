@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #14231f; }
+    path { fill: #f5f1e7; }
+    @media (prefers-color-scheme: light) {
+      rect { fill: #14231f; }
+      path { fill: #f5f1e7; }
+    }
+  </style>
+  <rect width="64" height="64" rx="14"/>
+  <path fill-rule="evenodd" d="M32 8L38 17.4L49 15L46.6 26L56 32L46.6 38L49 49L38 46.6L32 56L26 46.6L15 49L17.4 38L8 32L17.4 26L15 15L26 17.4ZM32 22.9L41.1 32L32 41.1L22.9 32Z"/>
+</svg>
