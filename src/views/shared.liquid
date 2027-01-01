@@ -42,7 +42,12 @@
     {% assign art_height = "h--[54cqh]" %}
   {% endunless %}
   <div class="relative h--full flex flex--col flex--center w--full w--max-full w--min-0">
+    {% if border_x != blank %}
+    <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full lg:hidden" src="{{ border | escape }}" alt="" aria-hidden="true" data-frame-art="rectangular">
+    <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full hidden lg:visible" src="{{ border_x | escape }}" alt="" aria-hidden="true" data-frame-art="rectangular">
+    {% else %}
     <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full" src="{{ border | escape }}" alt="" aria-hidden="true" data-frame-art="rectangular">
+    {% endif %}
     <div class="relative z--1 w--[82cqw] w--max-full">
     {% if compact and has_text %}
     <div class="grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--xsmall w--full w--max-full w--min-0">
@@ -71,7 +76,12 @@
     {% assign art_height = "h--[57cqh]" %}
   {% endif %}
   <div class="relative h--full flex flex--col flex--center w--full w--max-full w--min-0">
+    {% if border_x != blank %}
+    <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full lg:hidden" src="{{ border | escape }}" alt="" aria-hidden="true" data-frame-art="mihrab">
+    <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full hidden lg:visible" src="{{ border_x | escape }}" alt="" aria-hidden="true" data-frame-art="mihrab">
+    {% else %}
     <img class="image image--contain image-dither image--adaptive absolute inset--0 w--full h--full" src="{{ border | escape }}" alt="" aria-hidden="true" data-frame-art="mihrab">
+    {% endif %}
     <div class="relative z--1 w--[76cqw] w--max-full">
       <div class="flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
         <div class="flex flex--center {{ art_height }} w--full w--max-full w--min-0">

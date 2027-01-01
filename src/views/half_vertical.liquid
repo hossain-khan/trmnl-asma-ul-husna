@@ -1,6 +1,6 @@
 <div class="layout layout--col gap--small">
   {% if frame_shape == "rectangular" or frame_shape == "mihrab" %}
-  {% render "rectangular_frame", border: borders.half_vertical, lettering: lettering_regular, arabic_name: arabic_name, is_frame: is_frame, compact: false, transliteration: transliteration, gloss: english_gloss, heading: "title--base lg:title--large", label: "label--base lg:label--large", explanation: explanation, description: "description--small lg:description--base" %}
+  {% render "rectangular_frame", border: borders.half_vertical, border_x: borders_x.half_vertical, lettering: lettering_regular, arabic_name: arabic_name, is_frame: is_frame, compact: false, transliteration: transliteration, gloss: english_gloss, heading: "title--base lg:title--large", label: "label--base lg:label--large", explanation: explanation, description: "description--small lg:description--base" %}
   {% else %}
   {% if explanation != blank %}
     {% assign art_height = "h--[42cqh] portrait:h--[88cqw]" %}

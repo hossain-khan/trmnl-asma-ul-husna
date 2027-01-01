@@ -26,7 +26,7 @@ RSpec.describe 'Asma ul Husna' do
     entry.merge(corrections.fetch(number.to_s, {}))
   end
 
-  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:, mihrab_style: 'arabesque', script: 'naskh')
+  def markup_mocks(pattern:, entry:, device:, orientation:, fields:, shape:, mihrab_style: 'arabesque', script: 'naskh', include_borders_x: false)
     number = entry.fetch('number')
     script_prefix = script == 'thuluth' ? 'thuluth/' : ''
     vars = {
@@ -45,14 +45,18 @@ RSpec.describe 'Asma ul Husna' do
       'art_compact' => artwork("#{script_prefix}#{pattern}", number, 'compact')
     }
     if shape != "medallion"
-      profile = { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
-      vars['borders'] = VIEWS.to_h do |view|
-        if shape == "mihrab" && view == "full"
-          [view, artwork("borders/mihrab", "#{mihrab_style}-#{profile}", "#{orientation}-full")]
-        else
-          [view, artwork("borders/#{pattern}", profile, "#{orientation}-#{view}")]
+      profile = include_borders_x ? 'og' : { 'v2' => 'x', 'frame' => 'frame' }.fetch(device, 'og')
+      border_urls = lambda do |target_profile|
+        VIEWS.to_h do |view|
+          if shape == "mihrab" && view == "full"
+            [view, artwork("borders/mihrab", "#{mihrab_style}-#{target_profile}", "#{orientation}-full")]
+          else
+            [view, artwork("borders/#{pattern}", target_profile, "#{orientation}-#{view}")]
+          end
         end
       end
+      vars['borders'] = border_urls.call(profile)
+      vars['borders_x'] = border_urls.call('x') if include_borders_x || profile == 'og'
       vars['lettering_regular'] = artwork("#{script_prefix}lettering", number, 'regular')
       vars['lettering_compact'] = artwork("#{script_prefix}lettering", number, 'compact')
     end
@@ -106,7 +110,8 @@ RSpec.describe 'Asma ul Husna' do
       { id: 'mihrab_rectangular_fallback', label: 'Mihrab selection uses rectangular border outside Full', pattern: 'girih', mihrab_style: 'arabesque', number: 94, fields: all_text, devices: mixed_text_devices, views: VIEWS.drop(1), shape: 'mihrab' },
       { id: 'thuluth_mihrab', label: 'Thuluth calligraphy in Arabesque Mihrab Full', pattern: 'zellij', mihrab_style: 'arabesque', number: 1, fields: default_text, devices: mixed_text_devices, views: %w[full], shape: 'mihrab', script: 'thuluth' },
       { id: 'thuluth_medallion', label: 'Thuluth calligraphy in Quranic shamsa medallion', pattern: 'rosette', number: 80, fields: default_text, devices: %w[og_png], views: %w[full quadrant], shape: 'medallion', script: 'thuluth' },
-      { id: 'thuluth_dark', label: 'Thuluth calligraphy in Celestial Mihrab dark mode', pattern: 'girih', mihrab_style: 'celestial', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true, script: 'thuluth' }
+      { id: 'thuluth_dark', label: 'Thuluth calligraphy in Celestial Mihrab dark mode', pattern: 'girih', mihrab_style: 'celestial', number: 85, fields: default_text, devices: %w[og_png], views: %w[full], shape: 'mihrab', dark_mode: true, script: 'thuluth' },
+      { id: 'mihrab_missing_device', label: 'Mihrab Full without device metadata still selects TRMNL X frame via CSS', pattern: 'zellij', mihrab_style: 'zellige', number: 1, fields: all_text, devices: mixed_text_devices, views: %w[full], shape: 'mihrab', script: 'thuluth', include_borders_x: true }
     ])
 
     scenarios.each do |scenario|
@@ -121,7 +126,8 @@ RSpec.describe 'Asma ul Husna' do
                   pattern: scenario.fetch(:pattern), entry:, device:, orientation:, fields:,
                   shape: scenario.fetch(:shape, "medallion"),
                   mihrab_style: scenario.fetch(:mihrab_style, 'arabesque'),
-                  script: scenario.fetch(:script, 'naskh')
+                  script: scenario.fetch(:script, 'naskh'),
+                  include_borders_x: scenario.fetch(:include_borders_x, false)
                 )
                 options = { view:, device:, orientation:, mocks: }
                 options[:palette] = 'color-6a' if device == 'frame'
