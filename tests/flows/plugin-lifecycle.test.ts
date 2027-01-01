@@ -291,6 +291,12 @@ describe("TRMNL Third Party plugin full lifecycle", () => {
         half_vertical: expect.stringContaining(`/art/borders/${resolved}/og-landscape-half_vertical.svg`),
         quadrant: expect.stringContaining(`/art/borders/${resolved}/og-landscape-quadrant.svg`),
       },
+      borders_x: {
+        full: expect.stringContaining("/art/borders/mihrab/celestial-x-landscape-full.svg"),
+        half_horizontal: expect.stringContaining(`/art/borders/${resolved}/x-landscape-half_horizontal.svg`),
+        half_vertical: expect.stringContaining(`/art/borders/${resolved}/x-landscape-half_vertical.svg`),
+        quadrant: expect.stringContaining(`/art/borders/${resolved}/x-landscape-quadrant.svg`),
+      },
     });
     const refreshed = await saveSettings({
       name_order: "canonical", pattern: "rotate", frame_shape: "mihrab", return_to_trmnl: "true",

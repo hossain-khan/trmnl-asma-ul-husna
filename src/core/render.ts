@@ -30,6 +30,13 @@ export function buildMarkupResponse(params: {
     (!params.device?.orientation && width < height) ? "portrait" : "landscape";
   const url = (path: string) => new URL(path, params.origin).href;
   const script = preferences.letteringStyle ?? "thuluth";
+  const borderUrls = (targetProfile: "og" | "x" | "frame") =>
+    Object.fromEntries(FRAME_VIEWS.map((view) => [
+      view,
+      url(preferences.frameShape === "mihrab" && view === "full"
+        ? mihrabPath(mihrabStyle, targetProfile, orientation)
+        : borderPath(pattern, targetProfile, orientation, view)),
+    ]));
   return {
     ...COMPOSED_VIEWS,
     merge_variables: {
@@ -49,12 +56,10 @@ export function buildMarkupResponse(params: {
       ...(preferences.frameShape !== "medallion" && {
         lettering_regular: url(letteringPath(entry.number, "regular", script)),
         lettering_compact: url(letteringPath(entry.number, "compact", script)),
-        borders: Object.fromEntries(FRAME_VIEWS.map((view) => [
-          view,
-          url(preferences.frameShape === "mihrab" && view === "full"
-            ? mihrabPath(mihrabStyle, profile, orientation)
-            : borderPath(pattern, profile, orientation, view)),
-        ])),
+        borders: borderUrls(profile),
+        // When device metadata is omitted or reports an OG profile, include TRMNL X (4:3)
+        // border URLs so CSS `lg:` can always select the full-height frame on `screen--lg`.
+        ...(profile === "og" && { borders_x: borderUrls("x") }),
       }),
     },
   };
